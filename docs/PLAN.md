@@ -1,0 +1,573 @@
+# Quizzy – Umsetzungsplan
+
+Stand: 11.12.2026 · Ziel: spielbarer Prototyp für iOS + Android (noch kein Store-Release)
+
+Dieses Dokument ist die **einzige Quelle der Wahrheit** für die Umsetzung. Jede Aufgabe (Task) in Abschnitt 9 ist so geschnitten, dass sie isoliert umgesetzt werden kann: Wer einen Task bearbeitet, liest Abschnitte 1–8 als Kontext und dann nur den eigenen Task.
+
+---
+
+## 0. Regeln für alle Tasks (für das umsetzende Modell)
+
+1. **Sprache:** Alle sichtbaren Texte in der App auf Deutsch. Code, Bezeichner, Kommentare auf Englisch.
+2. **Alle UI-Texte** stehen zentral in `lib/core/strings.dart` (Klasse `S` mit `static const`-Feldern). Keine String-Literale in Widgets.
+3. **Keine neuen Pakete** außer den in Abschnitt 3 genannten. Wenn eins fehlt: Task abbrechen und melden.
+4. **Ordnerstruktur** aus Abschnitt 2 einhalten. Eine Datei = ein Hauptthema.
+5. **Logik ist UI-frei** (reine Dart-Klassen in `domain/` bzw. `data/`) und bekommt Unit-Tests in `test/` mit gleicher Pfadstruktur.
+6. Vor jedem Commit: `dart format .`, `flutter analyze` (0 Fehler, 0 Warnungen), `flutter test` (grün).
+7. Ein Task = ein Branch `task/<id>` = ein PR mit Titel `[<id>] <Kurztitel>`. Akzeptanzkriterien im PR abhaken.
+8. Farben, Abstände, Radien, Schriften nur über `lib/core/theme/` (keine Hex-Werte in Widgets).
+9. Keine Netzwerk-/Internet-Abhängigkeit in Schritt 1–3. Die App muss im Flugmodus voll funktionieren.
+
+---
+
+## 1. Architektur
+
+**Stack:** Flutter (stable, aktuelle Version), Dart 3, eine Codebasis für iOS + Android.
+
+**Schichten (feature-first):**
+
+```
+UI (Screens/Widgets)  →  Controller (Riverpod Notifier)  →  Domain (reine Logik)  →  Data (Repositories, Speicher)
+```
+
+- **Domain** kennt weder Flutter noch Speicher. Beispiel: `MatchEngine` erzeugt Runden, wertet Antworten aus.
+- **Data** liest/schreibt JSON-Dateien und Assets.
+- **Controller** (Riverpod `Notifier`/`AsyncNotifier`) verbinden Domain + Data und halten den UI-Zustand.
+- **Netzwerk (Schritt 4)** ist eine austauschbare `Transport`-Schnittstelle. Die Spiellogik weiß nicht, ob lokal, per WLAN oder per Nearby gespielt wird.
+
+**Spielablauf als Zustandsautomat** (gleich für Lokal, Duell, Party):
+
+```
+setup → categoryPick → jokerPick → answering(Spieler A) → handover → answering(Spieler B) → result
+```
+
+Im Lokalmodus gibt es zwischen Spielern einen **Übergabe-Bildschirm** („Gib das Handy an Lena“), damit niemand die Antworten des anderen sieht.
+
+---
+
+## 2. Ordnerstruktur
+
+```
+lib/
+  main.dart
+  app.dart                      # MaterialApp.router, Theme, ProviderScope
+  core/
+    strings.dart                # alle deutschen UI-Texte
+    router.dart                 # go_router-Konfiguration
+    theme/ colors.dart, typography.dart, spacing.dart, app_theme.dart
+    widgets/                    # wiederverwendbare Bausteine (PrimaryButton, AnswerTile, ...)
+    utils/ id.dart, text_normalize.dart
+  data/
+    models/ question.dart, category.dart, question_set.dart, match_record.dart, player.dart
+    repositories/ set_repository.dart, history_repository.dart, settings_repository.dart
+    storage/ json_file_store.dart
+    import/ set_importer.dart, set_validator.dart
+  domain/
+    match/ match_config.dart, match_engine.dart, match_state.dart, scoring.dart
+    pool/ question_pool.dart     # Sets kombinieren + Duplikate entfernen
+  features/
+    home/ home_screen.dart
+    mode_select/ mode_select_screen.dart
+    local_match/ ...screens + controller
+    result/ result_screen.dart, review_screen.dart
+    history/ history_screen.dart
+    sets/ sets_screen.dart, set_detail_screen.dart, import_screen.dart, prompt_screen.dart
+    multiplayer/ (Schritt 4) lobby_screen.dart, transport/...
+    settings/ settings_screen.dart
+assets/
+  sets/default_de.json
+  branding/ logo.svg, icon_1024.png, icon_foreground.png
+  fonts/
+test/  (spiegelt lib/)
+docs/ PLAN.md, DESIGN.md (ab Task 1.7)
+```
+
+---
+
+## 3. Pakete (festgelegt)
+
+| Zweck | Paket | Begründung |
+|---|---|---|
+| State-Management | `flutter_riverpod` (ohne Codegen) | Testbar, Standard, kein build_runner nötig → einfacher für Umsetzung in kleinen Tasks |
+| Navigation | `go_router` | Deklarative Routen, Standard |
+| Speicher | `path_provider` + eigene JSON-Dateien | Datenmenge klein (Sets, Verlauf). Kein DB-Schema, leicht zu debuggen, Import/Export trivial |
+| Einfache Einstellungen | `shared_preferences` | Spielernamen, letzte Auswahl |
+| IDs | `uuid` | Eindeutige IDs für Sets, Matches |
+| Hash für Duplikate | `crypto` | SHA-1 über normalisierten Fragetext |
+| Datei-Import | `file_picker` | JSON-Datei aus Dateien-App / Downloads wählen |
+| Zwischenablage | `flutter/services` (eingebaut) | Prompt kopieren, JSON einfügen |
+| Vektorlogo | `flutter_svg` | Logo im UI |
+| App-Icon | `flutter_launcher_icons` (dev) | Icons für iOS/Android aus einer PNG |
+| Splash | `flutter_native_splash` (dev) | Einheitlicher Startbildschirm |
+| Tests | `flutter_test`, `mocktail` (dev) | Standard |
+| Lints | `flutter_lints` (dev) | Standard |
+| **Schritt 4** | `nearby_cross` (Kandidat), `network_info_plus`, `qr_flutter`, `mobile_scanner`, `permission_handler` | siehe Abschnitt 7 |
+
+**Schriften:** werden als Asset gebündelt (kein Download zur Laufzeit, Flugmodus!). Vorschlag: *Inter* für Text, *Fraunces* oder *DM Serif Display* für Überschriften/Logo (beide frei lizenziert, OFL).
+
+**Bewusst nicht:** Godot/Unity (Quiz ist UI-lastig, keine Spielphysik; Flutter liefert edlere native UI), Firebase (kein Internet nötig), Codegen (freezed/json_serializable) – Modelle schreiben wir von Hand, damit jeder Task ohne build_runner auskommt.
+
+---
+
+## 4. Datenmodelle
+
+### 4.1 Dart-Modelle (unveränderlich, mit `fromJson`/`toJson`, `==` und `hashCode`)
+
+```dart
+class Question {
+  final String id;          // stabil, z. B. "geo-001" oder uuid
+  final String text;        // Fragetext
+  final List<String> answers; // genau 4, Index 0 = richtig (im Speicher!)
+  final String? explanation; // optional, wird in der Auswertung gezeigt
+  final int difficulty;      // 1–3, Standard 2
+}
+```
+> **Wichtig:** Im gespeicherten Format ist `answers[0]` immer richtig. Beim Anzeigen werden die Antworten **gemischt**; die gemischte Reihenfolge wird pro Match gespeichert (`shuffledOrder`), damit die Auswertung exakt zeigt, was der Spieler gesehen hat.
+
+```dart
+class Category {
+  final String id;          // slug, z. B. "geografie"
+  final String name;        // "Geografie"
+  final String icon;        // Material-Icon-Name aus fester Liste (siehe 4.3)
+  final List<Question> questions;
+}
+
+class QuestionSet {
+  final String id;          // "default" für das Standardset, sonst uuid
+  final String name;
+  final String? description;
+  final bool isDefault;     // true nur für das mitgelieferte Set → nicht löschbar
+  final bool enabled;       // deaktivierbar (auch Default)
+  final DateTime createdAt;
+  final List<Category> categories;
+}
+
+class Player { final String id; final String name; }
+
+class AnsweredQuestion {
+  final String questionId;
+  final String categoryName;
+  final String questionText;
+  final List<String> shownAnswers;   // in der angezeigten Reihenfolge
+  final int correctIndex;            // Index in shownAnswers
+  final int? chosenIndex;            // null = Zeit abgelaufen
+  final bool isJoker;                // true = vom Gegner gewählte Frage
+  final int timeMs;                  // benötigte Zeit
+}
+
+class MatchRecord {                  // für den Verlauf (gespeichert)
+  final String id;
+  final DateTime playedAt;
+  final String mode;                 // "local" | "duel" | "party" | "solo"
+  final List<PlayerResult> results;  // je Spieler: name, correct, wrong, totalTimeMs
+}
+```
+
+Konkrete Fragen werden **nicht** im Verlauf gespeichert (Wunsch des Nutzers). Die detaillierte Auswertung (`AnsweredQuestion`) lebt nur im laufenden Match bzw. bis der Ergebnis-Bildschirm verlassen wird.
+
+### 4.2 JSON-Format für Sets (Import + Default-Set)
+
+```json
+{
+  "format": "quizzy-set",
+  "version": 1,
+  "name": "Filme der 90er",
+  "description": "Klassiker aus Hollywood",
+  "language": "de",
+  "categories": [
+    {
+      "name": "Actionfilme",
+      "icon": "movie",
+      "questions": [
+        {
+          "question": "Wer spielte den T-800 in Terminator 2?",
+          "correct": "Arnold Schwarzenegger",
+          "wrong": ["Sylvester Stallone", "Bruce Willis", "Jean-Claude Van Damme"],
+          "explanation": "Terminator 2 kam 1991 in die Kinos.",
+          "difficulty": 1
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Warum `correct` + `wrong` statt Index?** KI-Modelle machen bei Indizes häufig Fehler; getrennte Felder sind robuster. Beim Import wird daraus `answers = [correct, ...wrong]`.
+
+### 4.3 Validierungsregeln (`SetValidator`)
+
+| Regel | Fehlermeldung (Deutsch) |
+|---|---|
+| Gültiges JSON | „Das ist kein gültiges JSON. Bitte den kompletten Text kopieren.“ |
+| `format == "quizzy-set"`, `version == 1` | „Unbekanntes Format. Bitte den Prompt aus der App verwenden.“ |
+| `name` nicht leer, ≤ 40 Zeichen | „Das Set braucht einen Namen (max. 40 Zeichen).“ |
+| ≥ 1 Kategorie; Kategorie-`name` nicht leer, ≤ 30 Zeichen | … |
+| Jede Kategorie ≥ 5 Fragen (sonst nicht spielbar: 4 + 1 Joker) | „Kategorie „X“ hat nur N Fragen, mindestens 5 nötig.“ |
+| `question` nicht leer, ≤ 200 Zeichen | … |
+| `correct` nicht leer; `wrong` genau 3 nicht-leere Einträge; alle 4 Antworten verschieden (normalisiert) | „Frage „…“: Antworten doppelt oder unvollständig.“ |
+| `icon` aus Erlaubt-Liste, sonst Fallback `"quiz"` (Warnung, kein Fehler) | |
+| `difficulty` 1–3, sonst 2 (Warnung) | |
+
+Ergebnis: `ValidationResult { List<String> errors; List<String> warnings; QuestionSet? set; }`. Fragen mit Fehlern werden **einzeln verworfen** (Warnung), nur strukturelle Fehler brechen den ganzen Import ab. Antwortlängen > 60 Zeichen → Warnung (Layout).
+
+**Erlaubte Icons:** `quiz, public, history_edu, science, sports_soccer, movie, music_note, menu_book, palette, pets, restaurant, computer, flag, calculate, theater_comedy, star`.
+
+### 4.4 Duplikate
+
+`normalize(text)`: Kleinbuchstaben, Umlaute → ae/oe/ue/ss, Satzzeichen und Mehrfach-Leerzeichen entfernen, trimmen.
+Fingerprint einer Frage = `sha1(normalize(question) + "|" + normalize(correct))`.
+- Beim **Import**: Duplikate innerhalb des Sets entfernen (Warnung mit Anzahl).
+- Beim **Spielen**: `QuestionPool` kombiniert alle aktiven Sets aller Spieler, Kategorien mit gleichem normalisiertem Namen werden zusammengeführt, Fragen per Fingerprint dedupliziert.
+
+### 4.5 Speicherorte
+
+- Default-Set: `assets/sets/default_de.json` (nur lesend). Sein `enabled`-Status in `shared_preferences` (`set_enabled_default`).
+- Eigene Sets: `<appDocuments>/sets/<id>.json` (internes Format, siehe 4.1 `toJson`).
+- Verlauf: `<appDocuments>/history.json` (Liste von `MatchRecord`, neueste zuerst, max. 200 Einträge).
+- Einstellungen: `shared_preferences` (zuletzt genutzte Spielernamen, Zeitlimit, Ton an/aus).
+
+---
+
+## 5. Spielregeln (Basismodus „Klassisch“)
+
+1. **Kategorie wählen:** Spieler A sieht 4 zufällige Kategorien aus dem Pool (nur Kategorien mit ≥ 5 Fragen) und wählt eine. Diese gilt für beide.
+2. **Joker-Frage wählen:** Jeder Spieler wählt für den **Gegner** eine Frage aus 4 zufälligen Fragen der Kategorie (Fragetext sichtbar, Antworten nicht). Name im UI: **„Joker-Frage“** mit eigenem Symbol (z. B. ⚡ / Material `bolt`) und goldener Kennzeichnung. *(Name ist Arbeitstitel, Alternativen: „Fallenfrage“, „Gegnerfrage“.)*
+3. **Fragen:** Jeder Spieler erhält 4 zufällige Fragen der Kategorie + die vom Gegner gewählte Joker-Frage = 5 Fragen. Die 4 Zufallsfragen eines Spielers enthalten nie die Joker-Frage, die er selbst bekommt. Beide Spieler bekommen **dieselben 4 Zufallsfragen** (fairer Vergleich); nur die Joker-Frage unterscheidet sich. Reihenfolge: 4 Zufallsfragen, Joker-Frage zuletzt (Spannung).
+4. **Antworten:** 4 Antworten gemischt, Zeitlimit 20 s pro Frage (einstellbar 10/20/30/aus). Nach Antwort kurzes Feedback (grün/rot, richtige Antwort markiert), Weiter-Button.
+5. **Punkte:** 1 Punkt pro richtiger Antwort; Joker-Frage richtig = 2 Punkte (Anreiz, schwere Joker zu wählen). Gleichstand → wer weniger Gesamtzeit brauchte, gewinnt; sonst Unentschieden.
+6. **Auswertung:** Gewinner, Punkte, richtig/falsch je Spieler, Durchschnittszeit, Joker-Erfolg. Button „Fragen ansehen“ → Liste aller Fragen beider Spieler mit gezeigter Antwortreihenfolge, richtiger Antwort, gewählter Antwort, Erklärung.
+7. **Verlauf:** Datum, Modus, Gegner, richtig/falsch je Spieler, Sieger.
+
+Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchConfig` mit Standardwerten, damit spätere Modi sie ändern können.
+
+---
+
+## 6. Screens & Navigation
+
+```
+/                      Home (Logo, „Spielen“, „Fragen-Sets“, „Verlauf“, Zahnrad → Einstellungen)
+/play                  Modus wählen: Einzelspieler · Lokal · Duell · Party (nicht fertige Modi: „Bald verfügbar“)
+/play/local/setup      Spielernamen (2), Set-Auswahl (Chips), Start
+/play/local/category   Kategorie-Auswahl (4 Karten)
+/play/local/joker      Joker-Frage wählen (Übergabe-Hinweis davor)
+/play/local/handover   „Gib das Handy an <Name>“ (verdeckt, Tippen zum Fortfahren)
+/play/local/question   Frage + 4 Antworten + Timer + Fortschritt (1/5)
+/play/result           Auswertung
+/play/result/review    Fragen ansehen (Tabs je Spieler)
+/history               Verlauf (Liste) + Kopf mit Statistik (Spiele, Siege, Quote)
+/sets                  Liste aller Sets (Default oben, Schalter aktiv/inaktiv, Wischen zum Löschen außer Default)
+/sets/:id              Set-Details: Kategorien, Anzahl Fragen, Umbenennen, Löschen
+/sets/import           Import: „Prompt kopieren“ → Anleitung → JSON einfügen oder Datei wählen → Vorschau → Speichern
+/settings              Zeitlimit, Ton, Haptik, Info/Version
+(Schritt 4) /play/duel/lobby, /play/party/lobby
+```
+
+**Design-Leitlinien („edel & simpel“):**
+- Dunkles Grundthema (tiefes Nachtblau `#0E1424`), Akzent Gold `#E3B65B` (Joker, Highlights), Sekundär Türkis `#3CC8B4` (richtig), gedämpftes Korallrot `#E5636B` (falsch). Helles Thema optional später.
+- Großzügige Abstände (8er-Raster), Karten mit 20 px Radius, sanfte Schatten, eine Primäraktion pro Screen, große Tippflächen (≥ 56 px).
+- Dezente Animationen (200–300 ms): Antwort-Feedback, Kartenauswahl, Punktezähler.
+- Haptisches Feedback bei Antwort (richtig: leicht, falsch: mittel).
+
+**Logo/Icon-Konzept:** Wortmarke „Quizzy“ in Serif-Display-Schrift; Bildmarke: stilisierte Sprechblase, deren Ausschnitt ein „Q“ bildet, der Q-Strich als goldener Blitz (Verweis auf die Joker-Frage). Icon: Bildmarke gold auf Nachtblau. Wird in Task 1.7 als SVG erstellt.
+
+---
+
+## 7. Mehrspieler ohne Internet (Schritt 4) – Recherche & Entscheidung
+
+**Kernproblem:** iOS und Android haben keine gemeinsame, offene Direktfunk-Technik. Apple nutzt *Multipeer Connectivity*, Android *Wi-Fi Direct / Nearby*. Stand der Flutter-Plugins (Dez. 2026):
+
+| Plugin | Technik | iOS ↔ Android? | Bewertung |
+|---|---|---|---|
+| `nearby_service` | Android Wi-Fi Direct, iOS Multipeer | **Nein** (laut Doku nur Android↔Android, iOS↔iOS) | Nur als Fallback für gleiche Plattform |
+| `flutter_nearby_connections(_plus)` | Android Nearby, iOS Multipeer | Nein | wie oben, teils veraltet |
+| `nearby_cross` 1.0.2 (Aug. 2024) | Google Nearby Connections auf beiden Plattformen | **Ja, laut Beschreibung** | Einziger echter Cross-Plattform-Kandidat; iOS-Setup aufwendig (Swift Package in Xcode), wenig verbreitet → **Risiko, muss im Spike getestet werden** |
+| Lokales Netzwerk (eigene TCP-Sockets, `dart:io`) | WLAN oder **Hotspot** eines Handys | **Ja** | Kein Plugin-Risiko, beliebig viele Spieler, funktioniert ohne Internet. Einschränkung: Alle müssen im selben WLAN/Hotspot sein |
+
+**Entscheidung (zweistufig):**
+1. **Transport A – „Lokales Netzwerk“ (zuerst, zuverlässig):** Ein Gerät ist *Host* (TCP-Server auf Port 47474), die anderen verbinden sich. Entdeckung per UDP-Broadcast im Netz; zusätzlich **QR-Code** mit `ip:port` als Rückfall. Funktioniert im gleichen WLAN, im Hotspot eines Handys (auch ohne mobile Daten) und unterwegs. Unterstützt 2–8 Spieler (Party).
+   - *Einschränkung Flugzeug:* Android kann einen lokalen Hotspot auch im Flugmodus öffnen (WLAN wieder einschalten). iPhones können im Flugmodus i. d. R. **keinen** Hotspot öffnen → im Flugzeug sollte ein Android-Gerät Hotspot sein, oder Bord-WLAN wird genutzt (dort funktioniert es ohne gebuchtes Internet oft, aber nicht garantiert, da Geräte im Bord-WLAN teils isoliert sind).
+   - iOS braucht die Berechtigung „Lokales Netzwerk“ (`NSLocalNetworkUsageDescription`, `NSBonjourServices`).
+2. **Transport B – „Direkt (Nearby)“ (Spike, danach entscheiden):** `nearby_cross` testen. Wenn iOS↔Android auf den Testgeräten ohne WLAN stabil läuft → als bevorzugte Option „Direkt verbinden“ anbieten (kein Hotspot nötig). Wenn nicht → nur Transport A ausliefern.
+
+**Protokoll (transportunabhängig):** JSON-Nachrichten, eine pro Zeile, mit `type`, `matchId`, `seq`, `payload`.
+`hello`, `lobby_state`, `sets_offer` (Fingerprints + Fragen der gewählten Sets), `start_match`, `category_chosen`, `joker_chosen`, `answers_submitted`, `match_result`, `ping/pong`, `bye`.
+**Host ist autoritativ:** Er kombiniert die Sets aller Spieler (Dedupe per Fingerprint, Abschnitt 4.4), würfelt Kategorien/Fragen und verteilt den fertigen Fragenkatalog. Clients senden nur ihre Antworten. Antworten werden erst nach Abschluss aller Spieler aufgedeckt (kein Schummeln durch Abwarten).
+
+**Duell vs. Party:**
+- *Duell* (2 Spieler, 2 Geräte): Regeln wie Abschnitt 5, beide spielen gleichzeitig.
+- *Party* (3–8 Spieler): Host wählt Kategorie (oder Abstimmung), Joker-Fragen rotieren (jeder wählt für den nächsten Spieler im Kreis), Rangliste am Ende.
+
+---
+
+## 8. KI-Prompt (zum Kopieren in der App)
+
+Wird in `lib/features/sets/prompt_text.dart` als Konstante abgelegt. Platzhalter in `{{…}}` füllt der Nutzer im Chat aus (oder die App setzt sie aus einem kleinen Formular: Thema, Anzahl Kategorien, Fragen je Kategorie, Schwierigkeit).
+
+```text
+Du bist ein Quiz-Autor. Erstelle ein Fragen-Set für die Quiz-App „Quizzy“.
+
+THEMA: {{Thema, z. B. „Filme der 90er“}}
+ANZAHL KATEGORIEN: {{z. B. 4}}
+FRAGEN PRO KATEGORIE: {{mindestens 5, empfohlen 12}}
+SCHWIERIGKEIT: {{leicht / gemischt / schwer}}
+SPRACHE: Deutsch
+
+REGELN:
+- Jede Frage hat genau 1 richtige und genau 3 falsche Antworten.
+- Falsche Antworten müssen plausibel sein, gleicher Typ und ähnliche Länge wie die richtige.
+- Antworten höchstens 60 Zeichen, Fragen höchstens 200 Zeichen.
+- Keine Fragen, deren Antwort sich schnell ändert (aktuelle Rekorde, Amtsinhaber usw.), außer mit Jahresangabe.
+- Nur Fakten, bei denen du dir sicher bist. Keine doppelten Fragen.
+- "difficulty": 1 = leicht, 2 = mittel, 3 = schwer.
+- "icon" ist genau einer dieser Werte: quiz, public, history_edu, science, sports_soccer, movie, music_note, menu_book, palette, pets, restaurant, computer, flag, calculate, theater_comedy, star
+- "explanation" ist ein kurzer Satz mit Hintergrundinfo (optional, aber erwünscht).
+
+AUSGABE:
+Gib AUSSCHLIESSLICH gültiges JSON aus, ohne Erklärtext davor oder danach, ohne Kommentare, in genau dieser Struktur:
+
+{
+  "format": "quizzy-set",
+  "version": 1,
+  "name": "<Name des Sets, max. 40 Zeichen>",
+  "description": "<ein Satz>",
+  "language": "de",
+  "categories": [
+    {
+      "name": "<Kategoriename, max. 30 Zeichen>",
+      "icon": "<icon>",
+      "questions": [
+        {
+          "question": "<Frage>",
+          "correct": "<richtige Antwort>",
+          "wrong": ["<falsch 1>", "<falsch 2>", "<falsch 3>"],
+          "explanation": "<kurzer Satz>",
+          "difficulty": 2
+        }
+      ]
+    }
+  ]
+}
+
+Wenn die Ausgabe zu lang wird, erstelle lieber weniger Fragen, aber immer vollständiges, gültiges JSON.
+```
+
+**Import-Robustheit:** Der Importer entfernt vor dem Parsen Markdown-Codezäune (```json … ```) und Text vor der ersten `{` bzw. nach der letzten `}` – Chat-KIs halten sich nicht immer an „nur JSON“.
+
+---
+
+## 9. Aufgaben je Schritt
+
+Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tasks innerhalb eines Schritts in der angegebenen Reihenfolge abarbeiten; Abhängigkeiten stehen dabei.
+
+### Schritt 1 – Konzept & Grundgerüst
+
+**1.1 Flutter-Projekt anlegen**
+- Ziel: Lauffähiges Grundprojekt.
+- Umsetzung: `flutter create --org de.dmnkels --project-name quizzy --platforms ios,android .`; `pubspec.yaml` mit Paketen aus Abschnitt 3 (ohne Schritt-4-Pakete); `analysis_options.yaml` mit `flutter_lints` + `prefer_const_constructors`, `always_declare_return_types`; Ordnerstruktur aus Abschnitt 2 mit `.gitkeep`; App-Name „Quizzy“ (Android `android:label`, iOS `CFBundleDisplayName`); Hochformat erzwingen.
+- AK: `flutter analyze` sauber; `flutter test` läuft (ein Platzhaltertest); App startet auf Android-Emulator mit leerem Home-Screen „Quizzy“.
+
+**1.2 CI (GitHub Actions)**
+- Ziel: Jeder PR wird automatisch geprüft, Android-APK wird gebaut.
+- Dateien: `.github/workflows/ci.yml`.
+- Umsetzung: Job auf `ubuntu-latest`: `subosito/flutter-action` (stable), `flutter pub get`, `dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`, `flutter build apk --debug`; APK als Artefakt hochladen (`quizzy-debug.apk`).
+- AK: Workflow läuft bei Push/PR grün; APK ist im Actions-Lauf herunterladbar.
+
+**1.3 Theme & Design-Tokens**
+- Dateien: `lib/core/theme/colors.dart`, `typography.dart`, `spacing.dart`, `app_theme.dart`, `assets/fonts/*`.
+- Umsetzung: Farben aus Abschnitt 6 als `AppColors`; Schriften Inter + Fraunces als Assets eingebunden (OFL-Lizenzdatei mitliefern); `AppSpacing` (4, 8, 16, 24, 32, 48); `AppRadius` (12, 20); `AppTheme.dark()` mit Material 3, `ColorScheme` aus Tokens, gestylte `FilledButton`, `Card`, `AppBar`, `InputDecoration`.
+- AK: Home-Screen nutzt Theme; keine Hex-Werte außerhalb `colors.dart` (Grep-Check); Widget-Test prüft, dass `AppTheme.dark().colorScheme.primary == AppColors.gold`.
+
+**1.4 Strings & Basis-Widgets**
+- Dateien: `lib/core/strings.dart`, `lib/core/widgets/primary_button.dart`, `secondary_button.dart`, `app_card.dart`, `answer_tile.dart`, `section_header.dart`, `joker_badge.dart`.
+- Umsetzung: `AnswerTile` mit Zuständen `idle, selected, correct, wrong, revealedCorrect`; `JokerBadge` (Blitz-Icon + „Joker-Frage“, gold).
+- AK: Widget-Tests für jeden `AnswerTile`-Zustand (richtige Farbe/Icon); alle Texte aus `S`.
+
+**1.5 Datenmodelle**
+- Dateien: `lib/data/models/*.dart` gemäß 4.1; `lib/core/utils/text_normalize.dart` (4.4).
+- Umsetzung: Handgeschriebenes `fromJson/toJson`, `copyWith`, `==/hashCode`. `Question.fingerprint` als Getter.
+- AK: Unit-Tests: Roundtrip `toJson → fromJson` ist gleich; `normalize("Ä-Bär?!  ")== "ae baer"`; zwei Fragen mit unterschiedlicher Groß-/Kleinschreibung haben gleichen Fingerprint.
+
+**1.6 Default-Set erstellen**
+- Datei: `assets/sets/default_de.json` im **Import-Format** (4.2).
+- Umsetzung: 8 Kategorien × 15 Fragen = 120 Fragen, Deutsch, gemischte Schwierigkeit, mit Erklärung: Geografie, Geschichte, Wissenschaft & Natur, Sport, Film & Serien, Musik, Essen & Trinken, Technik & Internet. Nur zeitlose Fakten.
+- AK: Datei besteht den `SetValidator` (Task 1.9) ohne Fehler und Warnungen; keine Duplikate; jede Kategorie ≥ 15 Fragen.
+
+**1.7 Logo, App-Icon, Splash**
+- Dateien: `assets/branding/logo.svg`, `logo_wordmark.svg`, `icon_1024.png`, `icon_foreground.png`; `docs/DESIGN.md`; Konfiguration `flutter_launcher_icons` + `flutter_native_splash` in `pubspec.yaml`.
+- Umsetzung: Logo nach Konzept in Abschnitt 6 als SVG; PNGs daraus exportieren (1024 px, Adaptive-Icon-Vordergrund mit Sicherheitsrand); Icons + Splash generieren.
+- AK: App zeigt eigenes Icon auf Android & iOS; Splash in Nachtblau mit Logo; Home-Screen zeigt SVG-Logo; DESIGN.md beschreibt Farben, Schriften, Logo-Verwendung.
+
+**1.8 JsonFileStore & SetRepository (lesend)**
+- Dateien: `lib/data/storage/json_file_store.dart`, `lib/data/repositories/set_repository.dart`.
+- Umsetzung: `JsonFileStore` (read/write/delete/list im App-Dokumentenordner, Basisordner injizierbar für Tests). `SetRepository.loadAll()` liefert Default-Set (aus Asset, über Importer-Konvertierung) + eigene Sets; `setEnabled(id, bool)`; Riverpod-Provider `setRepositoryProvider`, `setsProvider`.
+- AK: Unit-Tests mit temporärem Ordner; Default-Set wird geladen, `isDefault == true`, `enabled` standardmäßig true und umschaltbar (persistiert).
+
+**1.9 SetValidator & SetImporter**
+- Dateien: `lib/data/import/set_validator.dart`, `set_importer.dart`.
+- Umsetzung: Regeln aus 4.3; `SetImporter.parse(String raw)` säubert Codezäune/Vor- und Nachtext (Abschnitt 8), validiert, konvertiert ins interne Modell, dedupliziert.
+- AK: Tests für jede Regel (gültig, fehlendes Feld, 2 falsche Antworten, doppelte Antworten, Kategorie mit 4 Fragen, unbekanntes Icon → Warnung, JSON in ```-Block, Text vor JSON).
+
+**1.10 Navigation & Home**
+- Dateien: `lib/core/router.dart`, `lib/features/home/home_screen.dart`, Platzhalter-Screens für alle Routen aus Abschnitt 6.
+- AK: Alle Routen erreichbar; Zurück-Navigation funktioniert; Home zeigt Logo + 3 Buttons + Einstellungen.
+
+**Abnahme Schritt 1:** APK aus CI installieren → App mit Icon/Splash startet, Home sieht „edel“ aus, Buttons führen zu Platzhaltern.
+
+### Schritt 2 – Lokaler Modus (ein Gerät, 2 Spieler)
+
+**2.1 QuestionPool**
+- Datei: `lib/domain/pool/question_pool.dart`.
+- Umsetzung: `QuestionPool.fromSets(List<QuestionSet>)`: nur aktive Sets, Kategorien nach normalisiertem Namen zusammenführen, Fragen per Fingerprint deduplizieren; `playableCategories(minQuestions)`.
+- AK: Tests: zwei Sets mit gleicher Kategorie „Geografie“/„geografie“ → eine Kategorie; doppelte Frage erscheint einmal; deaktiviertes Set fließt nicht ein.
+
+**2.2 MatchConfig & MatchState**
+- Dateien: `lib/domain/match/match_config.dart`, `match_state.dart`.
+- Umsetzung: Config-Werte aus Abschnitt 5; `MatchPhase`-Enum (Abschnitt 1); `MatchState` unveränderlich mit Spielern, Kategorie, Fragen je Spieler, Joker-Zuordnung, Antworten, aktuellem Spieler/Index.
+- AK: Kompiliert, Unit-Test für `copyWith` und Standardwerte.
+
+**2.3 MatchEngine**
+- Datei: `lib/domain/match/match_engine.dart`.
+- Umsetzung: Reine Funktionen mit injizierbarem `Random` (deterministische Tests): `categoryOptions()`, `jokerOptions(forPlayer)`, `buildQuestions()` (Regeln Abschnitt 5.3), `answer(questionIndex, chosenIndex, timeMs)`, `nextPhase()`. Antworten mischen und `shownAnswers/correctIndex` festhalten.
+- AK: Tests mit festem Seed: 4 unterschiedliche Kategorien; 4 Joker-Optionen ohne Überschneidung mit den gemeinsamen 4 Fragen; jeder Spieler hat 5 Fragen, die letzte ist `isJoker`; Phasenfolge exakt wie Abschnitt 1.
+
+**2.4 Scoring**
+- Datei: `lib/domain/match/scoring.dart`.
+- AK: Tests: Joker richtig = 2 Punkte; Gleichstand → schnellerer gewinnt; exakt gleich → Unentschieden; Zeitüberschreitung = falsch.
+
+**2.5 LocalMatchController**
+- Datei: `lib/features/local_match/local_match_controller.dart` (Riverpod `Notifier<MatchState>`).
+- Umsetzung: verbindet Engine mit UI, Timer-Logik (Ticker, pausiert bei App im Hintergrund), Abbruch-Funktion.
+- AK: Controller-Tests mit `ProviderContainer` durchlaufen ein komplettes Match.
+
+**2.6 Setup-Screen**
+- Umsetzung: 2 Namensfelder (vorbelegt mit zuletzt genutzten Namen), Set-Auswahl als Chips (Standard: alle aktiven), Hinweis, wenn < 4 spielbare Kategorien; Start-Button.
+- AK: Leere Namen → Start deaktiviert; Namen werden gespeichert; Widget-Test.
+
+**2.7 Kategorie- & Joker-Screens**
+- Umsetzung: 4 Kategorie-Karten mit Icon und Name; Joker-Screen zeigt „<Name>, wähle eine Joker-Frage für <Gegner>“, 4 Fragetexte, `JokerBadge`; davor Übergabe-Screen.
+- AK: Auswahl führt zur nächsten Phase; Widget-Tests.
+
+**2.8 Übergabe-Screen**
+- Umsetzung: Vollflächig, „Gib das Handy an <Name>“, Tippen zum Starten; keine Infos über Antworten des Vorgängers.
+- AK: Wird vor jedem Spielerwechsel gezeigt.
+
+**2.9 Frage-Screen**
+- Umsetzung: Fortschritt (1/5), Kategorie, Timer-Balken, Frage, 4 `AnswerTile`s; Joker-Frage mit goldenem Rahmen + Badge; nach Antwort Feedback + „Weiter“; Haptik.
+- AK: Timer läuft ab → als falsch gewertet, richtige Antwort wird gezeigt; Doppeltipp verhindert; Widget-Test.
+
+**2.10 Ergebnis-Screen**
+- Umsetzung: Gewinner groß, Punkte animiert hochzählend, je Spieler richtig/falsch, Ø-Zeit, Joker-Ergebnis; Buttons „Fragen ansehen“, „Revanche“, „Zum Menü“.
+- AK: Revanche startet neues Match mit gleichen Spielern/Sets; Werte stimmen mit Scoring überein.
+
+**2.11 Review-Screen**
+- Umsetzung: Tabs je Spieler; je Frage: Text, alle 4 Antworten in gezeigter Reihenfolge, richtige grün, gewählte (falls falsch) rot, Joker-Badge, Erklärung.
+- AK: Zeigt beide Spieler; „Zeit abgelaufen“ wird angezeigt, wenn keine Antwort.
+
+**2.12 Verlauf**
+- Dateien: `lib/data/repositories/history_repository.dart`, `lib/features/history/history_screen.dart`.
+- Umsetzung: Match-Ende speichert `MatchRecord`; Liste neueste zuerst (Datum, Modus-Icon, Gegner, Ergebnis „4:3“, Sieg/Niederlage aus Sicht des zuerst eingetragenen Spielers); Kopf: Anzahl Spiele, Siege je Name, Trefferquote; „Verlauf löschen“ mit Bestätigung.
+- AK: Repository-Tests (speichern, laden, Limit 200); leerer Zustand mit freundlichem Text.
+
+**2.13 Einstellungen**
+- Umsetzung: Zeitlimit (10/20/30/aus), Ton, Haptik, App-Version.
+- AK: Werte persistiert und im Match berücksichtigt.
+
+**Abnahme Schritt 2:** Zwei Personen spielen ein komplettes Match auf einem Handy, sehen Auswertung + Review, Match erscheint im Verlauf.
+
+### Schritt 3 – Eigene Sets
+
+**3.1 Prompt-Screen**
+- Umsetzung: Kleines Formular (Thema, Anzahl Kategorien 1–8, Fragen je Kategorie 5–30, Schwierigkeit) → setzt Platzhalter im Prompt (Abschnitt 8); „Prompt kopieren“ (Zwischenablage + Snackbar); 3-Schritte-Anleitung („1. Kopieren 2. In ChatGPT/Claude/Gemini einfügen 3. Antwort kopieren und hier einfügen“).
+- AK: Kopierter Text enthält ausgefüllte Werte; Widget-Test.
+
+**3.2 Import-Screen**
+- Umsetzung: Großes Textfeld „JSON einfügen“ + Button „Aus Zwischenablage einfügen“ + „Datei wählen“ (`file_picker`, `.json`/`.txt`); „Prüfen“ → Vorschau (Name editierbar, Kategorien mit Fragenanzahl, Warnungen gelb, Fehler rot) → „Set speichern“.
+- AK: Fehlerhafte Eingabe zeigt verständliche deutsche Meldung; gültige Eingabe wird gespeichert und erscheint in `/sets`.
+
+**3.3 SetRepository schreibend**
+- Umsetzung: `save(set)`, `rename(id, name)`, `delete(id)` (wirft bei `isDefault`), Namenskonflikt → automatisch „(2)“ anhängen.
+- AK: Tests: Default nicht löschbar; Umbenennen persistiert.
+
+**3.4 Set-Liste & Detail**
+- Umsetzung: Liste mit Schalter aktiv/inaktiv, Fragenanzahl, Default mit Schloss-Symbol; Wischen/Menü zum Löschen (Bestätigungsdialog); Detail: Kategorien + Fragenanzahl, Umbenennen, Löschen, „Fragen ansehen“ (einfache Liste).
+- AK: Mindestens ein Set muss aktiv bleiben (letztes nicht deaktivierbar, Hinweis); Widget-Tests.
+
+**3.5 Set-Auswahl beim Spielen**
+- Umsetzung: Setup-Screen (2.6) nutzt die aktiven Sets als Vorauswahl; Spieler kann einzelne für dieses Match abwählen; Pool wird dedupliziert (2.1).
+- AK: Match mit nur eigenem Set funktioniert; Anzeige „X Fragen in Y Kategorien“.
+
+**3.6 Set exportieren/teilen (klein)**
+- Umsetzung: In Set-Detail „Als JSON kopieren“ (Import-Format), damit Sets zwischen Geräten per Messenger geteilt werden können.
+- AK: Export → Import ergibt identisches Set (Test).
+
+**Abnahme Schritt 3:** Prompt kopieren → in externer KI ausführen → Antwort einfügen → Set gespeichert → Match nur mit diesem Set spielen.
+
+### Schritt 4 – Duell & Party offline
+
+**4.0 Spike: Verbindungstechnik auf echten Geräten** *(nicht für Haiku – braucht Testgeräte und Abwägung)*
+- Umsetzung: Mini-Demo-App im Branch `spike/nearby`: (a) TCP über Hotspot, (b) `nearby_cross` iOS↔Android ohne WLAN.
+- AK: Ergebnis-Tabelle in `docs/NETWORK_SPIKE.md` (verbindet? Latenz? Abbrüche? Setup-Aufwand), Entscheidung ob Transport B ausgeliefert wird.
+
+**4.1 Transport-Schnittstelle & Protokoll**
+- Dateien: `lib/features/multiplayer/transport/transport.dart`, `protocol.dart`.
+- Umsetzung: `abstract class Transport { Stream<PeerEvent> events; Future<void> host(); Future<void> join(PeerAddress); void send(String peerId, Message m); void broadcast(Message m); Future<void> close(); }`; `Message`-Typen aus Abschnitt 7 mit `toJson/fromJson`; `FakeTransport` für Tests (In-Memory).
+- AK: Unit-Tests für (De-)Serialisierung aller Nachrichtentypen.
+
+**4.2 LanTransport**
+- Umsetzung: TCP-Server/Client (`dart:io`), Zeilen-basiertes JSON, Heartbeat (ping alle 3 s, Timeout 10 s), UDP-Broadcast-Discovery (Port 47475) mit Host-Name + Spielerzahl; iOS-Info.plist-Einträge, Android-Permissions (`INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`).
+- AK: Integrationstest mit zwei `LanTransport`-Instanzen über `localhost`.
+
+**4.3 Lobby (Host & Beitreten)**
+- Umsetzung: „Spiel erstellen“ (zeigt QR-Code + Liste verbundener Spieler) / „Spiel beitreten“ (gefundene Hosts automatisch, oder QR scannen); Hinweistext zu Hotspot/Flugmodus (Abschnitt 7).
+- AK: Zwei Geräte im selben WLAN finden sich und erscheinen gegenseitig in der Lobby.
+
+**4.4 Set-Abgleich**
+- Umsetzung: Jeder Spieler wählt seine Sets; Clients senden `sets_offer`; Host kombiniert via `QuestionPool` (dedupliziert), zeigt „X Fragen aus Y Sets“.
+- AK: Test mit `FakeTransport`: zwei Spieler mit überlappenden Sets → keine Duplikate im Pool.
+
+**4.5 NetworkMatchController (Duell)**
+- Umsetzung: Nutzt `MatchEngine` auf dem Host; Clients bekommen Kategorien/Fragen; beide antworten parallel; Ergebnis erst wenn beide fertig („Warte auf <Name>…“).
+- AK: Komplettes Duell über `FakeTransport` im Test; danach auf zwei Geräten.
+
+**4.6 Party (3–8 Spieler)**
+- Umsetzung: Joker-Rotation, Rangliste, Verlauf speichert alle Teilnehmer.
+- AK: Test mit 4 Fake-Spielern; Rangliste korrekt.
+
+**4.7 Verbindungsabbrüche**
+- Umsetzung: Reconnect-Versuch 15 s, sonst Spieler als „ausgeschieden“; Host-Abbruch → Clients sehen Meldung und kehren ins Menü zurück.
+- AK: Getestet mit `FakeTransport` (simulierter Abbruch).
+
+**4.8 (optional, nach Spike) NearbyTransport** mit `nearby_cross` hinter derselben Schnittstelle; Auswahl in der Lobby „Direkt“ / „WLAN/Hotspot“.
+
+**4.9 Einzelspieler** (klein, nutzt Engine): 10 Fragen, Highscore je Kategorie im Verlauf.
+
+**Abnahme Schritt 4:** Zwei Handys (iOS + Android) spielen ein Duell über Hotspot ohne Internet; Party mit 3 Geräten.
+
+---
+
+## 10. Vorschläge für weitere Spielmodi (nach Schritt 4)
+
+| Modus | Idee | Aufwand |
+|---|---|---|
+| **Blitzrunde** | 60 Sekunden, so viele Fragen wie möglich, falsche Antwort = −1 | klein |
+| **Survival** | Fragen bis zum ersten Fehler, Highscore | klein |
+| **Wetteinsatz** | Vor jeder Frage 1–3 Punkte setzen (nach Kategorie, vor dem Fragetext) | mittel |
+| **Turnier (Party)** | Mehrere Runden mit wechselnden Kategorien, Gesamtwertung | mittel |
+| **Team-Modus (Party)** | 2 Teams, Team berät sich, ein Gerät pro Team | mittel |
+| **Schätzfrage als Joker** | Zahlenfrage, wer näher dran ist gewinnt (neuer Fragetyp `estimate`) | mittel – braucht Formaterweiterung `version: 2` |
+
+---
+
+## 11. Testen auf echten Geräten (wichtig, da du nicht selbst programmierst)
+
+- **Android:** Debug-APK aus jedem CI-Lauf herunterladen (Task 1.2) und auf dem Handy installieren („Unbekannte Quellen erlauben“). Kein Mac nötig.
+- **iOS:** Apple erlaubt Installation nur signiert. Optionen: (a) Mac mit Xcode + kostenloser Apple-ID (App läuft 7 Tage), (b) Apple Developer Account (99 €/Jahr) + TestFlight über einen Cloud-Build-Dienst (z. B. Codemagic, hat kostenloses Kontingent). **Entscheidung offen** – vor Schritt 2 klären.
+
+---
+
+## 12. Offene Punkte für Dominik
+
+1. Name der gegnergewählten Frage: „Joker-Frage“ ok, oder lieber „Fallenfrage“ / „Gegnerfrage“?
+2. Joker-Frage zählt doppelt – einverstanden?
+3. iOS-Testweg (Abschnitt 11): Hast du einen Mac, oder lieber Apple Developer Account + TestFlight?
+4. Dunkles Design als Standard ok?
