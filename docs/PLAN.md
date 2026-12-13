@@ -231,10 +231,10 @@ Fingerprint einer Frage = `sha1(normalize(question) + "|" + normalize(correct))`
 ## 5. Spielregeln (Basismodus „Klassisch“)
 
 1. **Kategorie wählen:** Spieler A sieht 4 zufällige Kategorien aus dem Pool (nur Kategorien mit ≥ 5 Fragen) und wählt eine. Diese gilt für beide.
-2. **Joker-Frage wählen:** Jeder Spieler wählt für den **Gegner** eine Frage aus 4 zufälligen Fragen der Kategorie (Fragetext sichtbar, Antworten nicht). Name im UI: **„Joker-Frage“** mit eigenem Symbol (z. B. ⚡ / Material `bolt`) und goldener Kennzeichnung. *(Name ist Arbeitstitel, Alternativen: „Fallenfrage“, „Gegnerfrage“.)*
-3. **Fragen:** Jeder Spieler erhält 4 zufällige Fragen der Kategorie + die vom Gegner gewählte Joker-Frage = 5 Fragen. Die 4 Zufallsfragen eines Spielers enthalten nie die Joker-Frage, die er selbst bekommt. Beide Spieler bekommen **dieselben 4 Zufallsfragen** (fairer Vergleich); nur die Joker-Frage unterscheidet sich. Reihenfolge: 4 Zufallsfragen, Joker-Frage zuletzt (Spannung).
+2. **Gegnerfrage wählen:** Jeder Spieler wählt für den **Gegner** eine Frage aus 4 zufälligen Fragen der Kategorie (Fragetext sichtbar, Antworten nicht). Name im UI: **„Gegnerfrage“** mit eigenem Symbol (z. B. ⚡ / Material `bolt`) und goldener Kennzeichnung. *(Name ist Arbeitstitel, Alternativen: „Fallenfrage“, „Gegnerfrage“.)*
+3. **Fragen:** Jeder Spieler erhält 4 zufällige Fragen der Kategorie + die vom Gegner gewählte Gegnerfrage = 5 Fragen. Die 4 Zufallsfragen eines Spielers enthalten nie die Gegnerfrage, die er selbst bekommt. Beide Spieler bekommen **dieselben 4 Zufallsfragen** (fairer Vergleich); nur die Gegnerfrage unterscheidet sich. Reihenfolge: 4 Zufallsfragen, Gegnerfrage zuletzt (Spannung).
 4. **Antworten:** 4 Antworten gemischt, Zeitlimit 20 s pro Frage (einstellbar 10/20/30/aus). Nach Antwort kurzes Feedback (grün/rot, richtige Antwort markiert), Weiter-Button.
-5. **Punkte:** 1 Punkt pro richtiger Antwort; Joker-Frage richtig = 2 Punkte (Anreiz, schwere Joker zu wählen). Gleichstand → wer weniger Gesamtzeit brauchte, gewinnt; sonst Unentschieden.
+5. **Punkte:** 1 Punkt pro richtiger Antwort; Gegnerfrage richtig = 2 Punkte (Anreiz, schwere Joker zu wählen). Gleichstand → wer weniger Gesamtzeit brauchte, gewinnt; sonst Unentschieden.
 6. **Auswertung:** Gewinner, Punkte, richtig/falsch je Spieler, Durchschnittszeit, Joker-Erfolg. Button „Fragen ansehen“ → Liste aller Fragen beider Spieler mit gezeigter Antwortreihenfolge, richtiger Antwort, gewählter Antwort, Erklärung.
 7. **Verlauf:** Datum, Modus, Gegner, richtig/falsch je Spieler, Sieger.
 
@@ -249,7 +249,7 @@ Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchC
 /play                  Modus wählen: Einzelspieler · Lokal · Duell · Party (nicht fertige Modi: „Bald verfügbar“)
 /play/local/setup      Spielernamen (2), Set-Auswahl (Chips), Start
 /play/local/category   Kategorie-Auswahl (4 Karten)
-/play/local/joker      Joker-Frage wählen (Übergabe-Hinweis davor)
+/play/local/joker      Gegnerfrage wählen (Übergabe-Hinweis davor)
 /play/local/handover   „Gib das Handy an <Name>“ (verdeckt, Tippen zum Fortfahren)
 /play/local/question   Frage + 4 Antworten + Timer + Fortschritt (1/5)
 /play/result           Auswertung
@@ -268,7 +268,7 @@ Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchC
 - Dezente Animationen (200–300 ms): Antwort-Feedback, Kartenauswahl, Punktezähler.
 - Haptisches Feedback bei Antwort (richtig: leicht, falsch: mittel).
 
-**Logo/Icon-Konzept:** Wortmarke „Quizzy“ in Serif-Display-Schrift; Bildmarke: stilisierte Sprechblase, deren Ausschnitt ein „Q“ bildet, der Q-Strich als goldener Blitz (Verweis auf die Joker-Frage). Icon: Bildmarke gold auf Nachtblau. Wird in Task 1.7 als SVG erstellt.
+**Logo/Icon-Konzept:** Wortmarke „Quizzy“ in Serif-Display-Schrift; Bildmarke: stilisierte Sprechblase, deren Ausschnitt ein „Q“ bildet, der Q-Strich als goldener Blitz (Verweis auf die Gegnerfrage). Icon: Bildmarke gold auf Nachtblau. Wird in Task 1.7 als SVG erstellt.
 
 ---
 
@@ -295,7 +295,7 @@ Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchC
 
 **Duell vs. Party:**
 - *Duell* (2 Spieler, 2 Geräte): Regeln wie Abschnitt 5, beide spielen gleichzeitig.
-- *Party* (3–8 Spieler): Host wählt Kategorie (oder Abstimmung), Joker-Fragen rotieren (jeder wählt für den nächsten Spieler im Kreis), Rangliste am Ende.
+- *Party* (3–8 Spieler): Host wählt Kategorie (oder Abstimmung), Gegnerfragen rotieren (jeder wählt für den nächsten Spieler im Kreis), Rangliste am Ende.
 
 ---
 
@@ -379,7 +379,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 **1.4 Strings & Basis-Widgets**
 - Dateien: `lib/core/strings.dart`, `lib/core/widgets/primary_button.dart`, `secondary_button.dart`, `app_card.dart`, `answer_tile.dart`, `section_header.dart`, `joker_badge.dart`.
-- Umsetzung: `AnswerTile` mit Zuständen `idle, selected, correct, wrong, revealedCorrect`; `JokerBadge` (Blitz-Icon + „Joker-Frage“, gold).
+- Umsetzung: `AnswerTile` mit Zuständen `idle, selected, correct, wrong, revealedCorrect`; `JokerBadge` (Blitz-Icon + „Gegnerfrage“, gold).
 - AK: Widget-Tests für jeden `AnswerTile`-Zustand (richtige Farbe/Icon); alle Texte aus `S`.
 
 **1.5 Datenmodelle**
@@ -444,7 +444,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - AK: Leere Namen → Start deaktiviert; Namen werden gespeichert; Widget-Test.
 
 **2.7 Kategorie- & Joker-Screens**
-- Umsetzung: 4 Kategorie-Karten mit Icon und Name; Joker-Screen zeigt „<Name>, wähle eine Joker-Frage für <Gegner>“, 4 Fragetexte, `JokerBadge`; davor Übergabe-Screen.
+- Umsetzung: 4 Kategorie-Karten mit Icon und Name; Joker-Screen zeigt „<Name>, wähle eine Gegnerfrage für <Gegner>“, 4 Fragetexte, `JokerBadge`; davor Übergabe-Screen.
 - AK: Auswahl führt zur nächsten Phase; Widget-Tests.
 
 **2.8 Übergabe-Screen**
@@ -452,7 +452,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - AK: Wird vor jedem Spielerwechsel gezeigt.
 
 **2.9 Frage-Screen**
-- Umsetzung: Fortschritt (1/5), Kategorie, Timer-Balken, Frage, 4 `AnswerTile`s; Joker-Frage mit goldenem Rahmen + Badge; nach Antwort Feedback + „Weiter“; Haptik.
+- Umsetzung: Fortschritt (1/5), Kategorie, Timer-Balken, Frage, 4 `AnswerTile`s; Gegnerfrage mit goldenem Rahmen + Badge; nach Antwort Feedback + „Weiter“; Haptik.
 - AK: Timer läuft ab → als falsch gewertet, richtige Antwort wird gezeigt; Doppeltipp verhindert; Widget-Test.
 
 **2.10 Ergebnis-Screen**
@@ -504,7 +504,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 ### Schritt 4 – Duell & Party offline
 
-**4.0 Spike: Verbindungstechnik auf echten Geräten** *(nicht für Haiku – braucht Testgeräte und Abwägung)*
+**4.0 (entfällt, siehe Entscheidung in Abschnitt 12)**
 - Umsetzung: Mini-Demo-App im Branch `spike/nearby`: (a) TCP über Hotspot, (b) `nearby_cross` iOS↔Android ohne WLAN.
 - AK: Ergebnis-Tabelle in `docs/NETWORK_SPIKE.md` (verbindet? Latenz? Abbrüche? Setup-Aufwand), Entscheidung ob Transport B ausgeliefert wird.
 
@@ -537,7 +537,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - Umsetzung: Reconnect-Versuch 15 s, sonst Spieler als „ausgeschieden“; Host-Abbruch → Clients sehen Meldung und kehren ins Menü zurück.
 - AK: Getestet mit `FakeTransport` (simulierter Abbruch).
 
-**4.8 (optional, nach Spike) NearbyTransport** mit `nearby_cross` hinter derselben Schnittstelle; Auswahl in der Lobby „Direkt“ / „WLAN/Hotspot“.
+**4.8 (entfällt)**  mit `nearby_cross` hinter derselben Schnittstelle; Auswahl in der Lobby „Direkt“ / „WLAN/Hotspot“.
 
 **4.9 Einzelspieler** (klein, nutzt Engine): 10 Fragen, Highscore je Kategorie im Verlauf.
 
@@ -561,13 +561,18 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 ## 11. Testen auf echten Geräten (wichtig, da du nicht selbst programmierst)
 
 - **Android:** Debug-APK aus jedem CI-Lauf herunterladen (Task 1.2) und auf dem Handy installieren („Unbekannte Quellen erlauben“). Kein Mac nötig.
-- **iOS:** Apple erlaubt Installation nur signiert. Optionen: (a) Mac mit Xcode + kostenloser Apple-ID (App läuft 7 Tage), (b) Apple Developer Account (99 €/Jahr) + TestFlight über einen Cloud-Build-Dienst (z. B. Codemagic, hat kostenloses Kontingent). **Entscheidung offen** – vor Schritt 2 klären.
+- **iOS:** Apple erlaubt Installation nur signiert. Optionen: (a) Mac mit Xcode + kostenloser Apple-ID (App läuft 7 Tage), (b) Apple Developer Account (99 €/Jahr) + TestFlight über einen Cloud-Build-Dienst (z. B. Codemagic, hat kostenloses Kontingent). **Entscheidung offen:** kein Mac vorhanden. Weg siehe Abschnitt 12, Punkt 3. Vor Schritt 2 klären.
 
 ---
 
-## 12. Offene Punkte für Dominik
+## 12. Entscheidungen (Stand 13.12.2026)
 
-1. Name der gegnergewählten Frage: „Joker-Frage“ ok, oder lieber „Fallenfrage“ / „Gegnerfrage“?
-2. Joker-Frage zählt doppelt – einverstanden?
-3. iOS-Testweg (Abschnitt 11): Hast du einen Mac, oder lieber Apple Developer Account + TestFlight?
-4. Dunkles Design als Standard ok?
+1. **Name der Gegnerfrage:** „Gegnerfrage“ (Badge zeigt „Gegnerfrage“). Code-Bezeichner bleiben `isJoker` usw.
+2. **Doppelte Punkte:** Richtige Gegnerfrage = 2 Punkte. Bestätigt.
+3. **iOS-Test:** Kein Mac vorhanden. Die App ist nur privat. Zwei Wege:
+   - **Kostenlos:** Build auf einem Cloud-Mac (GitHub Actions macOS oder Codemagic), danach Installation per Sideloadly (Windows) mit kostenloser Apple-ID. Nachteile: App läuft nur 7 Tage, max. 3 Apps gleichzeitig pro Apple-ID, Neuinstallation nötig.
+   - **Bequem:** Apple Developer Account (99 €/Jahr), Verteilung über TestFlight. Die App läuft dann ein Jahr.
+   - Preise und Limits vor Schritt 1 erneut prüfen. Entscheidung offen.
+4. **Design:** Dunkles Design als Standard. Bestätigt.
+5. **Netzwerk:** Mehrspieler nur über lokales Netzwerk bzw. Hotspot (TCP + UDP-Discovery, QR-Code als Rückfall). Der Nearby-Spike (4.0) und der optionale NearbyTransport (4.8) entfallen.
+   - Flugzeug: Funktioniert, wenn ein Android-Gerät den Hotspot öffnet. iPhones öffnen im Flugmodus meist keinen Hotspot.
