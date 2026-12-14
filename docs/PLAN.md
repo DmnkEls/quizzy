@@ -97,6 +97,7 @@ docs/ PLAN.md, DESIGN.md (ab Task 1.7)
 | Datei-Import | `file_picker` | JSON-Datei aus Dateien-App / Downloads wählen |
 | Zwischenablage | `flutter/services` (eingebaut) | Prompt kopieren, JSON einfügen |
 | Vektorlogo | `flutter_svg` | Logo im UI |
+| Material-Widgets | `material_ui` | Ersetzt `package:flutter/material.dart` im aktuellen Flutter-SDK (Deprecation-Hinweis). Vom Flutter-Template gesetzt, in Task 1.1 übernommen |
 | App-Icon | `flutter_launcher_icons` (dev) | Icons für iOS/Android aus einer PNG |
 | Splash | `flutter_native_splash` (dev) | Einheitlicher Startbildschirm |
 | Tests | `flutter_test`, `mocktail` (dev) | Standard |
