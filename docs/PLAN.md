@@ -569,10 +569,34 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 1. **Name der Gegnerfrage:** „Gegnerfrage“ (Badge zeigt „Gegnerfrage“). Code-Bezeichner bleiben `isJoker` usw.
 2. **Doppelte Punkte:** Richtige Gegnerfrage = 2 Punkte. Bestätigt.
-3. **iOS-Test:** Kein Mac vorhanden. Die App ist nur privat. Zwei Wege:
+3. **iOS:** Vorerst kein natives iOS. iPhone-Spieler treten per Browser bei (siehe Abschnitt 13). Der iOS-Testweg für eine native App bleibt offen und wird später entschieden.
    - **Kostenlos:** Build auf einem Cloud-Mac (GitHub Actions macOS oder Codemagic), danach Installation per Sideloadly (Windows) mit kostenloser Apple-ID. Nachteile: App läuft nur 7 Tage, max. 3 Apps gleichzeitig pro Apple-ID, Neuinstallation nötig.
    - **Bequem:** Apple Developer Account (99 €/Jahr), Verteilung über TestFlight. Die App läuft dann ein Jahr.
    - Preise und Limits vor Schritt 1 erneut prüfen. Entscheidung offen.
 4. **Design:** Dunkles Design als Standard. Bestätigt.
 5. **Netzwerk:** Mehrspieler nur über lokales Netzwerk bzw. Hotspot (TCP + UDP-Discovery, QR-Code als Rückfall). Der Nearby-Spike (4.0) und der optionale NearbyTransport (4.8) entfallen.
    - Flugzeug: Funktioniert, wenn ein Android-Gerät den Hotspot öffnet. iPhones öffnen im Flugmodus meist keinen Hotspot.
+
+## 13. Option: Browser-Beitritt für iPhones (Stand 14.12.2026)
+
+**Idee:** Ein Android-Gerät ist Host und startet im Hintergrund einen lokalen Webserver. Die iPhone-Spieler scannen einen QR-Code mit der Kamera-App, die Seite öffnet sich in Safari, und sie spielen ohne Installation. Kein App-Store, kein Mac, keine Apple-ID nötig.
+
+**Machbarkeit: ja.**
+- Host (Android): Die Flutter-App startet `HttpServer` aus `dart:io` auf Port 47474. Sie liefert die Web-Oberfläche aus `assets/web/` aus und öffnet einen WebSocket unter `/ws` für das Protokoll aus Abschnitt 7.
+- QR-Code: enthält `http://<Host-IP>:47474/?room=<code>`. Die IP des Hosts steht im Hotspot-/WLAN-Netz fest.
+- Client (iPhone, Safari): Eine einfache HTML/JS-Seite (kein Flutter Web, damit sie klein bleibt und ohne Build läuft). Sie zeigt Namenseingabe, Lobby, Fragen, Antworten und Auswertung.
+- Offline: Funktioniert im Hotspot oder im lokalen WLAN ohne Internet, auch im Flugzeug, sofern der Android-Host den Hotspot öffnet.
+
+**Einschränkungen (ehrlich):**
+- Safari braucht eine Seite über `http`, nicht `https`. Das ist im lokalen Netz unproblematisch, bedeutet aber: kein Offline-Cache per Service Worker und kein Kamerazugriff über die Web-Seite (der QR-Scan läuft über die normale Kamera-App).
+- iOS pausiert Browser-Tabs, sobald das Handy gesperrt wird oder die App wechselt. Die Verbindung bricht dann ab. Im Spiel muss der Spieler die Seite offen lassen. Das Reconnect aus Task 4.7 greift dann.
+- Keine Push-Benachrichtigungen.
+- Ob Safari im lokalen Netz ohne Zusatzabfrage funktioniert, testen wir im Spike (Task 4.0b). Nach aktuellem Stand sollte es klappen, ist aber nicht garantiert.
+
+**Zusätzliche Tasks (Schritt 4):**
+- **4.0b Spike Browser-Beitritt:** Minimaler `HttpServer` auf Android mit einer Testseite plus WebSocket-Echo. iPhone verbindet sich über QR-Code. AK: Seite lädt in Safari, Echo funktioniert, Flugmodus-Hotspot getestet. Ergebnis in `docs/NETWORK_SPIKE.md`.
+- **4.2b Web-Client:** `assets/web/index.html`, `app.js`, `style.css`. Gleiches Protokoll wie 4.1. Responsive, dunkles Design, Texte auf Deutsch. AK: Alle Nachrichtentypen aus 4.1 werden verarbeitet; Test im Browser (Desktop) mit lokalem Server.
+- **4.2c Host-Webserver:** Dart-Klasse `WebHost` in `lib/features/multiplayer/transport/web_host.dart`. Liefert `assets/web/`, öffnet `/ws`, gibt QR-URL aus. AK: Test mit zwei Verbindungen aus `dart:io`-Client.
+- **4.3b QR-Anzeige:** In der Lobby des Hosts QR-Code und Klartext-URL zeigen. AK: Widget-Test, URL im QR entspricht der Host-IP.
+
+**Konsequenz für den Plan:** Die Spieler-Geräte müssen nicht mehr die App installiert haben. Das macht die Mehrspieler-Funktion für iPhones unabhängig von einem iOS-Build. Der Host bleibt eine Android-App (APK aus CI, Task 1.2).
