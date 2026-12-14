@@ -12,10 +12,11 @@ concurrency:
 
 jobs:
   build:
-    # Runs on the self-hosted runner (NAS) so it doesn't use the GitHub
-    # Actions budget. Repository variable CI_RUNS_ON overrides the labels,
-    # e.g. '["self-hosted","nas"]' or '"ubuntu-latest"'.
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted","Linux","X64"]') }}
+    # GitHub-hosted by default (free for public repos). Repository variable
+    # CI_RUNS_ON switches to another runner, e.g. '["self-hosted","Linux"]'.
+    # Never use a self-hosted runner while the repo is public: pull requests
+    # from forks could run code on it.
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +24,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      # GitHub's own runners ship the Android SDK; a self-hosted runner
-      # usually doesn't, so install it here (skipped if already present).
+      # GitHub's runners ship the Android SDK; this also covers runners
+      # that don't.
       - uses: android-actions/setup-android@v3
       - uses: subosito/flutter-action@v2
         with:
