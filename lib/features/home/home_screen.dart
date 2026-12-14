@@ -1,11 +1,13 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/strings.dart';
-import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/widgets/app_logo.dart';
+import '../../core/widgets/primary_button.dart';
+import '../../core/widgets/secondary_button.dart';
 
-/// Startseite: Wortmarke und die drei Hauptbereiche.
+/// Startseite: Logo und die drei Hauptbereiche.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -15,7 +17,6 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(S.appName),
         actions: [
           IconButton(
             tooltip: S.homeSettingsTooltip,
@@ -26,45 +27,40 @@ class HomeScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: AppSpacing.xl),
+              const AppLogo(),
+              const SizedBox(height: AppSpacing.sm),
               Text(
-                S.appName,
+                S.appTagline,
                 textAlign: TextAlign.center,
-                style: textTheme.displayMedium?.copyWith(
-                  color: AppColors.gold,
-                  fontWeight: FontWeight.w700,
+                style: textTheme.bodyLarge?.copyWith(
+                  color: textTheme.bodySmall?.color,
                 ),
               ),
               const Spacer(),
-              FilledButton(
+              PrimaryButton(
+                label: S.homePlay,
                 onPressed: () => context.push('/play'),
-                child: const Text(S.homePlay),
               ),
-              const SizedBox(height: AppSpacing.md),
-              OutlinedButton(
+              const SizedBox(height: AppSpacing.md - 4),
+              SecondaryButton(
+                label: S.homeSets,
                 onPressed: () => context.push('/sets'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  foregroundColor: AppColors.textPrimary,
-                  side: const BorderSide(color: AppColors.surfaceHigh),
-                ),
-                child: const Text(S.homeSets),
               ),
-              const SizedBox(height: AppSpacing.md),
-              OutlinedButton(
+              const SizedBox(height: AppSpacing.md - 4),
+              SecondaryButton(
+                label: S.homeHistory,
                 onPressed: () => context.push('/history'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  foregroundColor: AppColors.textPrimary,
-                  side: const BorderSide(color: AppColors.surfaceHigh),
-                ),
-                child: const Text(S.homeHistory),
               ),
-              const SizedBox(height: AppSpacing.xl),
             ],
           ),
         ),
