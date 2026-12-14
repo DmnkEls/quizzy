@@ -6,15 +6,26 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Runs on the self-hosted runner (NAS) so it doesn't use the GitHub
+    # Actions budget. Repository variable CI_RUNS_ON overrides the labels,
+    # e.g. '["self-hosted","nas"]' or '"ubuntu-latest"'.
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["self-hosted","Linux","X64"]') }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+      # GitHub's own runners ship the Android SDK; a self-hosted runner
+      # usually doesn't, so install it here (skipped if already present).
+      - uses: android-actions/setup-android@v3
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
