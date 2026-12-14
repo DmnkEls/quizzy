@@ -36,11 +36,17 @@ jobs:
         run: flutter analyze
       - name: Test
         run: flutter test
-      - name: Build debug APK
-        run: flutter build apk --debug
-      - name: Rename APK
-        run: cp build/app/outputs/flutter-apk/app-debug.apk quizzy-debug.apk
+      # Release build, one APK per CPU type. A phone only needs one of them
+      # (arm64-v8a for almost all current phones), so each file is much smaller
+      # than a debug build with all architectures.
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi
+      - name: Collect APKs
+        run: |
+          mkdir -p apk-out
+          cp build/app/outputs/flutter-apk/app-*-release.apk apk-out/
+          ls -la apk-out
       - uses: actions/upload-artifact@v4
         with:
-          name: quizzy-debug-apk
-          path: quizzy-debug.apk
+          name: quizzy-release-apk
+          path: apk-out/
