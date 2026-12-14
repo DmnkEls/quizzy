@@ -170,4 +170,58 @@ abstract final class S {
   static const String settingsVersion = 'Version';
   static const String settingsOffline = 'Internet nötig';
   static const String settingsOfflineValue = 'Nein';
+
+  // Sets
+  static const String setsNew = 'Neues Set';
+  static const String setsCreateWithAi = 'Mit KI erstellen';
+  static const String setsLocked = 'Standard-Set, nicht änderbar';
+  static const String setsKeepOne = 'Mindestens ein Set muss aktiv bleiben.';
+  static String setsQuestionsCategories(int questions, int categories) =>
+      '$questions Fragen in $categories Kategorien';
+  static String setsDeleteTitle(String name) => 'Set „$name“ löschen?';
+  static const String setsDeleteText =
+      'Das Set und seine Fragen werden entfernt. Gespielte Matches im Verlauf bleiben.';
+  static const String setsDelete = 'Löschen';
+  static const String setsDeleted = 'Set gelöscht';
+  static const String setsRename = 'Umbenennen';
+  static const String setsRenameHint = 'Neuer Name';
+  static String setsSaved(String name) => '„$name“ gespeichert';
+  static const String setsCopyJson = 'Als JSON kopieren';
+  static const String setsCopied = 'In die Zwischenablage kopiert';
+  static const String setsViewQuestions = 'Fragen ansehen';
+  static const String setsEmptyCategory = 'Keine Fragen';
+  static const String setsSave = 'Speichern';
+
+  // KI-Prompt
+  static const String promptIntro =
+      'Fülle das Formular aus und kopiere den Text. Ein KI-Chat erstellt daraus dein Set.';
+  static const String promptTopic = 'Thema';
+  static const String promptTopicHint = 'z. B. Filme der 90er';
+  static const String promptTopicMissing = 'Bitte ein Thema eingeben.';
+  static String promptCategories(int n) => 'Kategorien: $n';
+  static String promptQuestions(int n) => 'Fragen pro Kategorie: $n';
+  static const String promptDifficulty = 'Schwierigkeit';
+  static const String promptEasy = 'leicht';
+  static const String promptMixed = 'gemischt';
+  static const String promptHard = 'schwer';
+  static const String promptCopy = 'Prompt kopieren';
+  static const String promptCopied = 'Prompt kopiert';
+  static const String promptSteps =
+      '1. Prompt kopieren\n2. In ChatGPT, Claude oder Gemini einfügen\n3. Die Antwort kopieren und unter „Set importieren“ einfügen';
+
+  // Import
+  static const String importPasteHint = 'JSON hier einfügen';
+  static const String importFromClipboard = 'Aus Zwischenablage einfügen';
+  static const String importFromFile = 'Datei wählen';
+  static const String importCheck = 'Prüfen';
+  static const String importEmptyInput = 'Bitte zuerst einen Text einfügen.';
+  static const String importClipboardEmpty = 'Die Zwischenablage ist leer.';
+  static const String importFileFailed =
+      'Die Datei konnte nicht gelesen werden.';
+  static const String importNameLabel = 'Name des Sets';
+  static const String importWarnings = 'Hinweise';
+  static const String importErrors = 'Das konnte nicht übernommen werden';
+  static String importPreview(int questions, int categories) =>
+      '$questions Fragen in $categories Kategorien';
+  static const String importSave = 'Set speichern';
 }

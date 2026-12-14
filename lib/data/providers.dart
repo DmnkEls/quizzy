@@ -45,6 +45,18 @@ class SetsNotifier extends AsyncNotifier<List<QuestionSet>> {
     await repo.setEnabled(id, enabled);
     state = AsyncData(await repo.loadAll());
   }
+
+  Future<void> save(QuestionSet set) async {
+    final repo = await ref.read(setRepositoryProvider.future);
+    await repo.save(set);
+    state = AsyncData(await repo.loadAll());
+  }
+
+  Future<void> delete(String id) async {
+    final repo = await ref.read(setRepositoryProvider.future);
+    await repo.delete(id);
+    state = AsyncData(await repo.loadAll());
+  }
 }
 
 final historyRepositoryProvider = FutureProvider<HistoryRepository>((

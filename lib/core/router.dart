@@ -1,6 +1,10 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/history/history_screen.dart';
+import '../features/sets/import_screen.dart';
+import '../features/sets/prompt_screen.dart';
+import '../features/sets/set_detail_screen.dart';
+import '../features/sets/sets_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/local_match/local_game_screen.dart';
 import '../features/local_match/setup_screen.dart';
@@ -46,17 +50,20 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/sets',
-      builder: (context, state) => const PlaceholderScreen(title: S.titleSets),
+      builder: (context, state) => const SetsScreen(),
       routes: [
         GoRoute(
+          path: 'prompt',
+          builder: (context, state) => const PromptScreen(),
+        ),
+        GoRoute(
           path: 'import',
-          builder: (context, state) =>
-              const PlaceholderScreen(title: S.titleSetImport),
+          builder: (context, state) => const ImportScreen(),
         ),
         GoRoute(
           path: ':id',
           builder: (context, state) =>
-              const PlaceholderScreen(title: S.titleSetDetail),
+              SetDetailScreen(id: state.pathParameters['id']!),
         ),
       ],
     ),
