@@ -224,4 +224,13 @@ abstract final class S {
   static String importPreview(int questions, int categories) =>
       '$questions Fragen in $categories Kategorien';
   static const String importSave = 'Set speichern';
+
+  static const String difficultyEasy = 'leicht';
+  static const String difficultyMedium = 'mittel';
+  static const String difficultyHard = 'schwer';
+  static String difficultyLabel(int level) => switch (level) {
+    1 => difficultyEasy,
+    3 => difficultyHard,
+    _ => difficultyMedium,
+  };
 }

@@ -91,7 +91,8 @@ class SetDetailScreen extends ConsumerWidget {
                       dense: true,
                       title: Text(q.text),
                       subtitle: Text(
-                        q.answers.first,
+                        '${q.answers.first} · '
+                        '${S.difficultyLabel(q.difficulty)}',
                         style: textTheme.bodySmall?.copyWith(
                           color: AppColors.turquoise,
                         ),

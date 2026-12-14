@@ -410,7 +410,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 **1.6 Default-Set erstellen**
 - Datei: `assets/sets/default_de.json` im **Import-Format** (4.2).
-- Umsetzung: 8 Kategorien × 15 Fragen = 120 Fragen, Deutsch, gemischte Schwierigkeit, mit Erklärung: Geografie, Geschichte, Wissenschaft & Natur, Sport, Film & Serien, Musik, Essen & Trinken, Technik & Internet. Nur zeitlose Fakten.
+- Umsetzung: 16 Kategorien × 15 Fragen = 240 Fragen (rund 45 % leicht, 37 % mittel, 17 % schwer, Schwierigkeit je Frage), Deutsch, mit Erklärung. Erste 8: Geografie, Geschichte, Wissenschaft & Natur, Sport, Film & Serien, Musik, Essen & Trinken, Technik & Internet. Dazu: Literatur, Kunst, Tierwelt, Mathe & Logik, Politik, Weltall, Allgemeinwissen, Theater & Comedy. Nur zeitlose Fakten.
 - AK: Datei besteht den `SetValidator` (Task 1.9) ohne Fehler und Warnungen; keine Duplikate; jede Kategorie ≥ 15 Fragen.
 
 **1.7 Logo, App-Icon, Splash**

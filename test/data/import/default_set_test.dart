@@ -10,15 +10,15 @@ void main() {
     expect(result.errors, isEmpty);
     expect(result.warnings, isEmpty);
     final set = result.set!;
-    expect(set.categories, hasLength(8));
+    expect(set.categories, hasLength(16));
     for (final category in set.categories) {
       expect(category.questions.length, greaterThanOrEqualTo(15));
     }
-    expect(set.questionCount, 120);
+    expect(set.questionCount, 240);
     final fingerprints = {
       for (final c in set.categories)
         for (final q in c.questions) q.fingerprint,
     };
-    expect(fingerprints, hasLength(120));
+    expect(fingerprints, hasLength(240));
   });
 }
