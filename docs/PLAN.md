@@ -104,7 +104,7 @@ docs/ PLAN.md, DESIGN.md (ab Task 1.7)
 | Lints | `flutter_lints` (dev) | Standard |
 | **Schritt 4** | `nearby_cross` (Kandidat), `network_info_plus`, `qr_flutter`, `mobile_scanner`, `permission_handler` | siehe Abschnitt 7 |
 
-**Schriften:** werden als Asset gebündelt (kein Download zur Laufzeit, Flugmodus!). Vorschlag: *Inter* für Text, *Fraunces* oder *DM Serif Display* für Überschriften/Logo (beide frei lizenziert, OFL).
+**Schriften:** werden als Asset gebündelt (kein Download zur Laufzeit, Flugmodus!). *Inter* für Text, *Sora* für Überschriften und Logo (beide frei lizenziert, OFL). Entschieden 14.12.2026.
 
 **Bewusst nicht:** Godot/Unity (Quiz ist UI-lastig, keine Spielphysik; Flutter liefert edlere native UI), Firebase (kein Internet nötig), Codegen (freezed/json_serializable) – Modelle schreiben wir von Hand, damit jeder Task ohne build_runner auskommt.
 
@@ -269,7 +269,7 @@ Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchC
 - Dezente Animationen (200–300 ms): Antwort-Feedback, Kartenauswahl, Punktezähler.
 - Haptisches Feedback bei Antwort (richtig: leicht, falsch: mittel).
 
-**Logo/Icon-Konzept:** Wortmarke „Quizzy“ in Serif-Display-Schrift; Bildmarke: stilisierte Sprechblase, deren Ausschnitt ein „Q“ bildet, der Q-Strich als goldener Blitz (Verweis auf die Gegnerfrage). Icon: Bildmarke gold auf Nachtblau. Wird in Task 1.7 als SVG erstellt.
+**Logo/Icon-Konzept (entschieden 14.12.2026, Variante A „Blitz-Monogramm“):** Kräftiges, geometrisches „Q“ aus einem dicken Ring, der Q-Strich ist ein Blitz (Verweis auf die Gegnerfrage). App-Icon: nachtblaues Q auf goldener Fläche (leichter Verlauf). Wortmarke „Quizzy“ in *Sora* (ExtraBold). Vorlage: Mockup-Canvas „Quizzy Mockups“, Board „Logo A“. Wird in Task 1.7 als SVG umgesetzt.
 
 ---
 
@@ -291,8 +291,28 @@ Alle Zahlen (5 Fragen, 4 Kategorien, 4 Joker-Optionen, Punkte) stehen in `MatchC
 2. **Transport B – „Direkt (Nearby)“ (Spike, danach entscheiden):** `nearby_cross` testen. Wenn iOS↔Android auf den Testgeräten ohne WLAN stabil läuft → als bevorzugte Option „Direkt verbinden“ anbieten (kein Hotspot nötig). Wenn nicht → nur Transport A ausliefern.
 
 **Protokoll (transportunabhängig):** JSON-Nachrichten, eine pro Zeile, mit `type`, `matchId`, `seq`, `payload`.
-`hello`, `lobby_state`, `sets_offer` (Fingerprints + Fragen der gewählten Sets), `start_match`, `category_chosen`, `joker_chosen`, `answers_submitted`, `match_result`, `ping/pong`, `bye`.
+`hello`, `welcome` (mit Sitzungs-Token), `lobby_state`, `sets_summary` (nur Kategorien, Anzahl und kurze Fingerprints, keine Fragetexte), `questions_request` / `questions_supply` (Host holt nur die ausgewählten Fragen), `match_package` (alle Fragen eines Matches auf einmal), `start_match`, `category_chosen`, `joker_chosen`, `answer` (Frage-ID, Antwort-Index, Zeit), `match_result`, `resume` / `state_snapshot` (Wiederverbinden), `ping/pong`, `bye`. Details in Abschnitt 7.1.
 **Host ist autoritativ:** Er kombiniert die Sets aller Spieler (Dedupe per Fingerprint, Abschnitt 4.4), würfelt Kategorien/Fragen und verteilt den fertigen Fragenkatalog. Clients senden nur ihre Antworten. Antworten werden erst nach Abschluss aller Spieler aufgedeckt (kein Schummeln durch Abwarten).
+
+### 7.1 Wenig Datenverkehr und robuste Verbindung (Stand 14.12.2026, Vorgabe des Nutzers)
+
+**Grundsatz:** Der Host teilt nur, was gerade nötig ist. Ganze Sets werden nie übertragen. Zu Beginn eines Matches lädt jeder Client einmal alle Fragen dieses Matches. Danach laufen nur noch kleine Nachrichten (IDs, Antwort-Indizes, Zeiten), damit das Spiel flüssig bleibt, auch bei schwacher Verbindung.
+
+**Ablauf der Daten:**
+1. **Lobby:** Jeder Client schickt `sets_summary`: Kategorien mit Fragenanzahl und kurze Fingerprints (8 Byte je Frage). Bei 1.000 Fragen sind das etwa 10 KB, keine Fragetexte.
+2. **Auswahl:** Der Host kombiniert die Zusammenfassungen, entfernt Duplikate über die Fingerprints und würfelt Kategorien und Fragen aus. Fehlen ihm Fragetexte aus den Sets eines Clients, fordert er nur genau diese Fragen an (`questions_request` → `questions_supply`).
+3. **Vorladen:** Vor der ersten Frage bekommt jeder Client ein `match_package` mit allen Fragen, die er in diesem Match sehen kann: die gemeinsamen Zufallsfragen, die Gegnerfrage-Kandidaten und Erklärungen. Das sind wenige KB. Das Spiel startet erst, wenn alle Clients das Paket bestätigt haben („Lädt …“).
+4. **Spielen:** Ab jetzt nur IDs: `category_chosen`, `joker_chosen` (Frage-ID), `answer` (Frage-ID, Antwort-Index, Zeit). Jeder Client wertet seine Antworten lokal aus und kann auch ohne Verbindung weiterspielen.
+5. **Ergebnis:** Der Host prüft die Antworten gegen das Paket und schickt `match_result` (Punkte, Zeiten). Die Fragen-Übersicht baut jeder Client aus seinem Paket, nichts wird erneut übertragen.
+
+**Wiederverbinden (robust):**
+- Beim Beitritt bekommt jeder Spieler ein Sitzungs-Token (`welcome`). Clients merken es sich (App: Speicher, Browser: `localStorage`).
+- Bricht die Verbindung ab (WLAN-Wechsel, Bildschirm gesperrt, App im Hintergrund), versucht der Client automatisch neu zu verbinden: sofort, dann mit wachsendem Abstand bis 5 s, insgesamt bis zu 2 Minuten. Im Browser zusätzlich sofort, sobald die Seite wieder sichtbar ist.
+- Der Host hält den Platz frei und zeigt „Lena verbindet sich neu …“. Die anderen spielen weiter.
+- Beim Wiederverbinden schickt der Client `resume` (Token, letzte empfangene Nachrichtennummer). Der Host antwortet mit `state_snapshot` (aktuelle Phase, schon empfangene Antworten) und fehlenden Nachrichten.
+- Antworten, die offline gegeben wurden, schickt der Client danach nach. Sie sind über die Frage-ID eindeutig, doppelt gesendete Antworten zählen nur einmal.
+- Der Host speichert den Match-Zustand laufend auf dem Gerät. Startet die Host-App neu, öffnet sie das Match wieder, und die Clients verbinden sich von selbst.
+- Nach 2 Minuten ohne Rückkehr fragt der Host: „Warten“ oder „Ohne Lena weiterspielen“.
 
 **Duell vs. Party:**
 - *Duell* (2 Spieler, 2 Geräte): Regeln wie Abschnitt 5, beide spielen gleichzeitig.
@@ -375,7 +395,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 **1.3 Theme & Design-Tokens**
 - Dateien: `lib/core/theme/colors.dart`, `typography.dart`, `spacing.dart`, `app_theme.dart`, `assets/fonts/*`.
-- Umsetzung: Farben aus Abschnitt 6 als `AppColors`; Schriften Inter + Fraunces als Assets eingebunden (OFL-Lizenzdatei mitliefern); `AppSpacing` (4, 8, 16, 24, 32, 48); `AppRadius` (12, 20); `AppTheme.dark()` mit Material 3, `ColorScheme` aus Tokens, gestylte `FilledButton`, `Card`, `AppBar`, `InputDecoration`.
+- Umsetzung: Farben aus Abschnitt 6 als `AppColors`; Schriften Inter + Sora als Assets eingebunden (OFL-Lizenzdatei mitliefern); `AppSpacing` (4, 8, 16, 24, 32, 48); `AppRadius` (12, 20); `AppTheme.dark()` mit Material 3, `ColorScheme` aus Tokens, gestylte `FilledButton`, `Card`, `AppBar`, `InputDecoration`.
 - AK: Home-Screen nutzt Theme; keine Hex-Werte außerhalb `colors.dart` (Grep-Check); Widget-Test prüft, dass `AppTheme.dark().colorScheme.primary == AppColors.gold`.
 
 **1.4 Strings & Basis-Widgets**
@@ -523,8 +543,8 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - AK: Zwei Geräte im selben WLAN finden sich und erscheinen gegenseitig in der Lobby.
 
 **4.4 Set-Abgleich**
-- Umsetzung: Jeder Spieler wählt seine Sets; Clients senden `sets_offer`; Host kombiniert via `QuestionPool` (dedupliziert), zeigt „X Fragen aus Y Sets“.
-- AK: Test mit `FakeTransport`: zwei Spieler mit überlappenden Sets → keine Duplikate im Pool.
+- Umsetzung: Nach Abschnitt 7.1. Jeder Spieler wählt seine Sets; Clients senden nur `sets_summary`; Host kombiniert über Fingerprints (dedupliziert), zeigt „X Fragen aus Y Sets“, holt per `questions_request` nur benötigte Fragetexte und verteilt vor Spielstart ein `match_package`.
+- AK: Test mit `FakeTransport`: zwei Spieler mit überlappenden Sets → keine Duplikate; kein ganzes Set wird übertragen (Test prüft Nachrichtengröße); Spiel startet erst nach Bestätigung des Pakets durch alle Clients.
 
 **4.5 NetworkMatchController (Duell)**
 - Umsetzung: Nutzt `MatchEngine` auf dem Host; Clients bekommen Kategorien/Fragen; beide antworten parallel; Ergebnis erst wenn beide fertig („Warte auf <Name>…“).
@@ -535,8 +555,8 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - AK: Test mit 4 Fake-Spielern; Rangliste korrekt.
 
 **4.7 Verbindungsabbrüche**
-- Umsetzung: Reconnect-Versuch 15 s, sonst Spieler als „ausgeschieden“; Host-Abbruch → Clients sehen Meldung und kehren ins Menü zurück.
-- AK: Getestet mit `FakeTransport` (simulierter Abbruch).
+- Umsetzung: Nach Abschnitt 7.1: Sitzungs-Token, automatisches Wiederverbinden bis 2 Minuten, `resume`/`state_snapshot`, offline gegebene Antworten werden nachgereicht (idempotent über Frage-ID), Host speichert Match-Zustand und kann nach Neustart fortsetzen. Erst nach 2 Minuten fragt der Host „Warten“ oder „Ohne <Name> weiterspielen“.
+- AK: Tests mit `FakeTransport`: Abbruch mitten in der Fragerunde, Client antwortet offline weiter, verbindet neu, Ergebnis stimmt; doppelte Antwort zählt einmal; Host-Neustart setzt das Match fort.
 
 **4.8 (entfällt)**  mit `nearby_cross` hinter derselben Schnittstelle; Auswahl in der Lobby „Direkt“ / „WLAN/Hotspot“.
 
@@ -575,7 +595,10 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
    - **Bequem:** Apple Developer Account (99 €/Jahr), Verteilung über TestFlight. Die App läuft dann ein Jahr.
    - Preise und Limits vor Schritt 1 erneut prüfen. Entscheidung offen.
 4. **Design:** Dunkles Design als Standard. Bestätigt.
+   - **Logo:** Variante A „Blitz-Monogramm“ (14.12.2026). Schrift für Logo und Überschriften: Sora statt Fraunces, Text weiter Inter.
+   - **Animationen:** Gewünscht. Vorschläge als Mockups im Canvas, Umsetzung ab Schritt 2 (Antwort-Feedback, Punktezähler, Gegnerfrage-Enthüllung, Splash).
 5. **Netzwerk:** Mehrspieler nur über lokales Netzwerk bzw. Hotspot (TCP + UDP-Discovery, QR-Code als Rückfall). Der Nearby-Spike (4.0) und der optionale NearbyTransport (4.8) entfallen.
+   - **Datensparsam und robust (14.12.2026):** Nur nötige Daten übertragen, Fragen eines Matches zu Beginn vorladen, automatisches Wiederverbinden. Details in Abschnitt 7.1.
    - Flugzeug: Funktioniert, wenn ein Android-Gerät den Hotspot öffnet. iPhones öffnen im Flugmodus meist keinen Hotspot.
 
 ## 13. Option: Browser-Beitritt für iPhones (Stand 14.12.2026)
