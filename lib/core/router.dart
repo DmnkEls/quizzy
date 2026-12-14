@@ -1,11 +1,17 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/local_match/local_game_screen.dart';
+import '../features/local_match/setup_screen.dart';
 import '../features/mode_select/mode_select_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
+import '../features/result/result_screen.dart';
+import '../features/result/review_screen.dart';
+import '../features/settings/settings_screen.dart';
 import 'strings.dart';
 
-/// Zentrale Routen (Plan Abschnitt 6). Jeder Screen ist vorerst ein Platzhalter.
+/// Zentrale Routen (Plan Abschnitt 6). Die Set-Verwaltung folgt in Schritt 3.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
   errorBuilder: (context, state) =>
@@ -18,45 +24,25 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/play/local/setup',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleLocalSetup),
+      builder: (context, state) => const SetupScreen(),
     ),
     GoRoute(
-      path: '/play/local/category',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleLocalCategory),
-    ),
-    GoRoute(
-      path: '/play/local/joker',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleLocalJoker),
-    ),
-    GoRoute(
-      path: '/play/local/handover',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleLocalHandover),
-    ),
-    GoRoute(
-      path: '/play/local/question',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleLocalQuestion),
+      path: '/play/local/game',
+      builder: (context, state) => const LocalGameScreen(),
     ),
     GoRoute(
       path: '/play/result',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleResult),
+      builder: (context, state) => const ResultScreen(),
       routes: [
         GoRoute(
           path: 'review',
-          builder: (context, state) =>
-              const PlaceholderScreen(title: S.titleReview),
+          builder: (context, state) => const ReviewScreen(),
         ),
       ],
     ),
     GoRoute(
       path: '/history',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleHistory),
+      builder: (context, state) => const HistoryScreen(),
     ),
     GoRoute(
       path: '/sets',
@@ -76,8 +62,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/settings',
-      builder: (context, state) =>
-          const PlaceholderScreen(title: S.titleSettings),
+      builder: (context, state) => const SettingsScreen(),
     ),
   ],
 );

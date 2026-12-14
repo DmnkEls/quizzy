@@ -1,0 +1,69 @@
+import '../../core/utils/text_normalize.dart';
+import '../../data/models/question.dart';
+import '../../data/models/question_set.dart';
+
+/// A category in the combined pool of all active sets.
+class PoolCategory {
+  const PoolCategory({
+    required this.id,
+    required this.name,
+    required this.icon,
+    required this.questions,
+  });
+
+  final String id;
+  final String name;
+  final String icon;
+  final List<Question> questions;
+}
+
+/// Combines the active sets into one pool: categories with the same
+/// normalized name are merged and duplicate questions (same fingerprint)
+/// appear only once (plan section 4.4).
+class QuestionPool {
+  const QuestionPool(this.categories);
+
+  factory QuestionPool.fromSets(List<QuestionSet> sets) {
+    final seen = <String>{};
+    final byId = <String, PoolCategory>{};
+    for (final set in sets.where((s) => s.enabled)) {
+      for (final category in set.categories) {
+        final id = slugify(category.name);
+        final fresh = [
+          for (final q in category.questions)
+            if (seen.add(q.fingerprint)) q,
+        ];
+        final existing = byId[id];
+        byId[id] = existing == null
+            ? PoolCategory(
+                id: id,
+                name: category.name,
+                icon: category.icon,
+                questions: fresh,
+              )
+            : PoolCategory(
+                id: id,
+                name: existing.name,
+                icon: existing.icon,
+                questions: [...existing.questions, ...fresh],
+              );
+      }
+    }
+    return QuestionPool(byId.values.toList());
+  }
+
+  final List<PoolCategory> categories;
+
+  int get questionCount =>
+      categories.fold(0, (sum, c) => sum + c.questions.length);
+
+  List<PoolCategory> playableCategories(int minQuestions) =>
+      categories.where((c) => c.questions.length >= minQuestions).toList();
+
+  PoolCategory? byId(String id) {
+    for (final c in categories) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+}

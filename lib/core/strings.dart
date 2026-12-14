@@ -74,4 +74,100 @@ abstract final class S {
       'Frage „$question“: Eine Antwort ist länger als 60 Zeichen.';
   static String importDuplicatesRemoved(int count) =>
       '$count doppelte Fragen wurden entfernt.';
+
+  // Allgemein
+  static const String appVersion = '0.1.0';
+  static const String cancel = 'Abbrechen';
+  static const String next = 'Weiter';
+
+  // Lokales Spiel: Setup
+  static const String setupPlayer1 = 'Spieler 1';
+  static const String setupPlayer2 = 'Spieler 2';
+  static const String setupNameHint = 'Name';
+  static const String setupSets = 'Fragen-Sets';
+  static const String setupDuplicatesHint =
+      'Doppelte Fragen aus mehreren Sets kommen nur einmal vor.';
+  static const String setupStart = 'Spiel starten';
+  static const String setupNoSets = 'Wähle mindestens ein Set.';
+  static const String setupNoCategories =
+      'Die gewählten Sets haben keine spielbare Kategorie (mindestens 5 Fragen).';
+  static String setupFewCategories(int count) =>
+      'Nur $count spielbare Kategorien. Mehr Sets sorgen für mehr Abwechslung.';
+  static String setupQuestionCount(int count) => '$count Fragen aktiv';
+  static const String setupSameNames =
+      'Bitte zwei verschiedene Namen eingeben.';
+
+  // Lokales Spiel: Ablauf
+  static String turnOf(String name) => '$name ist dran';
+  static const String categoryTitle = 'Wähle eine Kategorie';
+  static const String categorySubtitle = 'Sie gilt für euch beide.';
+  static String categoryCount(int count) => '$count Fragen';
+  static String jokerTitle(String opponent) =>
+      'Welche Frage bekommt $opponent?';
+  static String jokerSubtitle(String opponent) =>
+      'Richtig beantwortet zählt sie doppelt. $opponent sieht sie als letzte Frage.';
+  static const String jokerConfirm = 'Gegnerfrage festlegen';
+  static String handoverTitle(String name) => 'Gib das Handy an $name';
+  static String handoverDone(String name) => '$name ist fertig.';
+  static String handoverHint(String previous) =>
+      '$previous, bitte nicht hinschauen. Es geht erst weiter, wenn getippt wird.';
+  static String handoverConfirm(String name) => 'Ich bin $name, los geht’s';
+  static String questionProgress(int index, int total) => '$index / $total';
+  static String timerLabel(int seconds) => 'Noch $seconds Sekunden';
+  static const String timeUp = 'Zeit abgelaufen';
+  static const String toResult = 'Zur Auswertung';
+  static const String abortTitle = 'Spiel abbrechen?';
+  static const String abortText = 'Der Spielstand geht verloren.';
+  static const String abortConfirm = 'Spiel abbrechen';
+
+  // Auswertung
+  static String winnerTitle(String name) => '$name gewinnt!';
+  static const String drawTitle = 'Unentschieden!';
+  static const String resultPoints = 'Punkte';
+  static const String resultCorrect = 'Richtig';
+  static const String resultJoker = 'Gegnerfrage';
+  static const String resultAvgTime = 'Ø Zeit';
+  static const String resultJokerRight = 'richtig, +2';
+  static const String resultJokerWrong = 'falsch';
+  static const String resultReview = 'Fragen ansehen';
+  static const String resultRematch = 'Revanche';
+  static const String resultMenu = 'Zum Menü';
+  static String resultFraction(int correct, int total) => '$correct / $total';
+  static String seconds(double value) =>
+      '${value.toStringAsFixed(1).replaceAll('.', ',')} s';
+  static String pointsShort(int points) => '$points Pkt.';
+  static const String reviewYourAnswer = 'Antwort';
+  static const String reviewExplanation = 'Erklärung';
+
+  // Verlauf
+  static const String historyEmpty =
+      'Noch keine Spiele. Nach eurem ersten Match steht es hier.';
+  static const String historyGames = 'Spiele';
+  static const String historyHitRate = 'richtig';
+  static String historyWinsOf(String name) => 'Siege $name';
+  static const String historyClear = 'Verlauf löschen';
+  static const String historyClearTitle = 'Verlauf löschen?';
+  static const String historyClearText =
+      'Alle gespeicherten Spiele werden entfernt.';
+  static const String historyDraw = 'Unentschieden';
+  static String historyWin(String name) => 'Sieg $name';
+  static String historyRight(int right, int wrong) =>
+      '$right richtig · $wrong falsch';
+  static const String modeLocalShort = 'Lokal';
+
+  // Einstellungen
+  static const String settingsGame = 'Spiel';
+  static const String settingsTime = 'Zeit pro Frage';
+  static const String settingsNoLimit = 'Aus';
+  static String settingsSeconds(int s) => '$s s';
+  static const String settingsFeedback = 'Feedback';
+  static const String settingsSound = 'Ton';
+  static const String settingsSoundHint =
+      'Töne folgen in einem späteren Update.';
+  static const String settingsHaptics = 'Vibration';
+  static const String settingsHapticsHint = 'Kurzes Feedback bei jeder Antwort';
+  static const String settingsInfo = 'Info';
+  static const String settingsVersion = 'Version';
+  static const String settingsOffline = 'Internet nötig';
+  static const String settingsOfflineValue = 'Nein';
 }
