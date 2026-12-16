@@ -17,7 +17,10 @@ import 'local_match_controller.dart';
 
 /// Player names and set selection for a local match (task 2.6).
 class SetupScreen extends ConsumerStatefulWidget {
-  const SetupScreen({super.key});
+  const SetupScreen({super.key, this.betting = false});
+
+  /// Wetteinsatz rule (plan section 10).
+  final bool betting;
 
   @override
   ConsumerState<SetupScreen> createState() => _SetupScreenState();
@@ -69,6 +72,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
           memory: memory,
           config: MatchConfig(
             timeLimitSeconds: settings == null ? 20 : settings.timeLimitSeconds,
+            betting: widget.betting,
           ),
         );
     if (mounted) context.go('/play/local/game');

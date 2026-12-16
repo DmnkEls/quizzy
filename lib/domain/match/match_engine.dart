@@ -156,6 +156,8 @@ class MatchEngine {
     _expect(s, MatchPhase.answering);
     final question = s.currentQuestion;
     if (question == null || s.currentAnswer != null) return s;
+    // With betting the question is only shown after the bet.
+    if (config.betting && s.currentBet == null) return s;
     final answered = AnsweredQuestion(
       questionId: question.question.id,
       categoryName: question.categoryName,
@@ -165,11 +167,32 @@ class MatchEngine {
       chosenIndex: chosenIndex,
       isJoker: question.isJoker,
       timeMs: timeMs,
+      bet: config.betting ? s.currentBet! : 0,
     );
     return s.copyWith(
       answers: {
         ...s.answers,
         s.currentPlayer: [...s.answersOf(s.currentPlayer), answered],
+      },
+    );
+  }
+
+  /// Wetteinsatz: the current player sets the bet for the current question
+  /// (1 to [MatchConfig.maxBet]). Only with [MatchConfig.betting].
+  MatchState placeBet(MatchState s, int bet) {
+    _expect(s, MatchPhase.answering);
+    if (!config.betting ||
+        s.currentQuestion == null ||
+        s.currentBet != null ||
+        bet < 1 ||
+        bet > MatchConfig.maxBet) {
+      return s;
+    }
+    final list = s.bets[s.currentPlayer] ?? const <int>[];
+    return s.copyWith(
+      bets: {
+        ...s.bets,
+        s.currentPlayer: [...list.take(s.questionIndex), bet],
       },
     );
   }

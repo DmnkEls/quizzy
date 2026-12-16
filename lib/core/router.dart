@@ -71,7 +71,8 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/play/local/setup',
-      builder: (context, state) => const SetupScreen(),
+      builder: (context, state) =>
+          SetupScreen(betting: state.uri.queryParameters['bet'] == '1'),
     ),
     GoRoute(
       path: '/play/local/game',

@@ -69,6 +69,16 @@ class RuleSelectScreen extends StatelessWidget {
             onTap: () => context.push(_classicRoute),
           ),
           const SizedBox(height: AppSpacing.md),
+          if (players != 'solo') ...[
+            const SizedBox(height: AppSpacing.md),
+            _ModeCard(
+              title: S.ruleBet,
+              subtitle: S.ruleBetSub,
+              enabled: players == 'local',
+              onTap: () => context.push('/play/local/setup?bet=1'),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.md),
           _ModeCard(
             title: S.modeBlitz,
             subtitle: S.ruleBlitzSub,
