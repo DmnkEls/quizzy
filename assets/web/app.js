@@ -30,7 +30,7 @@
     },
   };
   const MODE_LABEL = { duel: 'Duell', party: 'Party' };
-  const RULE_LABEL = { tournament: 'Turnier', team: 'Team-Modus' };
+  const RULE_LABEL = { tournament: 'Turnier', team: 'Team-Modus', blitz: 'Blitzrunde' };
   // Rounds in which the app shows "Runde x von y" as the title.
   const ROUND_PHASES = ['choose', 'waitCat', 'joker', 'waitJoker', 'play', 'waitRes', 'roundend'];
 

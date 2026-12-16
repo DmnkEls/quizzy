@@ -44,9 +44,15 @@ enum NetMode {
 enum NetRule {
   classic,
   tournament,
-  team;
+  team,
+  blitz;
 
   static const int tournamentRounds = 3;
+
+  /// Blitzrunde: one match clock for everyone; each player answers as many
+  /// questions as fit into it. Tests shorten the clock.
+  static Duration blitzDuration = const Duration(seconds: 60);
+  static const int blitzQuestions = 30;
 
   /// Seconds per question. Teams get twice the time to discuss.
   static const int teamTimeFactor = 2;
@@ -55,6 +61,7 @@ enum NetRule {
     classic => S.ruleClassic,
     tournament => S.ruleTournament,
     team => S.ruleTeam,
+    blitz => S.modeBlitz,
   };
 
   /// Players (seats) the rule needs, given the player count of the mode.
@@ -402,6 +409,10 @@ class _Room {
   final String hostId;
   final List<NetPlayer> seats = [];
 
+  /// Blitzrunde: when the match clock runs out, and the timer that ends it.
+  DateTime? blitzEnd;
+  Timer? blitzTimer;
+
   /// Current round, counted from 0, and the number of the match in this room
   /// (each Revanche counts up).
   int round = 0;
@@ -629,6 +640,11 @@ const String savedMatchFile = 'net/running_match.json';
 class NetController extends Notifier<NetState> {
   static const MatchConfig _config = MatchConfig();
 
+  /// The match config of a rule: the Blitzrunde plays more shared questions.
+  static MatchConfig _configFor(NetRule rule) => rule == NetRule.blitz
+      ? _config.copyWith(randomQuestions: NetRule.blitzQuestions)
+      : _config;
+
   /// How long the host waits for a player whose connection is down before it
   /// asks "Warten" or „Ohne Name weiterspielen“ (plan 4.7: two minutes).
   /// Tests shorten it.
@@ -785,7 +801,7 @@ class NetController extends Notifier<NetState> {
         .where(
           (c) =>
               c.questions.where((q) => !q.isEstimate).length >=
-              _config.minQuestionsPerCategory,
+              _configFor(room.rule).minQuestionsPerCategory,
         )
         .toList();
     if (playable.isEmpty) {
@@ -1377,7 +1393,7 @@ class NetController extends Notifier<NetState> {
     final draft = NetDraw.draw(
       category: category,
       playerIds: [for (final s in room.seats) s.id],
-      config: _config,
+      config: _configFor(room.rule),
       random: _random,
     );
     room
@@ -1480,6 +1496,7 @@ class NetController extends Notifier<NetState> {
           _sendRound(room, seat);
         }
       case _RoomPhase.playing:
+        _ensureBlitzClock(room);
         _sendMatch(room, seat);
       case _RoomPhase.between:
         _sendTo(seat.id, _roundEndMessage(room));
@@ -1508,6 +1525,7 @@ class NetController extends Notifier<NetState> {
     final draft = room?.draft;
     if (room == null || draft == null) return;
     room.phase = _RoomPhase.playing;
+    _ensureBlitzClock(room);
     final ids = [for (final s in room.seats) s.id];
     final jokers = NetDraw.assignJokers(ids, room.picks);
     final shared = [for (final q in draft.shared) room.texts[q.id]!];
@@ -1676,6 +1694,8 @@ class NetController extends Notifier<NetState> {
   void _finish() {
     final room = _room;
     if (room == null) return;
+    room.blitzTimer?.cancel();
+    room.blitzTimer = null;
     if (room.rule == NetRule.tournament && room.round + 1 < room.rule.rounds) {
       _endRound(room);
       return;
@@ -1696,8 +1716,28 @@ class NetController extends Notifier<NetState> {
 
   /// Time per question: teams talk it over and get twice as long.
   int _limitFor(_Room room) {
+    if (room.rule == NetRule.blitz) {
+      final end = room.blitzEnd;
+      if (end == null) return NetRule.blitzDuration.inSeconds;
+      final left = end.difference(DateTime.now()).inMilliseconds;
+      return max(1, (left / 1000).ceil());
+    }
     final base = _config.timeLimitSeconds ?? 20;
     return room.rule == NetRule.team ? base * NetRule.teamTimeFactor : base;
+  }
+
+  /// The Blitzrunde ends when its clock runs out, whatever the players have
+  /// answered. Started once per match; a resumed match keeps its end time.
+  void _ensureBlitzClock(_Room room) {
+    if (room.rule != NetRule.blitz || room.blitzTimer != null) return;
+    room.blitzEnd ??= DateTime.now().add(NetRule.blitzDuration);
+    final left = room.blitzEnd!.difference(DateTime.now());
+    room.blitzTimer = Timer(left.isNegative ? Duration.zero : left, () {
+      room.blitzTimer = null;
+      if (identical(_room, room) && room.phase == _RoomPhase.playing) {
+        _finish();
+      }
+    });
   }
 
   String _needMessage(_Room room) => switch (room.rule) {
