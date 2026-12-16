@@ -2,6 +2,13 @@
 /// closest to the correct value wins. Equal distance: the faster player
 /// wins. A player without a guess never wins.
 abstract final class EstimateJudge {
+  /// Single player (Solo): a guess counts as right when it is at most 10 %
+  /// off the correct value. For 0 only the exact value counts.
+  static const double soloTolerance = 0.1;
+
+  static bool withinTolerance(double guess, double correct) =>
+      (guess - correct).abs() <= correct.abs() * soloTolerance + 1e-9;
+
   /// One flag per seat: `true` for the single winner, all `false` if nobody
   /// guessed.
   static List<bool> winners({

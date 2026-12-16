@@ -147,6 +147,21 @@ void main() {
       expect(cs().scores[1].points, hs().scores[1].points);
       expect(cs().winner, hs().winner);
       expect(hs().ranking.length, 2);
+
+      // Revanche: back to the lobby with the same players, then a new match.
+      host.rematch();
+      await _waitFor(
+        () => hs().phase == NetPhase.lobby && cs().phase == NetPhase.lobby,
+        'Revanche-Lobby',
+      );
+      expect(hs().players.length, 2);
+      for (var i = 0; i < 100 && cs().phase != NetPhase.chooseCategory; i++) {
+        await host.startMatch();
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      // The choice alternates: in the Revanche the client picks the category.
+      expect(cs().phase, NetPhase.chooseCategory);
+      await _waitFor(() => hs().phase == NetPhase.waitCategory, 'Revanche');
     },
   );
 }

@@ -63,8 +63,13 @@ class QuestionPool {
   int get questionCount =>
       categories.fold(0, (sum, c) => sum + c.questions.length);
 
-  List<PoolCategory> playableCategories(int minQuestions) =>
-      categories.where((c) => c.questions.length >= minQuestions).toList();
+  /// Quiz questions decide: a Schätzfrage never replaces a quiz question
+  /// for the Gegnerfrage.
+  List<PoolCategory> playableCategories(int minQuestions) => categories
+      .where(
+        (c) => c.questions.where((q) => !q.isEstimate).length >= minQuestions,
+      )
+      .toList();
 
   PoolCategory? byId(String id) {
     for (final c in categories) {

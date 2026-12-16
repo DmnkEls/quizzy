@@ -7,6 +7,7 @@ class AppSettings {
     this.sound = true,
     this.haptics = true,
     this.lastPlayerNames = const [],
+    this.netPlayerName = '',
   });
 
   /// Allowed time limits; `null` means no limit.
@@ -17,12 +18,17 @@ class AppSettings {
   final bool haptics;
   final List<String> lastPlayerNames;
 
+  /// Name used in networked matches (Duell, Party). Required there.
+  final String netPlayerName;
+
   AppSettings copyWith({
     int? Function()? timeLimitSeconds,
     bool? sound,
     bool? haptics,
     List<String>? lastPlayerNames,
+    String? netPlayerName,
   }) => AppSettings(
+    netPlayerName: netPlayerName ?? this.netPlayerName,
     timeLimitSeconds: timeLimitSeconds == null
         ? this.timeLimitSeconds
         : timeLimitSeconds(),
@@ -39,6 +45,7 @@ class SettingsRepository {
   static const String _soundKey = 'sound';
   static const String _hapticsKey = 'haptics';
   static const String _namesKey = 'last_player_names';
+  static const String _netNameKey = 'net_player_name';
 
   final SharedPreferences prefs;
 
@@ -50,6 +57,7 @@ class SettingsRepository {
       sound: prefs.getBool(_soundKey) ?? true,
       haptics: prefs.getBool(_hapticsKey) ?? true,
       lastPlayerNames: prefs.getStringList(_namesKey) ?? const [],
+      netPlayerName: prefs.getString(_netNameKey) ?? '',
     );
   }
 
@@ -58,5 +66,6 @@ class SettingsRepository {
     await prefs.setBool(_soundKey, settings.sound);
     await prefs.setBool(_hapticsKey, settings.haptics);
     await prefs.setStringList(_namesKey, settings.lastPlayerNames);
+    await prefs.setString(_netNameKey, settings.netPlayerName);
   }
 }

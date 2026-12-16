@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/widgets/estimate_block.dart';
 import '../../core/widgets/answer_tile.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/primary_button.dart';
@@ -67,6 +68,22 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
       return;
     }
     if (mounted) setState(() {});
+  }
+
+  /// Schätzfrage: the typed number, answered at once.
+  void _submitEstimate(double guess) {
+    final s = _run;
+    if (s == null || s.finished || s.currentAnswer != null) return;
+    final timeMs = _clock.elapsedMilliseconds - _questionStartMs;
+    ref
+        .read(soloControllerProvider.notifier)
+        .answer(null, timeMs, guess: guess);
+    if (_advancesAutomatically(s.mode, _run)) {
+      _autoNext?.cancel();
+      _autoNext = Timer(const Duration(milliseconds: 450), () {
+        if (mounted) _next();
+      });
+    }
   }
 
   void _choose(int index) {
@@ -174,19 +191,34 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.lg - 4),
-                    for (var i = 0; i < q.shownAnswers.length; i++) ...[
-                      AnswerTile(
-                        key: ValueKey('answer-$i'),
-                        text: q.shownAnswers[i],
-                        state: _tileState(
-                          i,
-                          q.correctIndex,
-                          answer?.chosenIndex,
+                    if (q.question.isEstimate)
+                      if (answered)
+                        EstimateVerdict(
+                          unit: q.question.unit ?? '',
+                          guess: answer.guess,
+                          correct: q.shownAnswers.first,
+                          won: answer.estimateWon,
+                          waitingText: '',
+                        )
+                      else
+                        EstimateInput(
+                          unit: q.question.unit ?? '',
+                          onSubmit: _submitEstimate,
+                        )
+                    else
+                      for (var i = 0; i < q.shownAnswers.length; i++) ...[
+                        AnswerTile(
+                          key: ValueKey('answer-$i'),
+                          text: q.shownAnswers[i],
+                          state: _tileState(
+                            i,
+                            q.correctIndex,
+                            answer?.chosenIndex,
+                          ),
+                          onTap: answered ? null : () => _choose(i),
                         ),
-                        onTap: answered ? null : () => _choose(i),
-                      ),
-                      const SizedBox(height: AppSpacing.sm + 2),
-                    ],
+                        const SizedBox(height: AppSpacing.sm + 2),
+                      ],
                     if (answered &&
                         explanation != null &&
                         explanation.isNotEmpty)

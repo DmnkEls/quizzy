@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../../data/models/answered_question.dart';
+import '../match/estimate_judge.dart';
 import '../../data/models/question.dart';
 import '../match/match_state.dart';
 import '../pool/play_memory.dart';
@@ -153,23 +154,33 @@ class SoloEngine {
   /// question is ignored.
   SoloState answer(
     SoloState s, {
-    required int chosenIndex,
+    int? chosenIndex,
     required int timeMs,
+    double? guess,
   }) {
     final q = s.current;
     if (q == null || s.finished || s.gameOver || s.currentAnswer != null) {
       return s;
     }
-    final correct = chosenIndex == q.correctIndex;
+    final estimate = q.question.estimateValue;
+    final won = estimate == null
+        ? null
+        : guess != null && EstimateJudge.withinTolerance(guess, estimate);
+    final correct = estimate != null
+        ? won == true
+        : chosenIndex == q.correctIndex;
     final answered = AnsweredQuestion(
       questionId: q.question.id,
       categoryName: q.categoryName,
       questionText: q.question.text,
       shownAnswers: q.shownAnswers,
       correctIndex: q.correctIndex,
-      chosenIndex: chosenIndex,
+      chosenIndex: estimate != null ? null : chosenIndex,
       isJoker: false,
       timeMs: timeMs,
+      unit: q.question.unit,
+      guess: estimate != null ? guess : null,
+      estimateWon: won,
     );
     return s.copyWith(
       answers: [...s.answers, answered],

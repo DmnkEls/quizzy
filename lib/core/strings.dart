@@ -459,4 +459,10 @@ abstract final class S {
   static const String netEstimateWon = 'Am nächsten dran: +1 Punkt';
   static const String netEstimateLost = 'Nicht am nächsten';
   static String netEstimateOther(String name, String guess) => '$name: $guess';
+  static const String estimateLocalWaiting =
+      'Auswertung, sobald der zweite Spieler geantwortet hat.';
+  static const String netRematch = 'Revanche';
+  static const String netWaitHostRematch =
+      'Der Host startet die Revanche in der Lobby.';
+  static const String netNameMissing = 'Bitte gib deinen Namen ein.';
 }

@@ -8,6 +8,7 @@ import '../../core/theme/spacing.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/section_header.dart';
+import '../../data/providers.dart';
 import 'multiplayer_controller.dart';
 import 'qr_scan_screen.dart';
 import 'transport/discovery.dart';
@@ -42,6 +43,10 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
     ref.read(netControllerProvider.notifier).savedMatch().then((saved) {
       if (mounted) setState(() => _savedMatch = saved);
     });
+    // Prefill with the name from the last networked match.
+    ref.read(settingsProvider.future).then((s) {
+      if (mounted && _name.text.isEmpty) _name.text = s.netPlayerName;
+    });
   }
 
   Future<void> _resumeSaved() async {
@@ -65,16 +70,32 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
     super.dispose();
   }
 
-  String get _playerName {
+  /// The entered name, or null if it is missing (the name is required).
+  String? get _playerName {
     final name = _name.text.trim();
-    return name.isEmpty ? S.netDefaultName : name;
+    return name.isEmpty ? null : name;
+  }
+
+  /// Saves the name for the next time and tells the player if it is missing.
+  Future<String?> _requireName() async {
+    final name = _playerName;
+    if (name == null) {
+      _showMessage(S.netNameMissing);
+      return null;
+    }
+    await ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(netPlayerName: name));
+    return name;
   }
 
   Future<void> _create() async {
+    final name = await _requireName();
+    if (name == null) return;
     setState(() => _busy = true);
     final controller = ref.read(netControllerProvider.notifier);
     await controller.createRoom(
-      name: _playerName,
+      name: name,
       mode: widget.mode,
       rule: widget.rule,
     );
@@ -99,9 +120,11 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
   }
 
   Future<void> _joinAt(String address, int port) async {
+    final name = await _requireName();
+    if (name == null) return;
     setState(() => _busy = true);
     final controller = ref.read(netControllerProvider.notifier);
-    await controller.joinRoom(name: _playerName, address: address, port: port);
+    await controller.joinRoom(name: name, address: address, port: port);
     if (!mounted) return;
     setState(() => _busy = false);
     _openRoom();

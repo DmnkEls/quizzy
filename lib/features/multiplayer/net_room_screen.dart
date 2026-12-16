@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/utils/estimate_format.dart';
 import '../../core/widgets/answer_tile.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/joker_badge.dart';
@@ -668,18 +669,6 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
   }
 }
 
-/// A number as the German players write it: no trailing zeros, comma as the
-/// decimal mark.
-String formatEstimate(double value) {
-  final text = value == value.roundToDouble()
-      ? value.toStringAsFixed(0)
-      : value
-            .toStringAsFixed(2)
-            .replaceFirst(RegExp(r'0+$'), '')
-            .replaceFirst(RegExp(r'\.$'), '');
-  return text.replaceAll('.', ',');
-}
-
 /// Standings after a tournament round. The host starts the next round.
 class _RoundEndView extends ConsumerWidget {
   const _RoundEndView();
@@ -772,7 +761,23 @@ class _ResultView extends ConsumerWidget {
           onPressed: () => _showQuestions(context, ref),
         ),
         const SizedBox(height: AppSpacing.sm),
-        PrimaryButton(
+        if (state.isHost) ...[
+          PrimaryButton(
+            label: S.netRematch,
+            icon: Icons.replay,
+            onPressed: () => ref.read(netControllerProvider.notifier).rematch(),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ] else ...[
+          Text(
+            S.netWaitHostRematch,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        SecondaryButton(
           label: S.netBackToHome,
           onPressed: () {
             ref.read(netControllerProvider.notifier).leave();
