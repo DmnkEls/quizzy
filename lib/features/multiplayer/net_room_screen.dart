@@ -59,6 +59,7 @@ class NetRoomScreen extends ConsumerWidget {
         text: S.netWaitOthers,
         counts: state.progress,
       ),
+      NetPhase.roundEnd => const _RoundEndView(),
       NetPhase.finished => const _ResultView(),
       NetPhase.aborted => _AbortedView(message: state.error),
     };
@@ -112,14 +113,30 @@ class NetRoomScreen extends ConsumerWidget {
     );
   }
 
-  static String _title(NetState state) => switch (state.phase) {
-    NetPhase.lobby => S.netTitleLobby,
-    NetPhase.chooseCategory => S.titleLocalCategory,
-    NetPhase.joker || NetPhase.waitJoker => S.titleLocalJoker,
-    NetPhase.playing => S.titleLocalQuestion,
-    NetPhase.finished => S.titleResult,
-    _ => state.mode.label,
-  };
+  static String _title(NetState state) {
+    final inRound =
+        state.rounds > 1 &&
+        const {
+          NetPhase.chooseCategory,
+          NetPhase.waitCategory,
+          NetPhase.joker,
+          NetPhase.waitJoker,
+          NetPhase.playing,
+          NetPhase.waitResults,
+          NetPhase.roundEnd,
+        }.contains(state.phase);
+    if (inRound) return S.netRoundOf(state.round, state.rounds);
+    return switch (state.phase) {
+      NetPhase.lobby =>
+        state.rule == NetRule.classic ? S.netTitleLobby : state.rule.label,
+      NetPhase.chooseCategory => S.titleLocalCategory,
+      NetPhase.joker || NetPhase.waitJoker => S.titleLocalJoker,
+      NetPhase.playing => S.titleLocalQuestion,
+      NetPhase.roundEnd => S.netRoundEnded,
+      NetPhase.finished => S.titleResult,
+      _ => state.rule == NetRule.classic ? state.mode.label : state.rule.label,
+    };
+  }
 
   Future<void> _confirmLeave(BuildContext context, WidgetRef ref) async {
     final state = ref.read(netControllerProvider);
@@ -196,7 +213,9 @@ class _LobbyView extends ConsumerWidget {
     final state = ref.watch(netControllerProvider);
     final mode = state.mode;
     final count = state.players.length;
-    final startable = count >= mode.minPlayers && count <= mode.maxPlayers;
+    final startable =
+        count >= state.rule.minSeats(mode) &&
+        count <= state.rule.maxSeats(mode);
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -407,7 +426,7 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _timer;
   final Stopwatch _watch = Stopwatch();
-  int get _limitSeconds => const MatchConfig().timeLimitSeconds ?? 20;
+  int get _limitSeconds => ref.read(netControllerProvider).limitSeconds;
 
   @override
   void initState() {
@@ -533,6 +552,63 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Standings after a tournament round. The host starts the next round.
+class _RoundEndView extends ConsumerWidget {
+  const _RoundEndView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    final textTheme = Theme.of(context).textTheme;
+    final ranked = [...state.roundStandings]
+      ..sort((a, b) => b.points.compareTo(a.points));
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: ListView(
+        children: [
+          Text(
+            S.netRoundDone(state.round, state.rounds),
+            style: textTheme.titleLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          for (var i = 0; i < ranked.length; i++)
+            AppCard(
+              child: Row(
+                children: [
+                  Text('${i + 1}.', style: textTheme.titleMedium),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(ranked[i].name, style: textTheme.titleMedium),
+                  ),
+                  Text(
+                    S.netPoints(ranked[i].points),
+                    style: textTheme.titleMedium?.copyWith(
+                      color: AppColors.gold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: AppSpacing.lg),
+          if (state.isHost)
+            PrimaryButton(
+              label: S.netNextRound,
+              onPressed: () =>
+                  ref.read(netControllerProvider.notifier).continueTournament(),
+            )
+          else
+            Text(
+              S.netWaitHostNext,
+              textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
+            ),
+        ],
+      ),
     );
   }
 }

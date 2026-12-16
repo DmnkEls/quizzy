@@ -408,4 +408,22 @@ abstract final class S {
   static const String betText =
       'Richtig bringt dir der Einsatz Punkte, falsch zieht er sie ab. Bei der Gegnerfrage zählt er doppelt.';
   static String betOption(int bet) => bet == 1 ? '1 Punkt' : '$bet Punkte';
+
+  // Turnier und Team-Modus (Party, plan section 10).
+  static const String ruleTournament = 'Turnier';
+  static const String ruleTournamentSub =
+      '3 Runden mit wechselnden Kategorien, Gesamtwertung am Ende';
+  static const String ruleTeam = 'Team-Modus';
+  static const String ruleTeamSub =
+      '2 Teams, je ein Gerät. Die Teams beraten sich und haben doppelt so viel Zeit';
+  static const String netNeedTeam = 'Der Team-Modus braucht genau 2 Geräte.';
+  static const String netTournamentLabel = 'Turnier';
+  static const String netTeamLabel = 'Team-Modus';
+  static String netRoundOf(int round, int rounds) => 'Runde $round von $rounds';
+  static const String netRoundEnded = 'Runde beendet';
+  static String netRoundDone(int round, int rounds) =>
+      'Runde $round von $rounds ist vorbei';
+  static const String netNextRound = 'Nächste Runde';
+  static const String netWaitHostNext =
+      'Warte, bis der Host die nächste Runde startet …';
 }

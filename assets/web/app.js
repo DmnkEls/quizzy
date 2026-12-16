@@ -265,7 +265,10 @@
         show('choose');
         break;
       case 'wait_category':
-        wait('Warten auf die Kategorie', `${d.chooser || 'Ein Mitspieler'} wählt.`);
+        wait(roundText(d, 'Warten auf die Kategorie'), `${d.chooser || 'Ein Mitspieler'} wählt.`);
+        break;
+      case 'round_end':
+        renderRoundEnd(d);
         break;
       case 'loading':
         wait('Fragen werden vorbereitet …', '');
@@ -390,6 +393,20 @@
     const picked = $('play-answers').children[chosen];
     if (picked) picked.classList.add('dim');
     send('answer', { qi: index, chosen, t });
+  }
+
+  function roundText(d, text) {
+    return d.rounds > 1 ? `Runde ${d.round} von ${d.rounds}: ${text}` : text;
+  }
+
+  // Standings after a tournament round; the host starts the next one.
+  function renderRoundEnd(d) {
+    const names = Array.isArray(d.names) ? d.names : [];
+    const points = Array.isArray(d.points) ? d.points : [];
+    const sub = names
+      .map((name, i) => `${name}: ${points[i] || 0} Punkte`)
+      .join(' · ');
+    wait(`Runde ${d.round} von ${d.rounds} ist vorbei`, sub || 'Warte auf die nächste Runde.');
   }
 
   function showVerdict(d) {

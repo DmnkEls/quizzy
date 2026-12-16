@@ -15,9 +15,14 @@ import 'transport/lan_transport.dart';
 
 /// Start of a networked match: create a room or join one by its address.
 class NetEntryScreen extends ConsumerStatefulWidget {
-  const NetEntryScreen({super.key, required this.mode});
+  const NetEntryScreen({
+    super.key,
+    required this.mode,
+    this.rule = NetRule.classic,
+  });
 
   final NetMode mode;
+  final NetRule rule;
 
   @override
   ConsumerState<NetEntryScreen> createState() => _NetEntryScreenState();
@@ -68,7 +73,11 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
   Future<void> _create() async {
     setState(() => _busy = true);
     final controller = ref.read(netControllerProvider.notifier);
-    await controller.createRoom(name: _playerName, mode: widget.mode);
+    await controller.createRoom(
+      name: _playerName,
+      mode: widget.mode,
+      rule: widget.rule,
+    );
     if (!mounted) return;
     setState(() => _busy = false);
     _openRoom();
