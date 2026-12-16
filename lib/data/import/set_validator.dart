@@ -193,7 +193,10 @@ class SetValidator {
   /// Normalized answer for duplicate checks. Answers made only of symbols
   /// (e.g. "@" or "#") keep their raw form so they stay distinguishable.
   static String _answerKey(String answer) {
-    final normalized = normalizeText(answer);
+    // "C#" and "C++" would otherwise both normalize to "c".
+    final normalized = normalizeText(
+      answer.replaceAll('#', ' sharp ').replaceAll('+', ' plus '),
+    );
     return normalized.isEmpty ? answer.trim().toLowerCase() : normalized;
   }
 

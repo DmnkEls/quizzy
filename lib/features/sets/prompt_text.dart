@@ -23,7 +23,8 @@ REGELN:
 - "explanation" ist ein kurzer Satz mit Hintergrundinfo (optional, aber erwünscht).
 
 AUSGABE:
-Gib AUSSCHLIESSLICH gültiges JSON aus, ohne Erklärtext davor oder danach, ohne Kommentare, in genau dieser Struktur:
+Gib AUSSCHLIESSLICH gültiges JSON aus, ohne Erklärtext davor oder danach, ohne Kommentare, in genau dieser Struktur.
+Wichtig: Kein Markdown (keine Codeblöcke mit ```), keine Escapes wie \[ oder \], keine HTML-Entities wie &amp; oder &quot;. Nur normale Anführungszeichen und normale eckige Klammern verwenden. Umlaute und „ß“ direkt schreiben.
 
 {
   "format": "quizzy-set",

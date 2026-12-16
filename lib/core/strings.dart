@@ -49,6 +49,9 @@ abstract final class S {
   // Set-Import: Fehler (Plan Abschnitt 4.3)
   static const String importErrorJson =
       'Das ist kein gültiges JSON. Bitte den kompletten Text kopieren.';
+  static String importErrorJsonAt(int line, int column, String snippet) =>
+      'Das JSON ist ungültig: Zeile $line, Spalte $column, in der Nähe von '
+      '„$snippet“. Bitte den Text erneut kopieren oder die Stelle korrigieren.';
   static const String importErrorFormat =
       'Unbekanntes Format. Bitte den Prompt aus der App verwenden.';
   static const String importErrorName =
