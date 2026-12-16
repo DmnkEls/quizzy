@@ -11,7 +11,12 @@ Quizzy ist eine Quiz-App für Android und iOS, gebaut mit Flutter. Spiele gegen 
 ![Plattform](https://img.shields.io/badge/Plattform-Android%20%7C%20iOS-3DDC84)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Alle%20Rechte%20vorbehalten-E3B65B)
 
-<!-- Screenshot der Startseite: docs/screenshots/home.png -->
+<p>
+  <img src="docs/screenshots/home.png" alt="Startseite" width="200">
+  <img src="docs/screenshots/match.png" alt="Match: Frage mit vier Antworten" width="200">
+  <img src="docs/screenshots/result.png" alt="Auswertung eines Matches" width="200">
+  <img src="docs/screenshots/lobby.png" alt="Mehrspieler-Lobby mit QR-Code" width="200">
+</p>
 
 </div>
 
