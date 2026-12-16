@@ -145,7 +145,7 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
     final points = SoloScoring.score(s.mode, s.answers).points;
     final title = session.isSolo
         ? ruleTitle(s.mode)
-        : '${session.nextName} · ${ruleTitle(s.mode)}';
+        : '${session.currentName} · ${ruleTitle(s.mode)}';
     final explanation = q.question.explanation;
 
     return PopScope(
