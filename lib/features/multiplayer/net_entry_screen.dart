@@ -9,6 +9,7 @@ import '../../core/widgets/app_card.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/section_header.dart';
 import 'multiplayer_controller.dart';
+import 'transport/discovery.dart';
 import 'transport/lan_transport.dart';
 
 /// Start of a networked match: create a room or join one by its address.
@@ -24,10 +25,18 @@ class NetEntryScreen extends ConsumerStatefulWidget {
 class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _address = TextEditingController();
+  final HostScanner _scanner = HostScanner();
   bool _busy = false;
 
   @override
+  void initState() {
+    super.initState();
+    _scanner.start();
+  }
+
+  @override
   void dispose() {
+    _scanner.close();
     _name.dispose();
     _address.dispose();
     super.dispose();
@@ -52,13 +61,13 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
       _showMessage(S.netAddressMissing);
       return;
     }
+    await _joinAt(_address.text, lanDefaultPort);
+  }
+
+  Future<void> _joinAt(String address, int port) async {
     setState(() => _busy = true);
     final controller = ref.read(netControllerProvider.notifier);
-    await controller.joinRoom(
-      name: _playerName,
-      address: _address.text,
-      port: lanDefaultPort,
-    );
+    await controller.joinRoom(name: _playerName, address: address, port: port);
     if (!mounted) return;
     setState(() => _busy = false);
     _openRoom();
@@ -109,6 +118,45 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netFoundTitle),
+          StreamBuilder<List<DiscoveredHost>>(
+            stream: _scanner.hosts,
+            initialData: const [],
+            builder: (context, snapshot) {
+              final hosts = snapshot.data ?? const <DiscoveredHost>[];
+              if (hosts.isEmpty) {
+                return AppCard(
+                  child: Text(
+                    S.netFoundEmpty,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.textMuted),
+                  ),
+                );
+              }
+              return Column(
+                children: [
+                  for (final host in hosts)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: AppCard(
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(host.name),
+                          subtitle: Text(
+                            S.netFoundPlayers(host.players, host.maxPlayers),
+                          ),
+                          trailing: const Icon(Icons.login),
+                          onTap: _busy
+                              ? null
+                              : () => _joinAt(host.address, host.port),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(S.netJoinTitle),

@@ -16,8 +16,10 @@ import '../../domain/match/match_state.dart';
 import '../../domain/match/scoring.dart';
 import '../../domain/net_match/net_draw.dart';
 import '../../domain/pool/question_pool.dart';
+import 'transport/discovery.dart';
 import 'transport/lan_transport.dart';
 import 'transport/net_message.dart';
+import 'transport/web_host.dart';
 
 /// Game modes that run over the network (plan section 7).
 enum NetMode {
@@ -107,6 +109,8 @@ class NetState {
     this.players = const [],
     this.addresses = const [],
     this.port = lanDefaultPort,
+    this.webUrl = '',
+    this.reconnecting = false,
     this.categoryOptions = const [],
     this.chooserName = '',
     this.categoryName = '',
@@ -134,6 +138,13 @@ class NetState {
   /// Addresses at which other devices can reach the host.
   final List<String> addresses;
   final int port;
+
+  /// Address of the browser player page (for the QR code), empty if the web
+  /// server could not start.
+  final String webUrl;
+
+  /// The connection to the host is down and the app is trying to reconnect.
+  final bool reconnecting;
 
   final List<NetCategoryOption> categoryOptions;
   final String chooserName;
@@ -175,6 +186,8 @@ class NetState {
     List<NetPlayer>? players,
     List<String>? addresses,
     int? port,
+    String? webUrl,
+    bool? reconnecting,
     List<NetCategoryOption>? categoryOptions,
     String? chooserName,
     String? categoryName,
@@ -199,6 +212,8 @@ class NetState {
     players: players ?? this.players,
     addresses: addresses ?? this.addresses,
     port: port ?? this.port,
+    webUrl: webUrl ?? this.webUrl,
+    reconnecting: reconnecting ?? this.reconnecting,
     categoryOptions: categoryOptions ?? this.categoryOptions,
     chooserName: chooserName ?? this.chooserName,
     categoryName: categoryName ?? this.categoryName,
@@ -247,6 +262,15 @@ class _Room {
   final Map<String, List<PlayerQuestion>> questions = {};
   final Map<String, List<AnsweredQuestion>> answered = {};
   _RoomPhase phase = _RoomPhase.lobby;
+
+  /// Secret that lets a player get its seat back after a reconnect.
+  final Map<String, String> tokenToSeat = {};
+  final Map<String, String> seatToToken = {};
+
+  /// Players whose connection is down during the match, with the timer that
+  /// gives up on them.
+  final Set<String> offline = {};
+  final Map<String, Timer> graceTimers = {};
 }
 
 /// Questions of the local sets, indexed the way they are sent to the host.
@@ -262,13 +286,30 @@ class _LocalSets {
 ///
 /// The host also takes part as a player: its own messages are handled
 /// directly, without the socket.
+/// How long a match waits for a player whose connection is down, and how long
+/// a player keeps trying to come back (plan 4.7: two minutes).
+const Duration lanReconnectGrace = Duration(minutes: 2);
+
 class NetController extends Notifier<NetState> {
   static const MatchConfig _config = MatchConfig();
 
   LanHost? _host;
   LanClient? _client;
   StreamSubscription<LanEvent>? _subscription;
+  WebHost? _web;
+  HostAnnouncer? _announcer;
   _Room? _room;
+
+  /// Client only: where to reconnect, and the seat secret from the welcome.
+  String _address = '';
+  int _port = lanDefaultPort;
+  String _name = '';
+  String _token = '';
+  DateTime? _lostAt;
+  Timer? _reconnectTimer;
+
+  /// Client only: answers and picks made while the connection is down.
+  final List<NetMessage> _outbox = [];
   final Random _random = Random();
   String _selfId = '';
   Map<int, Question> _localByIndex = {};
@@ -307,6 +348,17 @@ class NetController extends Notifier<NetState> {
     _room = _Room(mode: mode, hostId: hostId)
       ..seats.add(NetPlayer(hostId, _cleanName(name)));
     _subscription = host.events.listen(_onLanEvent);
+    // Browser players: a failed web server only costs the QR code.
+    final web = WebHost(host: host);
+    try {
+      await web.start();
+      _web = web;
+    } on Object {
+      _web = null;
+    }
+    final webUrl = _web != null && addresses.isNotEmpty
+        ? 'http://${addresses.first}:$lanWebPort/'
+        : '';
     state = NetState(
       phase: NetPhase.lobby,
       isHost: true,
@@ -314,7 +366,10 @@ class NetController extends Notifier<NetState> {
       mode: mode,
       addresses: addresses,
       port: port,
+      webUrl: webUrl,
     );
+    _announcer = HostAnnouncer();
+    unawaited(_announcer!.start(_announcement()));
     _broadcastLobby();
   }
 
@@ -330,9 +385,14 @@ class NetController extends Notifier<NetState> {
     final local = await _readLocalSets();
     _localByIndex = local.byIndex;
     _localSummary = local.summary;
+    _address = address.trim();
+    _port = port;
+    _name = _cleanName(name);
+    _token = '';
+    _lostAt = null;
     final client = LanClient();
     try {
-      await client.connect(address.trim(), port);
+      await client.connect(_address, port);
     } on Object {
       state = const NetState(phase: NetPhase.aborted, error: S.netErrorConnect);
       return;
@@ -340,7 +400,7 @@ class NetController extends Notifier<NetState> {
     _client = client;
     _saved = false;
     _subscription = client.events.listen(_onLanEvent);
-    client.send(NetMessage(NetType.join, {'name': _cleanName(name)}));
+    client.send(NetMessage(NetType.join, {'name': _name}));
   }
 
   /// Host only: starts the match once every player has sent its sets.
@@ -380,22 +440,30 @@ class NetController extends Notifier<NetState> {
       _random,
     );
     room.phase = _RoomPhase.choosing;
+    for (final seat in room.seats) {
+      _sendChoice(room, seat);
+    }
+  }
+
+  /// What a player sees while the category is chosen.
+  void _sendChoice(_Room room, NetPlayer seat) {
     final chooser = room.seats.first;
-    _sendTo(
-      chooser.id,
-      NetMessage(NetType.chooseCategory, {
-        'options': [
-          for (final c in room.options)
-            {
-              'id': c.id,
-              'name': c.name,
-              'icon': c.icon,
-              'count': c.questions.length,
-            },
-        ],
-      }),
-    );
-    for (final seat in room.seats.skip(1)) {
+    if (seat.id == chooser.id) {
+      _sendTo(
+        seat.id,
+        NetMessage(NetType.chooseCategory, {
+          'options': [
+            for (final c in room.options)
+              {
+                'id': c.id,
+                'name': c.name,
+                'icon': c.icon,
+                'count': c.questions.length,
+              },
+          ],
+        }),
+      );
+    } else {
       _sendTo(
         seat.id,
         NetMessage(NetType.waitCategory, {'chooser': chooser.name}),
@@ -474,13 +542,8 @@ class NetController extends Notifier<NetState> {
       case LanLeft(peerId: final id):
         if (_isHost) {
           _onPeerLeft(id);
-        } else if (state.phase != NetPhase.finished &&
-            state.phase != NetPhase.aborted) {
-          _closeNetwork();
-          state = state.copyWith(
-            phase: NetPhase.aborted,
-            error: S.netErrorLost,
-          );
+        } else {
+          _onConnectionLost();
         }
     }
   }
@@ -507,20 +570,40 @@ class NetController extends Notifier<NetState> {
   void _toHost(NetMessage message) {
     if (_isHost) {
       _onClient(_selfId, message);
-    } else {
-      _client?.send(message);
+      return;
+    }
+    final client = _client;
+    if (client == null || !client.send(message)) {
+      _outbox.add(message);
     }
   }
 
   void _closeNetwork() {
     _subscription?.cancel();
     _subscription = null;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
     final host = _host;
     final client = _client;
+    final room = _room;
+    if (room != null) {
+      for (final timer in room.graceTimers.values) {
+        timer.cancel();
+      }
+    }
     _host = null;
     _client = null;
     _room = null;
     _selfId = '';
+    _token = '';
+    _lostAt = null;
+    _outbox.clear();
+    final web = _web;
+    final announcer = _announcer;
+    _web = null;
+    _announcer = null;
+    announcer?.close();
+    if (web != null) unawaited(web.close());
     if (host != null) unawaited(host.close());
     if (client != null) unawaited(client.close());
   }
@@ -539,7 +622,7 @@ class NetController extends Notifier<NetState> {
     final d = m.data;
     switch (m.type) {
       case NetType.join:
-        _onJoin(id, _str(d['name']));
+        _onJoin(id, _str(d['name']), _str(d['token']));
       case NetType.sets:
         if (room.phase == _RoomPhase.lobby &&
             room.seats.any((s) => s.id == id)) {
@@ -556,10 +639,16 @@ class NetController extends Notifier<NetState> {
     }
   }
 
-  void _onJoin(String id, String name) {
+  void _onJoin(String connection, String name, String token) {
     final room = _room;
     final host = _host;
     if (room == null || host == null) return;
+    final seatId = token.isEmpty ? null : room.tokenToSeat[token];
+    if (seatId != null) {
+      _reattach(room, host, connection, seatId);
+      return;
+    }
+    final id = connection;
     if (room.phase != _RoomPhase.lobby) {
       host.send(
         id,
@@ -577,11 +666,37 @@ class NetController extends Notifier<NetState> {
       return;
     }
     room.seats.add(NetPlayer(id, name.isEmpty ? S.netDefaultName : name));
-    _sendTo(
-      id,
-      NetMessage(NetType.welcome, {'id': id, 'mode': room.mode.name}),
-    );
+    _addToken(room, id);
+    _sendTo(id, _welcome(room, id));
     _broadcastLobby();
+  }
+
+  void _addToken(_Room room, String seatId) {
+    final token = newId();
+    room.tokenToSeat[token] = seatId;
+    room.seatToToken[seatId] = token;
+  }
+
+  NetMessage _welcome(_Room room, String id) => NetMessage(NetType.welcome, {
+    'id': id,
+    'mode': room.mode.name,
+    'token': room.seatToToken[id] ?? '',
+  });
+
+  /// A player comes back on a new connection: it takes its seat again and
+  /// receives the state of the current step.
+  void _reattach(_Room room, LanHost host, String connection, String seatId) {
+    host.adopt(connection, seatId);
+    room.offline.remove(seatId);
+    room.graceTimers.remove(seatId)?.cancel();
+    NetPlayer? seat;
+    for (final s in room.seats) {
+      if (s.id == seatId) seat = s;
+    }
+    if (seat == null) return;
+    _sendTo(seatId, _welcome(room, seatId));
+    _resume(room, seat);
+    _sendTo(seatId, const NetMessage(NetType.synced));
   }
 
   void _onPeerLeft(String id) {
@@ -593,9 +708,19 @@ class NetController extends Notifier<NetState> {
     if (room.phase == _RoomPhase.lobby) {
       room.seats.removeAt(index);
       room.summaries.remove(id);
+      final token = room.seatToToken.remove(id);
+      if (token != null) room.tokenToSeat.remove(token);
       _broadcastLobby();
     } else if (room.phase != _RoomPhase.finished) {
-      _abortRoom(S.netErrorLeft(name));
+      // The player may come back: the match waits for it for a while.
+      room.offline.add(id);
+      room.graceTimers[id]?.cancel();
+      room.graceTimers[id] = Timer(lanReconnectGrace, () {
+        room.graceTimers.remove(id);
+        if (identical(_room, room) && room.offline.contains(id)) {
+          _abortRoom(S.netErrorLeft(name));
+        }
+      });
     }
   }
 
@@ -663,24 +788,52 @@ class NetController extends Notifier<NetState> {
   /// Sends each player the category and its own joker options.
   void _deliverRound() {
     final room = _room;
-    final draft = room?.draft;
-    if (room == null || draft == null) return;
+    if (room == null || room.draft == null) return;
     room.phase = _RoomPhase.joker;
+    for (final seat in room.seats) {
+      _sendRound(room, seat);
+    }
+  }
+
+  void _sendRound(_Room room, NetPlayer seat) {
+    final draft = room.draft;
+    if (draft == null) return;
     final seats = room.seats;
-    for (var s = 0; s < seats.length; s++) {
-      final seat = seats[s];
-      final target = seats[(s + 1) % seats.length];
-      _sendTo(
-        seat.id,
-        NetMessage(NetType.round, {
-          'category': draft.category.name,
-          'target': target.name,
-          'options': [
-            for (final q in draft.options[seat.id] ?? const <Question>[])
-              {'k': q.id, 'text': room.texts[q.id]?.text ?? ''},
-          ],
-        }),
-      );
+    final s = seats.indexWhere((p) => p.id == seat.id);
+    if (s < 0) return;
+    final target = seats[(s + 1) % seats.length];
+    _sendTo(
+      seat.id,
+      NetMessage(NetType.round, {
+        'category': draft.category.name,
+        'target': target.name,
+        'options': [
+          for (final q in draft.options[seat.id] ?? const <Question>[])
+            {'k': q.id, 'text': room.texts[q.id]?.text ?? ''},
+        ],
+      }),
+    );
+  }
+
+  /// Brings a player who came back to the state of the current step.
+  void _resume(_Room room, NetPlayer seat) {
+    switch (room.phase) {
+      case _RoomPhase.lobby:
+        _broadcastLobby();
+      case _RoomPhase.choosing:
+        _sendChoice(room, seat);
+      case _RoomPhase.drawing:
+        _sendTo(seat.id, const NetMessage(NetType.loading));
+      case _RoomPhase.joker:
+        if (room.picks.containsKey(seat.id)) {
+          _sendTo(seat.id, const NetMessage(NetType.waitJoker));
+        } else {
+          _sendRound(room, seat);
+        }
+      case _RoomPhase.playing:
+        _sendMatch(room, seat);
+      case _RoomPhase.finished:
+        _sendTo(seat.id, _resultMessage(room));
     }
   }
 
@@ -717,23 +870,37 @@ class NetController extends Notifier<NetState> {
       room
         ..questions[seat.id] = questions
         ..answered[seat.id] = [];
-      _sendTo(
-        seat.id,
-        NetMessage(NetType.matchStart, {
-          'questions': [
-            for (final pq in questions)
-              {
-                'k': pq.question.id,
-                'text': pq.question.text,
-                'category': pq.categoryName,
-                'answers': pq.shownAnswers,
-                'joker': pq.isJoker,
-              },
-          ],
-        }),
-      );
+    }
+    for (final seat in room.seats) {
+      _sendMatch(room, seat);
     }
     _broadcastProgress();
+  }
+
+  /// The questions of a player and the index of the next unanswered one.
+  void _sendMatch(_Room room, NetPlayer seat) {
+    final questions = room.questions[seat.id] ?? const <PlayerQuestion>[];
+    final answered = room.answered[seat.id]?.length ?? 0;
+    if (answered >= questions.length) {
+      _sendTo(seat.id, const NetMessage(NetType.waitResults));
+      return;
+    }
+    _sendTo(
+      seat.id,
+      NetMessage(NetType.matchStart, {
+        'qi': answered,
+        'questions': [
+          for (final pq in questions)
+            {
+              'k': pq.question.id,
+              'text': pq.question.text,
+              'category': pq.categoryName,
+              'answers': pq.shownAnswers,
+              'joker': pq.isJoker,
+            },
+        ],
+      }),
+    );
   }
 
   void _onAnswer(String id, Map<String, dynamic> d) {
@@ -794,20 +961,35 @@ class NetController extends Notifier<NetState> {
     final room = _room;
     if (room == null) return;
     room.phase = _RoomPhase.finished;
-    _broadcastAll(
-      NetMessage(NetType.result, {
-        'names': [for (final s in room.seats) s.name],
-        'mode': room.mode.name,
-        'category': room.categoryName,
-        'answers': [
-          for (final s in room.seats)
-            [
-              for (final a in room.answered[s.id] ?? const <AnsweredQuestion>[])
-                a.toJson(),
-            ],
-        ],
-      }),
-    );
+    _broadcastAll(_resultMessage(room));
+  }
+
+  NetMessage _resultMessage(_Room room) {
+    final scores = [
+      for (final s in room.seats)
+        Scoring.score(room.answered[s.id] ?? const [], _config),
+    ];
+    return NetMessage(NetType.result, {
+      'names': [for (final s in room.seats) s.name],
+      'mode': room.mode.name,
+      'category': room.categoryName,
+      'answers': [
+        for (final s in room.seats)
+          [
+            for (final a in room.answered[s.id] ?? const <AnsweredQuestion>[])
+              a.toJson(),
+          ],
+      ],
+      'scores': [
+        for (final score in scores)
+          {
+            'points': score.points,
+            'correct': score.correct,
+            'wrong': score.wrong,
+            'time': score.totalTimeMs,
+          },
+      ],
+    });
   }
 
   void _broadcastLobby() {
@@ -820,6 +1002,18 @@ class NetController extends Notifier<NetState> {
         ],
         'mode': room.mode.name,
       }),
+    );
+    _announcer?.update(_announcement());
+  }
+
+  /// What the network announcement says about the open room.
+  String _announcement() {
+    final room = _room;
+    return Announcement.encode(
+      name: room?.seats.isEmpty ?? true ? '' : room!.seats.first.name,
+      mode: room?.mode.name ?? NetMode.duel.name,
+      players: room?.seats.length ?? 1,
+      maxPlayers: room?.mode.maxPlayers ?? NetMode.duel.maxPlayers,
     );
   }
 
@@ -871,11 +1065,22 @@ class NetController extends Notifier<NetState> {
       case NetType.welcome:
         _selfId = _str(d['id']);
         if (_isHost) return;
+        _token = _str(d['token']);
+        _lostAt = null;
         state = state.copyWith(
           selfId: _selfId,
           mode: NetMode.parse(_str(d['mode'])),
+          reconnecting: false,
         );
         _client?.send(NetMessage(NetType.sets, {'categories': _localSummary}));
+      case NetType.synced:
+        _flushOutbox();
+      case NetType.loading:
+        state = state.copyWith(phase: NetPhase.loading);
+      case NetType.waitJoker:
+        state = state.copyWith(phase: NetPhase.waitJoker);
+      case NetType.waitResults:
+        state = state.copyWith(phase: NetPhase.waitResults);
       case NetType.lobby:
         state = state.copyWith(
           phase: NetPhase.lobby,
@@ -918,6 +1123,7 @@ class NetController extends Notifier<NetState> {
       case NetType.matchStart:
         state = state.copyWith(
           phase: NetPhase.playing,
+          questionIndex: _int(d['qi']) ?? 0,
           questions: [
             for (final q in _mapList(d['questions']))
               NetQuestion(
@@ -928,7 +1134,6 @@ class NetController extends Notifier<NetState> {
                 joker: q['joker'] == true,
               ),
           ],
-          questionIndex: 0,
           answered: false,
           chosen: () => null,
           correctIndex: () => null,
@@ -950,6 +1155,77 @@ class NetController extends Notifier<NetState> {
           phase: NetPhase.aborted,
           error: _str(d['message']),
         );
+    }
+  }
+
+  /// The connection to the host broke off. The app keeps trying for a while
+  /// and takes the seat back with the secret token.
+  void _onConnectionLost() {
+    final phase = state.phase;
+    if (phase == NetPhase.finished ||
+        phase == NetPhase.aborted ||
+        phase == NetPhase.idle) {
+      return;
+    }
+    _client = null;
+    _subscription?.cancel();
+    _subscription = null;
+    _lostAt ??= DateTime.now();
+    state = state.copyWith(reconnecting: true);
+    _reconnectTimer?.cancel();
+    _reconnectTimer = Timer(const Duration(milliseconds: 500), _reconnect);
+  }
+
+  Future<void> _reconnect() async {
+    _reconnectTimer = null;
+    if (!state.reconnecting || _isHost) return;
+    final lostAt = _lostAt;
+    if (lostAt == null ||
+        DateTime.now().difference(lostAt) > lanReconnectGrace) {
+      _closeNetwork();
+      state = state.copyWith(
+        phase: NetPhase.aborted,
+        error: S.netErrorLost,
+        reconnecting: false,
+      );
+      return;
+    }
+    final client = LanClient();
+    try {
+      await client.connect(
+        _address,
+        _port,
+        timeout: const Duration(seconds: 4),
+      );
+    } on Object {
+      _reconnectTimer = Timer(const Duration(seconds: 2), _reconnect);
+      return;
+    }
+    if (!state.reconnecting) {
+      unawaited(client.close());
+      return;
+    }
+    _client = client;
+    _subscription = client.events.listen(_onLanEvent);
+    client.send(
+      NetMessage(NetType.join, {
+        'name': _name,
+        if (_token.isNotEmpty) 'token': _token,
+      }),
+    );
+  }
+
+  /// Sends the answers that were given while the connection was down.
+  void _flushOutbox() {
+    final client = _client;
+    if (client == null || _outbox.isEmpty) return;
+    final queued = List<NetMessage>.of(_outbox);
+    _outbox.clear();
+    for (final message in queued) {
+      if (!client.send(message)) {
+        _outbox.add(message);
+        return;
+      }
     }
   }
 

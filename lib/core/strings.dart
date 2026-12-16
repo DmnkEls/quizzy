@@ -302,6 +302,15 @@ abstract final class S {
   static const String netErrorConnect =
       'Keine Verbindung. Prüfe Adresse, WLAN und Hotspot.';
   static const String netErrorLost = 'Die Verbindung wurde unterbrochen.';
+  static const String netRejoining = 'Verbindung unterbrochen. Verbinde neu …';
+  static const String netWebTitle = 'Browser-Beitritt (z. B. iPhone)';
+  static const String netWebHint =
+      'Die anderen scannen den Code mit der Kamera-App und öffnen den Link in Safari. Dafür brauchen sie keine App.';
+  static const String netFoundTitle = 'Spiele in deinem Netz';
+  static const String netFoundEmpty =
+      'Noch keine Spiele gefunden. Warte kurz oder gib die Adresse unten ein.';
+  static String netFoundPlayers(int count, int max) =>
+      '$count von $max Spielern';
   static const String netErrorRunning = 'Das Spiel läuft schon.';
   static const String netErrorFull = 'Der Raum ist voll.';
   static const String netErrorNoCategory =

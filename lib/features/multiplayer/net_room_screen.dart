@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
@@ -77,10 +78,27 @@ class NetRoomScreen extends ConsumerWidget {
           ),
         ),
         body: SafeArea(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 280),
-            switchInCurve: Curves.easeOutCubic,
-            child: KeyedSubtree(key: ValueKey(state.phase), child: body),
+          child: Column(
+            children: [
+              if (state.reconnecting)
+                Container(
+                  width: double.infinity,
+                  color: AppColors.surfaceHigh,
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  child: const Text(
+                    S.netRejoining,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.gold),
+                  ),
+                ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 280),
+                  switchInCurve: Curves.easeOutCubic,
+                  child: KeyedSubtree(key: ValueKey(state.phase), child: body),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -193,6 +211,33 @@ class _LobbyView extends ConsumerWidget {
               ),
             ),
           ),
+        if (state.isHost && state.webUrl.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netWebTitle),
+          AppCard(
+            child: Column(
+              children: [
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  child: QrImageView(data: state.webUrl, size: 200),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                SelectableText(
+                  state.webUrl,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  S.netWebHint,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (state.isHost && state.addresses.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(S.netAddressesTitle),

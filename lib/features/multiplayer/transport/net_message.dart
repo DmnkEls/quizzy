@@ -10,6 +10,10 @@ abstract final class NetType {
   static const String pickCategory = 'pick_category';
   static const String jokerPick = 'joker_pick';
   static const String answer = 'answer';
+  static const String synced = 'synced';
+
+  // Both directions
+  static const String ping = 'ping';
 
   // Host → client
   static const String welcome = 'welcome';
@@ -23,6 +27,9 @@ abstract final class NetType {
   static const String progress = 'progress';
   static const String result = 'result';
   static const String error = 'error';
+  static const String loading = 'loading';
+  static const String waitJoker = 'wait_joker';
+  static const String waitResults = 'wait_results';
 }
 
 /// One protocol message.

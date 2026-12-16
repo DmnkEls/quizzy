@@ -569,6 +569,13 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 **Abnahme Schritt 4:** Zwei Handys (iOS + Android) spielen ein Duell über Hotspot ohne Internet; Party mit 3 Geräten.
 
+**Stand (16.12.2026):** Umgesetzt sind 4.1 bis 4.7 sowie 4.2b, 4.2c und 4.3b, jeweils mit Tests (`test/features/multiplayer/`).
+- Adresserkennung: Der Host kündigt sein Spiel per UDP-Broadcast (Port 47475) an, die Beitrittsseite listet es auf. Das Netz wird als /24 angenommen.
+- Ports: TCP 47474 (App), UDP 47475 (Ankündigung), HTTP/WebSocket 47480 (Browser-Beitritt).
+- Browser-Beitritt: Der Host zeigt einen QR-Code mit dem Link `http://<IP>:47480/`. Die Seite liegt in `assets/web/` und spricht dasselbe Protokoll.
+- Wiederverbinden: Jeder Spieler bekommt ein geheimes Token. Nach einem Abbruch baut die App die Verbindung bis zu 2 Minuten lang neu auf und übernimmt den Platz. Der Host schickt den aktuellen Stand, danach gehen Antworten nach, die offline gegeben wurden. In der Lobby wird der Platz beim Abbruch frei und neu vergeben.
+- Offen: QR-Scan innerhalb der App (Beitritt per Kamera-App ist möglich), Fortsetzen nach einem Neustart des Hosts, Rückfrage „Warten oder ohne Spieler weiterspielen“ nach 2 Minuten (jetzt wird das Spiel nach 2 Minuten beendet), Flugmodus- und Safari-Test auf echten Geräten.
+
 ---
 
 ## 10. Vorschläge für weitere Spielmodi (nach Schritt 4)
