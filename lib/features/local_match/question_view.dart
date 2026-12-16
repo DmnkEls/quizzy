@@ -6,9 +6,10 @@ import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
 import '../../core/widgets/answer_tile.dart';
+import '../../core/widgets/estimate_block.dart';
+import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/joker_badge.dart';
 import '../../core/widgets/player_dot.dart';
-import '../../core/widgets/primary_button.dart';
 import '../../data/models/answered_question.dart';
 import '../../data/providers.dart';
 import '../../domain/match/match_state.dart';
@@ -105,7 +106,16 @@ class _QuestionViewState extends ConsumerState<QuestionView>
     _finish(index, ms);
   }
 
-  void _finish(int? chosen, int ms) {
+  /// Schätzfrage: the typed number, answered now.
+  void _submitEstimate(double guess) {
+    if (widget.match.currentAnswer != null) return;
+    final limit = _limitMs;
+    var ms = _stopwatch.elapsedMilliseconds;
+    if (limit != null && ms > limit) ms = limit;
+    _finish(null, ms, guess: guess);
+  }
+
+  void _finish(int? chosen, int ms, {double? guess}) {
     _stopwatch.stop();
     _timer.stop();
     final question = widget.match.currentQuestion;
@@ -119,7 +129,7 @@ class _QuestionViewState extends ConsumerState<QuestionView>
     }
     ref
         .read(localMatchControllerProvider.notifier)
-        .answer(chosenIndex: chosen, timeMs: ms);
+        .answer(chosenIndex: chosen, timeMs: ms, guess: guess);
   }
 
   AnswerTileState _tileState(int index, PlayerQuestion q, int? chosen) {
@@ -132,6 +142,24 @@ class _QuestionViewState extends ConsumerState<QuestionView>
     }
     if (index == q.correctIndex) return AnswerTileState.revealedCorrect;
     return AnswerTileState.idle;
+  }
+
+  Widget _estimateBlock(
+    PlayerQuestion q,
+    AnsweredQuestion? answer,
+    TextTheme textTheme,
+  ) {
+    final unit = q.question.unit ?? '';
+    if (answer == null) {
+      return EstimateInput(unit: unit, onSubmit: _submitEstimate);
+    }
+    return EstimateVerdict(
+      unit: unit,
+      guess: answer.guess,
+      correct: q.shownAnswers.first,
+      won: answer.estimateWon,
+      waitingText: S.estimateLocalWaiting,
+    );
   }
 
   @override
@@ -178,16 +206,21 @@ class _QuestionViewState extends ConsumerState<QuestionView>
               const SizedBox(height: AppSpacing.lg),
               _QuestionCard(question: q),
               const SizedBox(height: AppSpacing.lg - 4),
-              for (var i = 0; i < q.shownAnswers.length; i++) ...[
-                AnswerTile(
-                  key: ValueKey('answer-$i'),
-                  text: q.shownAnswers[i],
-                  state: _tileState(i, q, answer?.chosenIndex),
-                  onTap: answered ? null : () => _choose(i),
-                ),
-                const SizedBox(height: AppSpacing.sm + 2),
-              ],
-              if (answered && answer.chosenIndex == null)
+              if (q.question.isEstimate)
+                _estimateBlock(q, answer, textTheme)
+              else
+                for (var i = 0; i < q.shownAnswers.length; i++) ...[
+                  AnswerTile(
+                    key: ValueKey('answer-$i'),
+                    text: q.shownAnswers[i],
+                    state: _tileState(i, q, answer?.chosenIndex),
+                    onTap: answered ? null : () => _choose(i),
+                  ),
+                  const SizedBox(height: AppSpacing.sm + 2),
+                ],
+              if (answered &&
+                  !q.question.isEstimate &&
+                  answer.chosenIndex == null)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: Text(

@@ -95,4 +95,17 @@ void main() {
       expect(back.isCorrect, isTrue);
     });
   });
+
+  group('Solo tolerance', () {
+    test('within 10 percent counts as right', () {
+      expect(EstimateJudge.withinTolerance(3.4, 3.7), isTrue);
+      expect(EstimateJudge.withinTolerance(4.0, 3.7), isTrue);
+      expect(EstimateJudge.withinTolerance(4.1, 3.7), isFalse);
+    });
+
+    test('for zero only the exact value counts', () {
+      expect(EstimateJudge.withinTolerance(0, 0), isTrue);
+      expect(EstimateJudge.withinTolerance(0.1, 0), isFalse);
+    });
+  });
 }

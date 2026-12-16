@@ -3,6 +3,7 @@ import 'dart:math';
 import '../../data/models/answered_question.dart';
 import '../../data/models/player.dart';
 import '../../data/models/question.dart';
+import 'estimate_judge.dart';
 import '../pool/play_memory.dart';
 import '../pool/question_pool.dart';
 import 'match_config.dart';
@@ -84,7 +85,11 @@ class MatchEngine {
         return used != 0 ? used : tie[a]!.compareTo(tie[b]!);
       });
     final shared = all.take(config.randomQuestions).toList();
-    final rest = all.skip(config.randomQuestions).toList();
+    // Schätzfragen are only shared questions: the Gegnerfrage is a quiz.
+    final rest = all
+        .skip(config.randomQuestions)
+        .where((q) => !q.isEstimate)
+        .toList();
     final first = rest.take(config.jokerOptions).toList();
     var second = rest
         .skip(config.jokerOptions)
@@ -152,29 +157,66 @@ class MatchEngine {
     MatchState s, {
     required int? chosenIndex,
     required int timeMs,
+    double? guess,
   }) {
     _expect(s, MatchPhase.answering);
     final question = s.currentQuestion;
     if (question == null || s.currentAnswer != null) return s;
     // With betting the question is only shown after the bet.
     if (config.betting && s.currentBet == null) return s;
+    final index = s.questionIndex;
     final answered = AnsweredQuestion(
       questionId: question.question.id,
       categoryName: question.categoryName,
       questionText: question.question.text,
       shownAnswers: question.shownAnswers,
       correctIndex: question.correctIndex,
-      chosenIndex: chosenIndex,
+      chosenIndex: question.question.isEstimate ? null : chosenIndex,
       isJoker: question.isJoker,
       timeMs: timeMs,
       bet: config.betting ? s.currentBet! : 0,
+      unit: question.question.unit,
+      guess: question.question.isEstimate ? guess : null,
     );
-    return s.copyWith(
-      answers: {
-        ...s.answers,
-        s.currentPlayer: [...s.answersOf(s.currentPlayer), answered],
-      },
+    final answers = {
+      ...s.answers,
+      s.currentPlayer: [...s.answersOf(s.currentPlayer), answered],
+    };
+    return s.copyWith(answers: _settleEstimate(s, answers, index));
+  }
+
+  /// Once both players have answered a Schätzfrage, the closest guess gets
+  /// the point (ties: the faster player). Only shared questions are
+  /// comparable, so the Gegnerfrage is never settled this way.
+  Map<int, List<AnsweredQuestion>> _settleEstimate(
+    MatchState s,
+    Map<int, List<AnsweredQuestion>> answers,
+    int index,
+  ) {
+    if (s.players.length != 2) return answers;
+    for (var p = 0; p < 2; p++) {
+      if ((answers[p]?.length ?? 0) <= index) return answers;
+    }
+    final first = answers[0]![index];
+    if (!first.isEstimate || answers[1]![index].isEstimate != true) {
+      return answers;
+    }
+    final correct = s.questions[0]?[index].question.estimateValue;
+    if (correct == null) return answers;
+    final won = EstimateJudge.winners(
+      correct: correct,
+      guesses: [answers[0]![index].guess, answers[1]![index].guess],
+      timesMs: [answers[0]![index].timeMs, answers[1]![index].timeMs],
     );
+    return {
+      for (final e in answers.entries)
+        e.key: [
+          for (var i = 0; i < e.value.length; i++)
+            i == index
+                ? e.value[i].copyWith(estimateWon: won[e.key])
+                : e.value[i],
+        ],
+    };
   }
 
   /// Wetteinsatz: the current player sets the bet for the current question

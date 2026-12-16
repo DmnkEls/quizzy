@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/utils/estimate_format.dart';
 import '../../core/widgets/answer_tile.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/joker_badge.dart';
@@ -666,18 +667,6 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
       ),
     );
   }
-}
-
-/// A number as the German players write it: no trailing zeros, comma as the
-/// decimal mark.
-String formatEstimate(double value) {
-  final text = value == value.roundToDouble()
-      ? value.toStringAsFixed(0)
-      : value
-            .toStringAsFixed(2)
-            .replaceFirst(RegExp(r'0+$'), '')
-            .replaceFirst(RegExp(r'\.$'), '');
-  return text.replaceAll('.', ',');
 }
 
 /// Standings after a tournament round. The host starts the next round.

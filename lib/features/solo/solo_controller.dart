@@ -85,8 +85,9 @@ class SoloController extends Notifier<SoloSession?> {
     state = s.copyWith(runs: [...s.runs, sameDeckRun(s.runs.first)]);
   }
 
-  void answer(int chosenIndex, int timeMs) => _applyRun(
-    (e, r) => e.answer(r, chosenIndex: chosenIndex, timeMs: timeMs),
+  void answer(int? chosenIndex, int timeMs, {double? guess}) => _applyRun(
+    (e, r) =>
+        e.answer(r, chosenIndex: chosenIndex, timeMs: timeMs, guess: guess),
   );
 
   void next() {

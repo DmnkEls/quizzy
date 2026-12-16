@@ -72,8 +72,14 @@ class LocalMatchController extends Notifier<MatchState?> {
 
   void confirmHandover() => _apply((e, s) => e.confirmHandover(s));
 
-  void answer({required int? chosenIndex, required int timeMs}) =>
-      _apply((e, s) => e.answer(s, chosenIndex: chosenIndex, timeMs: timeMs));
+  void answer({
+    required int? chosenIndex,
+    required int timeMs,
+    double? guess,
+  }) => _apply(
+    (e, s) =>
+        e.answer(s, chosenIndex: chosenIndex, timeMs: timeMs, guess: guess),
+  );
 
   void next() {
     _apply((e, s) => e.next(s));

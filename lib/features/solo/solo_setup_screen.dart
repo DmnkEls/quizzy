@@ -66,7 +66,10 @@ class _SoloSetupScreenState extends ConsumerState<SoloSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final sets = ref.watch(setsProvider).value ?? const <QuestionSet>[];
-    final pool = QuestionPool.fromSets(sets.where((s) => s.enabled).toList());
+    final pool = QuestionPool.fromSets(
+      sets.where((s) => s.enabled).toList(),
+      includeEstimates: true,
+    );
     final history = ref.watch(historyProvider).value ?? const <MatchRecord>[];
     final settings = ref.watch(settingsProvider);
     settings.whenData((s) => _prefill(s.lastPlayerNames));
