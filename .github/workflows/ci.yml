@@ -36,6 +36,26 @@ jobs:
         run: flutter analyze
       - name: Test
         run: flutter test
+      # Signing: a fixed release key from repository secrets, so an installed
+      # app can be updated. Without the secrets the debug key is used.
+      - name: Write release signing config
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Kein Release-Schlüssel hinterlegt, Debug-Schlüssel wird genutzt."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storeFile=app/upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+          } > android/key.properties
       # Release build for arm64 only (Pixel 7 Pro and other 64-bit Android
       # phones). Keeps the APK small.
       - name: Build release APK

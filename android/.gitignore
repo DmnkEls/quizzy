@@ -12,3 +12,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Release signing keys (CI writes them from secrets, never commit)
+*.jks
+*.keystore
