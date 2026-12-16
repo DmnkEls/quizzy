@@ -72,8 +72,10 @@ class SetImporter {
       'lt' => 60,
       'gt' => 62,
       'amp' => 38,
-      _ when entity.startsWith('#x') =>
-        int.parse(entity.substring(2), radix: 16),
+      _ when entity.startsWith('#x') => int.parse(
+        entity.substring(2),
+        radix: 16,
+      ),
       _ => int.parse(entity.substring(1)),
     };
     if (code == 34) return r'\"';
