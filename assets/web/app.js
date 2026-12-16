@@ -403,7 +403,8 @@
     for (const o of options) {
       const b = el('button', '');
       b.type = 'button';
-      b.append(el('span', '', `${o.icon || ''} ${o.name || ''}`.trim()));
+      // The icon is a Material icon key (e.g. „restaurant“), not text: only the name is shown, as in the app.
+      b.append(el('span', '', o.name || ''));
       b.append(el('small', '', `${o.count || 0} Fragen`));
       b.addEventListener('click', () => {
         b.disabled = true;
