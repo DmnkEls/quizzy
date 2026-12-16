@@ -23,7 +23,6 @@ abstract final class S {
   static const String modeLocal = 'Lokal';
   static const String modeDuel = 'Duell';
   static const String modeParty = 'Party';
-  static const String comingSoon = 'Bald verfügbar';
   static const String modeBlitz = 'Blitzrunde';
   static const String modeSurvival = 'Survival';
 

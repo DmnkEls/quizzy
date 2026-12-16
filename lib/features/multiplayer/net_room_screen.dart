@@ -428,6 +428,8 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
   late final AnimationController _timer;
   final Stopwatch _watch = Stopwatch();
   final TextEditingController _guessText = TextEditingController();
+  // Wetteinsatz: the bet per question index, set before the question shows.
+  final Map<int, int> _bets = {};
   int get _limitSeconds => ref.read(netControllerProvider).limitSeconds;
 
   @override
@@ -462,7 +464,12 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     _watch.stop();
     ref
         .read(netControllerProvider.notifier)
-        .answer(chosen: null, timeMs: _watch.elapsedMilliseconds, value: value);
+        .answer(
+          chosen: null,
+          timeMs: _watch.elapsedMilliseconds,
+          value: value,
+          bet: _bet(state),
+        );
   }
 
   void _timeUp() {
@@ -471,7 +478,7 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     if (state.answered) return;
     ref
         .read(netControllerProvider.notifier)
-        .answer(chosen: null, timeMs: _limitSeconds * 1000);
+        .answer(chosen: null, timeMs: _limitSeconds * 1000, bet: _bet(state));
   }
 
   void _choose(int index) {
@@ -481,8 +488,15 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     _watch.stop();
     ref
         .read(netControllerProvider.notifier)
-        .answer(chosen: index, timeMs: _watch.elapsedMilliseconds);
+        .answer(
+          chosen: index,
+          timeMs: _watch.elapsedMilliseconds,
+          bet: _bet(state),
+        );
   }
+
+  /// The bet of the current question; 1 if the player did not set one.
+  int _bet(NetState state) => _bets[state.questionIndex] ?? 1;
 
   AnswerTileState _tileState(NetState state, int index) {
     final correct = state.correctIndex;
@@ -507,6 +521,26 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     if (question == null) return const SizedBox.shrink();
     final textTheme = Theme.of(context).textTheme;
     final done = state.correctIndex != null;
+    if (state.rule == NetRule.bet &&
+        !_bets.containsKey(state.questionIndex) &&
+        !state.answered) {
+      return ListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          Text(S.betTitle, style: textTheme.headlineMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Text(S.betText, style: textTheme.bodySmall),
+          const SizedBox(height: AppSpacing.lg),
+          for (var bet = 1; bet <= MatchConfig.maxBet; bet++) ...[
+            SecondaryButton(
+              label: '$bet ${bet == 1 ? 'Punkt' : 'Punkte'}',
+              onPressed: () => setState(() => _bets[state.questionIndex] = bet),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+        ],
+      );
+    }
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [

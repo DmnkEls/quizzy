@@ -52,7 +52,8 @@ class ModeSelectScreen extends StatelessWidget {
 }
 
 /// Step 2 (`/play/rules`): the rule for the chosen player count. Rules a
-/// count does not support yet show „Bald verfügbar“.
+/// count does not support yet would be marked as coming soon; all rules are
+/// available now.
 class RuleSelectScreen extends StatelessWidget {
   const RuleSelectScreen({super.key, required this.players});
 
@@ -81,8 +82,11 @@ class RuleSelectScreen extends StatelessWidget {
               icon: const Icon(Icons.monetization_on_outlined),
               title: S.ruleBet,
               subtitle: S.ruleBetSub,
-              enabled: players == 'local',
-              onTap: () => context.push('/play/local/setup?bet=1'),
+              onTap: () => context.push(
+                _networked
+                    ? '/play/net?mode=$players&rule=bet'
+                    : '/play/local/setup?bet=1',
+              ),
             ),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -117,8 +121,11 @@ class RuleSelectScreen extends StatelessWidget {
             icon: const Icon(Icons.favorite_border),
             title: S.modeSurvival,
             subtitle: S.ruleSurvivalSub,
-            enabled: !_networked,
-            onTap: () => context.push(_soloRoute(RunRule.survival)),
+            onTap: () => context.push(
+              _networked
+                  ? '/play/net?mode=$players&rule=survival'
+                  : _soloRoute(RunRule.survival),
+            ),
           ),
         ],
       ),
@@ -163,7 +170,6 @@ class _ModeCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
-    this.enabled = true,
     this.onTap,
   });
 
@@ -171,23 +177,21 @@ class _ModeCard extends StatelessWidget {
   final Widget icon;
   final String title;
   final String subtitle;
-  final bool enabled;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    const muted = AppColors.textMuted;
 
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.card),
-        onTap: enabled ? onTap : null,
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Row(
             children: [
-              MenuIconTile(glyph: icon, enabled: enabled),
+              MenuIconTile(glyph: icon),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -196,7 +200,7 @@ class _ModeCard extends StatelessWidget {
                     Text(
                       title,
                       style: textTheme.titleLarge?.copyWith(
-                        color: enabled ? AppColors.textPrimary : muted,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -204,13 +208,7 @@ class _ModeCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (!enabled)
-                Text(
-                  S.comingSoon,
-                  style: textTheme.bodySmall?.copyWith(color: muted),
-                )
-              else
-                const Icon(Icons.chevron_right, color: AppColors.gold),
+              const Icon(Icons.chevron_right, color: AppColors.gold),
             ],
           ),
         ),

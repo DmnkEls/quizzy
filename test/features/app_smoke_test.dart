@@ -32,7 +32,7 @@ void main() {
       expect(find.text(S.modeParty), findsOneWidget);
       expect(find.text(S.playersSolo), findsOneWidget);
       expect(find.text(S.playersLocal), findsOneWidget);
-      expect(find.text(S.comingSoon), findsNothing);
+      expect(find.text('Bald verfügbar'), findsNothing);
     },
   );
 
