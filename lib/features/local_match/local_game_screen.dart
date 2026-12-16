@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/strings.dart';
 import '../../domain/match/match_state.dart';
+import 'bet_view.dart';
 import 'category_view.dart';
 import 'handover_view.dart';
 import 'joker_view.dart';
@@ -42,14 +43,20 @@ class LocalGameScreen extends ConsumerWidget {
       MatchPhase.categoryPick => CategoryView(match: match),
       MatchPhase.jokerPick => JokerView(match: match),
       MatchPhase.handover => HandoverView(match: match),
-      MatchPhase.answering => QuestionView(match: match),
+      MatchPhase.answering =>
+        match.config.betting && match.currentBet == null
+            ? BetView(match: match)
+            : QuestionView(match: match),
       MatchPhase.result => const SizedBox.shrink(),
     };
     final title = switch (match.phase) {
       MatchPhase.categoryPick => S.titleLocalCategory,
       MatchPhase.jokerPick => S.titleLocalJoker,
       MatchPhase.handover => S.titleLocalHandover,
-      MatchPhase.answering => S.titleLocalQuestion,
+      MatchPhase.answering =>
+        match.config.betting && match.currentBet == null
+            ? S.titleLocalBet
+            : S.titleLocalQuestion,
       MatchPhase.result => S.titleResult,
     };
 
@@ -84,7 +91,10 @@ class LocalGameScreen extends ConsumerWidget {
               ),
             ),
             child: KeyedSubtree(
-              key: ValueKey('${match.phase}-${match.currentPlayer}'),
+              key: ValueKey(
+                '${match.phase}-${match.currentPlayer}'
+                '${match.config.betting ? '-${match.questionIndex}-${match.currentBet}' : ''}',
+              ),
               child: body,
             ),
           ),

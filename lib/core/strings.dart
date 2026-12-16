@@ -398,4 +398,14 @@ abstract final class S {
       'Es gibt keine Kategorie mit genug Fragen. Aktiviere ein weiteres Set.';
   static String netErrorLeft(String name) =>
       '$name hat die Verbindung verloren. Das Spiel ist beendet.';
+
+  // Wetteinsatz (Plan Abschnitt 10)
+  static const String ruleBet = 'Wetteinsatz';
+  static const String ruleBetSub =
+      'Vor jeder Frage 1 bis 3 Punkte setzen. Richtig gewinnst du ihn, falsch verlierst du ihn.';
+  static const String titleLocalBet = 'Einsatz';
+  static const String betTitle = 'Wie viel setzt du?';
+  static const String betText =
+      'Richtig bringt dir der Einsatz Punkte, falsch zieht er sie ab. Bei der Gegnerfrage zählt er doppelt.';
+  static String betOption(int bet) => bet == 1 ? '1 Punkt' : '$bet Punkte';
 }

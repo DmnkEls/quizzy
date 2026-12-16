@@ -40,6 +40,7 @@ const _players = [Player(id: 'a', name: 'Lena'), Player(id: 'b', name: 'Tom')];
 Future<ProviderContainer> _startGame(
   WidgetTester tester, {
   int? timeLimitSeconds,
+  bool betting = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final container = ProviderContainer(
@@ -51,7 +52,10 @@ Future<ProviderContainer> _startGame(
       .start(
         players: _players,
         pool: _pool(),
-        config: MatchConfig(timeLimitSeconds: timeLimitSeconds),
+        config: MatchConfig(
+          timeLimitSeconds: timeLimitSeconds,
+          betting: betting,
+        ),
         random: Random(7),
       );
   await tester.pumpWidget(
@@ -122,6 +126,27 @@ void main() {
     await _tapText(tester, S.resultReview);
     expect(find.text(S.titleReview), findsOneWidget);
     expect(find.text('Lena'), findsWidgets);
+  });
+
+  testWidgets('Wetteinsatz: erst setzen, dann die Frage', (tester) async {
+    final c = await _startGame(tester, betting: true);
+    MatchState s() => c.read(localMatchControllerProvider)!;
+    await _tapText(tester, s().categoryOptions.first.name);
+    await _pickJoker(tester, s());
+    await _tapText(tester, S.handoverConfirm('Tom'));
+    await _pickJoker(tester, s());
+
+    // Before the bet there is no question and no answer tile.
+    expect(find.text(S.betTitle), findsOneWidget);
+    expect(find.byKey(const ValueKey('answer-0')), findsNothing);
+
+    await _tapText(tester, S.betOption(3));
+    expect(s().currentBet, 3);
+    expect(find.text(S.betTitle), findsNothing);
+    expect(find.byKey(const ValueKey('answer-0')), findsOneWidget);
+
+    await _tapText(tester, s().currentQuestion!.shownAnswers.first);
+    expect(s().currentAnswer!.bet, 3);
   });
 
   testWidgets('Zeitlimit wertet die Frage als falsch', (tester) async {

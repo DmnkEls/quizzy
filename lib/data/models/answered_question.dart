@@ -12,6 +12,7 @@ class AnsweredQuestion {
     required this.chosenIndex,
     required this.isJoker,
     required this.timeMs,
+    this.bet = 0,
   });
 
   factory AnsweredQuestion.fromJson(Map<String, dynamic> json) =>
@@ -24,6 +25,7 @@ class AnsweredQuestion {
         chosenIndex: (json['chosenIndex'] as num?)?.toInt(),
         isJoker: json['isJoker'] as bool? ?? false,
         timeMs: (json['timeMs'] as num).toInt(),
+        bet: (json['bet'] as num?)?.toInt() ?? 0,
       );
 
   final String questionId;
@@ -37,6 +39,9 @@ class AnsweredQuestion {
   final bool isJoker;
   final int timeMs;
 
+  /// Wetteinsatz of this question; 0 when the match has no betting.
+  final int bet;
+
   bool get isCorrect => chosenIndex == correctIndex;
 
   Map<String, dynamic> toJson() => {
@@ -48,6 +53,7 @@ class AnsweredQuestion {
     'chosenIndex': chosenIndex,
     'isJoker': isJoker,
     'timeMs': timeMs,
+    'bet': bet,
   };
 
   @override
@@ -60,7 +66,8 @@ class AnsweredQuestion {
       other.correctIndex == correctIndex &&
       other.chosenIndex == chosenIndex &&
       other.isJoker == isJoker &&
-      other.timeMs == timeMs;
+      other.timeMs == timeMs &&
+      other.bet == bet;
 
   @override
   int get hashCode => Object.hash(
@@ -72,5 +79,6 @@ class AnsweredQuestion {
     chosenIndex,
     isJoker,
     timeMs,
+    bet,
   );
 }
