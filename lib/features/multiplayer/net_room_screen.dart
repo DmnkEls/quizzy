@@ -1,0 +1,656 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/strings.dart';
+import '../../core/theme/colors.dart';
+import '../../core/theme/spacing.dart';
+import '../../core/widgets/answer_tile.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/joker_badge.dart';
+import '../../core/widgets/primary_button.dart';
+import '../../core/widgets/secondary_button.dart';
+import '../../core/widgets/section_header.dart';
+import '../../domain/match/match_config.dart';
+import '../../domain/match/scoring.dart';
+import 'multiplayer_controller.dart';
+
+/// Index access that returns `null` instead of throwing.
+extension _SafeIndex<T> on List<T> {
+  T? maybeAt(int index) => index >= 0 && index < length ? this[index] : null;
+}
+
+/// One networked match from the lobby to the result. The screen shows the
+/// view of the current [NetPhase].
+class NetRoomScreen extends ConsumerWidget {
+  const NetRoomScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    final leaving = state.phase == NetPhase.idle;
+    if (leaving) {
+      return Scaffold(
+        body: Center(
+          child: TextButton(
+            onPressed: () => context.go('/play'),
+            child: const Text(S.backToHome),
+          ),
+        ),
+      );
+    }
+
+    final Widget body = switch (state.phase) {
+      NetPhase.idle => const SizedBox.shrink(),
+      NetPhase.connecting => const _WaitView(text: S.netConnecting),
+      NetPhase.lobby => const _LobbyView(),
+      NetPhase.chooseCategory => const _CategoryView(),
+      NetPhase.waitCategory => _WaitView(
+        text: S.netWaitCategory(state.chooserName),
+      ),
+      NetPhase.loading => const _WaitView(text: S.netLoading),
+      NetPhase.joker => const _JokerView(),
+      NetPhase.waitJoker => const _WaitView(text: S.netWaitJoker),
+      NetPhase.playing => _QuestionView(
+        key: ValueKey('question-${state.questionIndex}'),
+      ),
+      NetPhase.waitResults => _WaitView(
+        text: S.netWaitOthers,
+        counts: state.progress,
+      ),
+      NetPhase.finished => const _ResultView(),
+      NetPhase.aborted => _AbortedView(message: state.error),
+    };
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave(context, ref);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(_title(state)),
+          leading: IconButton(
+            tooltip: S.netLeave,
+            icon: const Icon(Icons.close),
+            onPressed: () => _confirmLeave(context, ref),
+          ),
+        ),
+        body: SafeArea(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 280),
+            switchInCurve: Curves.easeOutCubic,
+            child: KeyedSubtree(key: ValueKey(state.phase), child: body),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static String _title(NetState state) => switch (state.phase) {
+    NetPhase.lobby => S.netTitleLobby,
+    NetPhase.chooseCategory => S.titleLocalCategory,
+    NetPhase.joker || NetPhase.waitJoker => S.titleLocalJoker,
+    NetPhase.playing => S.titleLocalQuestion,
+    NetPhase.finished => S.titleResult,
+    _ => state.mode.label,
+  };
+
+  Future<void> _confirmLeave(BuildContext context, WidgetRef ref) async {
+    final state = ref.read(netControllerProvider);
+    if (state.phase == NetPhase.finished || state.phase == NetPhase.aborted) {
+      ref.read(netControllerProvider.notifier).leave();
+      if (context.mounted) context.go('/play');
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text(S.abortTitle),
+        content: const Text(S.netLeaveText),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(S.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(S.abortConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && context.mounted) {
+      ref.read(netControllerProvider.notifier).leave();
+      context.go('/play');
+    }
+  }
+}
+
+class _WaitView extends StatelessWidget {
+  const _WaitView({required this.text, this.counts = const []});
+
+  final String text;
+  final List<int> counts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(color: AppColors.gold),
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (counts.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                S.netProgress(counts.join(' · ')),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: AppColors.textMuted),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LobbyView extends ConsumerWidget {
+  const _LobbyView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    final mode = state.mode;
+    final count = state.players.length;
+    final startable = count >= mode.minPlayers && count <= mode.maxPlayers;
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        const SectionHeader(S.netPlayers),
+        for (var i = 0; i < state.players.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: AppCard(
+              child: Row(
+                children: [
+                  Expanded(child: Text(state.players[i].name)),
+                  if (i == 0) const Text(S.netHostBadge),
+                  if (state.players[i].id == state.selfId)
+                    const Padding(
+                      padding: EdgeInsets.only(left: AppSpacing.sm),
+                      child: Text(S.netYou),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (state.isHost && state.addresses.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netAddressesTitle),
+          for (final address in state.addresses)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: SelectableText(
+                '$address:${state.port}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          Text(
+            S.netAddressHint,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.lg),
+        if (state.isHost)
+          PrimaryButton(
+            label: S.netStart,
+            icon: Icons.play_arrow,
+            onPressed: startable
+                ? () => ref.read(netControllerProvider.notifier).startMatch()
+                : null,
+          )
+        else
+          const _WaitInline(text: S.netWaitHost),
+        if (state.isHost && !startable) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            mode == NetMode.duel ? S.netNeedDuel : S.netNeedParty,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+        if (state.error.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            state.error,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.coral),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _WaitInline extends StatelessWidget {
+  const _WaitInline({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyLarge
+            ?.copyWith(color: AppColors.textMuted),
+      ),
+    );
+  }
+}
+
+class _CategoryView extends ConsumerWidget {
+  const _CategoryView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        const SectionHeader(S.netChooseCategory),
+        for (final option in state.categoryOptions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: AppCard(
+              onTap: () => ref
+                  .read(netControllerProvider.notifier)
+                  .pickCategory(option.id),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      option.name,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  Text(
+                    S.netQuestionCount(option.count),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.textMuted),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _JokerView extends ConsumerWidget {
+  const _JokerView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        Text(
+          S.netJokerFor(state.targetName),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          S.netJokerHint(const MatchConfig().pointsPerJoker),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: AppColors.textMuted),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        for (final option in state.jokerOptions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: AppCard(
+              borderColor: AppColors.gold,
+              onTap: () => ref
+                  .read(netControllerProvider.notifier)
+                  .pickJoker(option.key),
+              child: Row(
+                children: [
+                  const JokerBadge(),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(child: Text(option.text)),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One question with a timer. The state is created new for each question.
+class _QuestionView extends ConsumerStatefulWidget {
+  const _QuestionView({super.key});
+
+  @override
+  ConsumerState<_QuestionView> createState() => _QuestionViewState();
+}
+
+class _QuestionViewState extends ConsumerState<_QuestionView>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _timer;
+  final Stopwatch _watch = Stopwatch();
+  int get _limitSeconds => const MatchConfig().timeLimitSeconds ?? 20;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer =
+        AnimationController(
+          vsync: this,
+          duration: Duration(seconds: _limitSeconds),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) _timeUp();
+        });
+    _timer.forward();
+    _watch.start();
+  }
+
+  @override
+  void dispose() {
+    _timer.dispose();
+    super.dispose();
+  }
+
+  void _timeUp() {
+    if (!mounted) return;
+    final state = ref.read(netControllerProvider);
+    if (state.answered) return;
+    ref
+        .read(netControllerProvider.notifier)
+        .answer(chosen: null, timeMs: _limitSeconds * 1000);
+  }
+
+  void _choose(int index) {
+    final state = ref.read(netControllerProvider);
+    if (state.answered) return;
+    _timer.stop();
+    _watch.stop();
+    ref
+        .read(netControllerProvider.notifier)
+        .answer(chosen: index, timeMs: _watch.elapsedMilliseconds);
+  }
+
+  AnswerTileState _tileState(NetState state, int index) {
+    final correct = state.correctIndex;
+    final chosen = state.chosen;
+    if (correct == null) {
+      return state.answered && chosen == index
+          ? AnswerTileState.selected
+          : AnswerTileState.idle;
+    }
+    if (index == correct) {
+      return chosen == index
+          ? AnswerTileState.correct
+          : AnswerTileState.revealedCorrect;
+    }
+    return chosen == index ? AnswerTileState.wrong : AnswerTileState.idle;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(netControllerProvider);
+    final question = state.questions.maybeAt(state.questionIndex);
+    if (question == null) return const SizedBox.shrink();
+    final textTheme = Theme.of(context).textTheme;
+    final done = state.correctIndex != null;
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                S.netQuestionProgress(
+                  state.questionIndex + 1,
+                  state.questions.length,
+                ),
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ),
+            if (question.joker) const JokerBadge(showDoublePoints: true),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AnimatedBuilder(
+          animation: _timer,
+          builder: (context, _) => LinearProgressIndicator(
+            value: 1 - _timer.value,
+            color: AppColors.gold,
+            backgroundColor: AppColors.surfaceHigh,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(question.category, style: textTheme.labelLarge),
+        const SizedBox(height: AppSpacing.xs),
+        Text(question.text, style: textTheme.titleLarge),
+        const SizedBox(height: AppSpacing.lg),
+        for (var i = 0; i < question.answers.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: AnswerTile(
+              text: question.answers[i],
+              state: _tileState(state, i),
+              onTap: state.answered ? null : () => _choose(i),
+            ),
+          ),
+        if (!state.answered) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            S.netTimeHint,
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+          ),
+        ] else if (!done) ...[
+          const SizedBox(height: AppSpacing.md),
+          const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+        ] else ...[
+          const SizedBox(height: AppSpacing.md),
+          PrimaryButton(
+            label: S.netNext,
+            icon: Icons.arrow_forward,
+            onPressed: () =>
+                ref.read(netControllerProvider.notifier).nextQuestion(),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ResultView extends ConsumerWidget {
+  const _ResultView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    final textTheme = Theme.of(context).textTheme;
+    final names = [for (final p in state.players) p.name];
+    final winner = state.winner;
+    final title = winner == null
+        ? S.netDraw
+        : S.netWinner(names.maybeAt(winner) ?? '');
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        Text(title, style: textTheme.headlineSmall),
+        const SizedBox(height: AppSpacing.lg),
+        for (final seat in state.ranking)
+          if (seat < state.scores.length)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: AppCard(
+                child: _ScoreLine(
+                  name: names.maybeAt(seat) ?? '',
+                  score: state.scores[seat],
+                  place: state.ranking.indexOf(seat) + 1,
+                ),
+              ),
+            ),
+        const SizedBox(height: AppSpacing.md),
+        SecondaryButton(
+          label: S.netShowQuestions,
+          onPressed: () => _showQuestions(context, ref),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        PrimaryButton(
+          label: S.netBackToHome,
+          onPressed: () {
+            ref.read(netControllerProvider.notifier).leave();
+            context.go('/');
+          },
+        ),
+      ],
+    );
+  }
+
+  void _showQuestions(BuildContext context, WidgetRef ref) {
+    final state = ref.read(netControllerProvider);
+    final names = [for (final p in state.players) p.name];
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      isScrollControlled: true,
+      builder: (context) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.8,
+        builder: (context, controller) => ListView(
+          controller: controller,
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          children: [
+            for (var seat = 0; seat < state.answers.length; seat++) ...[
+              SectionHeader(names.maybeAt(seat) ?? ''),
+              for (final a in state.answers[seat])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: AppCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (a.isJoker) const JokerBadge(showDoublePoints: true),
+                        Text(a.questionText),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          a.chosenIndex == null
+                              ? S.netNoAnswer
+                              : S.netYourAnswer(a.shownAnswers[a.chosenIndex!]),
+                          style: TextStyle(
+                            color: a.isCorrect
+                                ? AppColors.turquoise
+                                : AppColors.coral,
+                          ),
+                        ),
+                        if (!a.isCorrect)
+                          Text(
+                            S.netRightAnswer(a.shownAnswers[a.correctIndex]),
+                            style: const TextStyle(color: AppColors.turquoise),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ScoreLine extends StatelessWidget {
+  const _ScoreLine({
+    required this.name,
+    required this.score,
+    required this.place,
+  });
+
+  final String name;
+  final PlayerScore score;
+  final int place;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Row(
+      children: [
+        Text('$place.', style: textTheme.titleLarge),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(name, style: textTheme.titleMedium),
+              Text(
+                S.netScoreDetail(score.correct, score.wrong),
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Text(
+          S.netPoints(score.points),
+          style: textTheme.titleLarge?.copyWith(color: AppColors.gold),
+        ),
+      ],
+    );
+  }
+}
+
+class _AbortedView extends StatelessWidget {
+  const _AbortedView({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              message.isEmpty ? S.netErrorLost : message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PrimaryButton(
+              label: S.netBackToHome,
+              onPressed: () => context.go('/play'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
