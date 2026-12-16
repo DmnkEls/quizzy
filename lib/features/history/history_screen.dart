@@ -159,6 +159,22 @@ class _RecordTile extends StatelessWidget {
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
+  /// Player count and rule, e.g. „Solo · Blitzrunde“.
+  static String _modeLabel(MatchRecord record) {
+    final players = switch (record.mode) {
+      MatchRecord.modeSolo => S.modeSoloShort,
+      MatchRecord.modeDuel => S.modeDuel,
+      MatchRecord.modeParty => S.modeParty,
+      _ => S.modeLocalShort,
+    };
+    final rule = switch (record.rule) {
+      'blitz' => S.modeBlitz,
+      'survival' => S.modeSurvival,
+      _ => S.ruleClassic,
+    };
+    return '$players · $rule';
+  }
+
   static String formatDate(DateTime d) =>
       '${_two(d.day)}.${_two(d.month)}.${d.year}, '
       '${_two(d.hour)}:${_two(d.minute)}';
@@ -169,6 +185,7 @@ class _RecordTile extends StatelessWidget {
     final winner = record.winnerName;
     final score = record.results.map((p) => p.points).join(' : ');
     final names = record.results.map((p) => p.name).join(' vs. ');
+    final solo = record.mode == MatchRecord.modeSolo;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -186,20 +203,31 @@ class _RecordTile extends StatelessWidget {
                 Text(
                   [
                     formatDate(record.playedAt.toLocal()),
-                    S.modeLocalShort,
+                    _modeLabel(record),
                     if (record.categoryName != null) record.categoryName!,
                   ].join(' · '),
                   style: textTheme.bodySmall,
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
-                  winner == null ? S.historyDraw : S.historyWin(winner),
-                  style: textTheme.labelMedium?.copyWith(
-                    color: winner == null
-                        ? AppColors.textMuted
-                        : AppColors.gold,
+                if (solo)
+                  Text(
+                    S.soloCorrectWrong(
+                      record.results.first.correct,
+                      record.results.first.wrong,
+                    ),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.textMuted,
+                    ),
+                  )
+                else
+                  Text(
+                    winner == null ? S.historyDraw : S.historyWin(winner),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: winner == null
+                          ? AppColors.textMuted
+                          : AppColors.gold,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

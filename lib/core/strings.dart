@@ -20,11 +20,68 @@ abstract final class S {
 
   // Modi
   static const String modeTitle = 'Modus wählen';
-  static const String modeSingle = 'Einzelspieler';
   static const String modeLocal = 'Lokal';
   static const String modeDuel = 'Duell';
   static const String modeParty = 'Party';
   static const String comingSoon = 'Bald verfügbar';
+  static const String modeBlitz = 'Blitzrunde';
+  static const String modeSurvival = 'Survival';
+
+  // Spielerzahl und Regel (zweistufige Auswahl)
+  static const String playersTitle = 'Spielerzahl wählen';
+  static const String playersSolo = 'Solo';
+  static const String playersSoloSub = 'Alleine spielen';
+  static const String playersLocal = 'Lokal';
+  static const String playersLocalSub = 'Zu zweit an einem Gerät';
+  static const String playersDuel = 'Duell';
+  static const String playersDuelSub = 'Zu zweit über das Netzwerk';
+  static const String playersParty = 'Party';
+  static const String playersPartySub = 'Mehrere Spieler über das Netzwerk';
+  static const String ruleTitle = 'Regel wählen';
+  static const String ruleClassic = 'Klassisch';
+  static const String ruleClassicSub =
+      'Die Standardregeln mit Kategorie und Gegnerfrage';
+  static const String ruleBlitzSub = '60 Sekunden, so viele Fragen wie möglich';
+  static const String ruleSurvivalSub = 'Bis zur ersten falschen Antwort';
+  static const String modeSoloShort = 'Solo';
+
+  // Solo- und Lokal-Regeln (Plan 4.9, Abschnitt 10)
+  static const String soloYou = 'Du';
+  static const String soloSingleIntro =
+      'Zehn Fragen aus einer Kategorie. Wähle deine Kategorie.';
+  static const String soloBlitzIntro =
+      '60 Sekunden: So viele Fragen wie möglich. Jede falsche Antwort kostet einen Punkt.';
+  static const String soloSurvivalIntro =
+      'Beantworte Fragen, bis die erste falsch ist. Wie viele schaffst du?';
+  static const String soloHotSeatIntro =
+      'Ihr spielt nacheinander am selben Gerät. Beide bekommen dieselben Fragen.';
+  static const String soloHandoverText =
+      'Gib das Gerät weiter. Dann startet die Runde.';
+  static String soloHandoverTitle(String name) => 'Übergabe an $name';
+  static String soloDefaultName(int number) => 'Spieler $number';
+  static const String soloStart = 'Los geht’s';
+  static const String soloNoCategory =
+      'Keine Kategorie mit genug Fragen (mindestens 5). Aktiviere ein Set mit mehr Fragen.';
+  static const String soloNoQuestions =
+      'Keine aktiven Fragen. Aktiviere mindestens ein Set.';
+  static const String soloBestNone = 'Noch kein Ergebnis';
+  static const String soloPoints = 'Punkte';
+  static const String soloPlayAgain = 'Nochmal spielen';
+  static const String soloReviewTitle = 'Fragen ansehen';
+  static const String soloNoAnswer = 'Keine Antwort';
+  static String soloBest(int points) => 'Bestwert: $points';
+  static String soloCategoryCount(int count) => '$count Fragen';
+  static String soloCorrectWrong(int correct, int wrong) =>
+      '$correct richtig · $wrong falsch';
+  static String soloStreak(int count) => 'Serie: $count';
+  static String soloCorrectCount(int count) => 'Richtig: $count';
+  static String soloBlitzPoints(int points) => 'Punkte: $points';
+  static String soloYourAnswer(String text) => 'Deine Antwort: $text';
+  static String soloRightAnswer(String text) => 'Richtig: $text';
+  static String soloSingleResult(int correct) => '$correct von 10 richtig';
+  static String soloSurvivalResult(int correct) => correct == 1
+      ? '1 Frage in Folge richtig'
+      : '$correct Fragen in Folge richtig';
 
   // Platzhalter-Screens
   static const String placeholderText =

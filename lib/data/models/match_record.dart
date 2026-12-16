@@ -52,6 +52,7 @@ class MatchRecord {
     required this.playedAt,
     required this.mode,
     required this.results,
+    this.rule = ruleClassic,
     this.categoryName,
     this.winnerName,
   });
@@ -60,6 +61,7 @@ class MatchRecord {
     id: json['id'] as String,
     playedAt: DateTime.parse(json['playedAt'] as String),
     mode: json['mode'] as String,
+    rule: json['rule'] as String? ?? ruleClassic,
     categoryName: json['categoryName'] as String?,
     winnerName: json['winnerName'] as String?,
     results: (json['results'] as List)
@@ -72,9 +74,15 @@ class MatchRecord {
   static const String modeParty = 'party';
   static const String modeSolo = 'solo';
 
+  /// Rule names stored in [rule]; old records without it count as classic.
+  static const String ruleClassic = 'classic';
+
   final String id;
   final DateTime playedAt;
   final String mode;
+
+  /// `classic`, `blitz` or `survival`.
+  final String rule;
   final String? categoryName;
 
   /// `null` means a draw.
@@ -85,6 +93,7 @@ class MatchRecord {
     'id': id,
     'playedAt': playedAt.toUtc().toIso8601String(),
     'mode': mode,
+    'rule': rule,
     if (categoryName != null) 'categoryName': categoryName,
     'winnerName': winnerName,
     'results': results.map((r) => r.toJson()).toList(),
@@ -96,6 +105,7 @@ class MatchRecord {
       other.id == id &&
       other.playedAt.isAtSameMomentAs(playedAt) &&
       other.mode == mode &&
+      other.rule == rule &&
       other.categoryName == categoryName &&
       other.winnerName == winnerName &&
       listEquals(other.results, results);
@@ -105,6 +115,7 @@ class MatchRecord {
     id,
     playedAt.millisecondsSinceEpoch,
     mode,
+    rule,
     categoryName,
     winnerName,
     Object.hashAll(results),
