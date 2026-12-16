@@ -65,6 +65,8 @@ class LocalMatchController extends Notifier<MatchState?> {
     _saveMemory();
   }
 
+  void placeBet(int bet) => _apply((e, s) => e.placeBet(s, bet));
+
   void chooseJoker(String questionId) =>
       _apply((e, s) => e.chooseJoker(s, questionId));
 
