@@ -1,8 +1,8 @@
 {
   "format": "quizzy-set",
-  "version": 1,
+  "version": 2,
   "name": "Standard",
-  "description": "20 Kategorien mit 3003 Fragen von leicht bis schwer.",
+  "description": "20 Kategorien mit 3083 Fragen von leicht bis schwer, darunter 80 Schätzfragen.",
   "language": "de",
   "categories": [
     {
@@ -2868,6 +2868,38 @@
           ],
           "explanation": "Mexiko-Stadt ist die Hauptstadt Mexikos.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Donau ungefähr?",
+          "answer": 2857,
+          "unit": "km",
+          "explanation": "Die Donau ist rund 2.857 km lang und damit Europas zweitlängster Fluss.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie hoch ist der Mount Everest über dem Meeresspiegel?",
+          "answer": 8849,
+          "unit": "m",
+          "explanation": "Seit der Neuvermessung 2020 durch China und Nepal: 8.848,86 m.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie groß ist Deutschland in Fläche?",
+          "answer": 357588,
+          "unit": "km²",
+          "explanation": "Laut Wikipedia 357.588 km² (Stand 31.12.2023).",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie groß ist Australien in Fläche?",
+          "answer": 7.7,
+          "unit": "Mio. km²",
+          "explanation": "Rund 7,7 Mio. km²; je nach Quelle 7,6 bis 7,7 Mio. km².",
+          "difficulty": 2
         }
       ]
     },
@@ -5074,6 +5106,38 @@
           ],
           "explanation": "Großbritannien hat eine parlamentarische Monarchie.",
           "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Monate dauerte die Berlin-Blockade (Juni 1948 bis Mai 1949)?",
+          "answer": 11,
+          "unit": "Monate",
+          "explanation": "Die Blockade von West-Berlin dauerte vom 24. Juni 1948 bis zum 12. Mai 1949.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Chinesische Mauer laut Vermessung von 2012?",
+          "answer": 21196,
+          "unit": "km",
+          "explanation": "Die Vermessung 2012 ergab 21.196 km inklusive aller Abschnitte.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang war die Grenzanlage um West-Berlin?",
+          "answer": 167.8,
+          "unit": "km",
+          "explanation": "Die Grenzanlagen um West-Berlin waren laut Wikipedia 167,8 km lang.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Jahre stand die Berliner Mauer?",
+          "answer": 28,
+          "unit": "Jahre",
+          "explanation": "Von 1961 bis 1989, also rund 28 Jahre.",
+          "difficulty": 1
         }
       ]
     },
@@ -7434,6 +7498,38 @@
           ],
           "explanation": "Die Dichte wird in kg/m³ angegeben.",
           "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Tage dauert ein Sonnenjahr ungefähr?",
+          "answer": 365.25,
+          "unit": "Tage",
+          "explanation": "Ein tropisches Jahr dauert rund 365,24 Tage.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie alt ist die Erde ungefähr?",
+          "answer": 4.54,
+          "unit": "Mrd. Jahre",
+          "explanation": "Das Alter der Erde wird auf rund 4,54 Milliarden Jahre geschätzt.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Zellen hat der menschliche Körper ungefähr?",
+          "answer": 37,
+          "unit": "Billionen",
+          "explanation": "Schätzung von Bianconi et al. (2013): rund 37 Billionen Zellen.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie alt ist das Universum ungefähr?",
+          "answer": 13.8,
+          "unit": "Mrd. Jahre",
+          "explanation": "Nach Messungen der Hintergrundstrahlung rund 13,8 Milliarden Jahre.",
+          "difficulty": 1
         }
       ]
     },
@@ -9189,6 +9285,38 @@
           ],
           "explanation": "Beim Stand 40 zu 40 folgt der Vorteil.",
           "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Kilometer läuft ein Fußballspieler pro Spiel ungefähr?",
+          "answer": 11,
+          "unit": "km",
+          "explanation": "Feldspieler legen im Schnitt etwa 10 bis 12 km pro Spiel zurück.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie schnell lief Usain Bolt maximal?",
+          "answer": 44.35,
+          "unit": "km/h",
+          "explanation": "Bolts Spitzengeschwindigkeit lag bei 12,32 m/s (44,35 km/h) bei der WM 2009 in Berlin.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang dauert ein Drittel im Eishockey?",
+          "answer": 20,
+          "unit": "Minuten",
+          "explanation": "Ein reguläres Drittel dauert 20 Minuten Spielzeit.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Plätze hat das Wembley-Stadion nach dem Umbau?",
+          "answer": 90000,
+          "unit": "Plätze",
+          "explanation": "Das Wembley-Stadion in London bietet rund 90.000 Plätze.",
+          "difficulty": 2
         }
       ]
     },
@@ -10856,6 +10984,38 @@
           ],
           "explanation": "Gandalf ist eine Figur aus Tolkiens Welt.",
           "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist der Kinofilm Titanic (1997) in Minuten?",
+          "answer": 195,
+          "unit": "Min.",
+          "explanation": "Die Kinofassung von James Camerons Titanic läuft 195 Minuten.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie teuer war Star Wars: Eine neue Hoffnung (1977) ungefähr?",
+          "answer": 11,
+          "unit": "Mio. $",
+          "explanation": "Das Budget stieg laut Wikipedia auf rund 11 Millionen US-Dollar.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist der Film 'Das Schweigen der Lämmer' in Minuten?",
+          "answer": 118,
+          "unit": "Min.",
+          "explanation": "Die Laufzeit beträgt 118 Minuten.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Kinofassung von 'Die Gefährten' (Herr der Ringe) in Minuten?",
+          "answer": 178,
+          "unit": "Min.",
+          "explanation": "Der erste Teil der Trilogie läuft in der Kinofassung 178 Minuten.",
+          "difficulty": 3
         }
       ]
     },
@@ -13040,6 +13200,38 @@
           ],
           "explanation": "Die Sechste Sinfonie Beethovens heißt Pastorale.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Sinfonien schrieb Ludwig van Beethoven?",
+          "answer": 9,
+          "unit": "Sinfonien",
+          "explanation": "Beethoven komponierte neun Sinfonien.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Exemplare verkaufte Michael Jacksons 'Thriller' weltweit ungefähr?",
+          "answer": 70,
+          "unit": "Mio. Exemplare",
+          "explanation": "Laut Wikipedia rund 70 Millionen Exemplare.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Single-Version von 'Bohemian Rhapsody' in Sekunden?",
+          "answer": 355,
+          "unit": "Sekunden",
+          "explanation": "Die Single-Version dauert 5:55 Minuten, also 355 Sekunden.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Länder traten beim Eurovision Song Contest 2024 an?",
+          "answer": 37,
+          "unit": "Länder",
+          "explanation": "Beim ESC 2024 gab es 37 Teilnehmer.",
+          "difficulty": 3
         }
       ]
     },
@@ -14806,6 +14998,38 @@
           ],
           "explanation": "Espresso ist ein Getränk aus Kaffeebohnen.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viel Gramm Kaffeepulver braucht ein klassischer Espresso ungefähr?",
+          "answer": 7,
+          "unit": "g",
+          "explanation": "Üblich sind 7 bis 9 g Kaffeepulver, Standard rund 7 g.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Kilokalorien hat ein Gramm Fett?",
+          "answer": 9,
+          "unit": "kcal",
+          "explanation": "Fett liefert rund 9 kcal pro Gramm.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Monate reift Parmigiano Reggiano mindestens?",
+          "answer": 12,
+          "unit": "Monate",
+          "explanation": "Die gesetzliche Mindestreifung beträgt 12 Monate.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie heiß sollte das Wasser für einen Espresso ungefähr sein?",
+          "answer": 93,
+          "unit": "°C",
+          "explanation": "Ideal sind etwa 92 bis 96 °C.",
+          "difficulty": 3
         }
       ]
     },
@@ -17012,6 +17236,38 @@
           ],
           "explanation": "MP3 ist ein Audioformat.",
           "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lange braucht Licht von der Erde zum Mond?",
+          "answer": 1.28,
+          "unit": "Sek.",
+          "explanation": "Bei rund 384.400 km Entfernung benötigt Licht etwa 1,28 Sekunden.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Bilder pro Sekunde zeigt ein klassischer Kinofilm?",
+          "answer": 24,
+          "unit": "Bilder",
+          "explanation": "Der Kino-Standard liegt bei 24 Bildern pro Sekunde.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Transistoren hatte der Intel 4004 (1971)?",
+          "answer": 2300,
+          "unit": "Transistoren",
+          "explanation": "Der Intel 4004 hatte rund 2.300 Transistoren.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viel Speicher hatte eine 3,5-Zoll-Diskette?",
+          "answer": 1.44,
+          "unit": "MB",
+          "explanation": "Die klassische Diskette fasste 1,44 MB.",
+          "difficulty": 2
         }
       ]
     },
@@ -18767,6 +19023,38 @@
           ],
           "explanation": "Storm schrieb die Novelle 1888.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Bände umfasst Prousts 'Auf der Suche nach der verlorenen Zeit'?",
+          "answer": 7,
+          "unit": "Bände",
+          "explanation": "Der Romanzyklus umfasst sieben Bände.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Seiten hat die Gutenberg-Bibel?",
+          "answer": 1282,
+          "unit": "Seiten",
+          "explanation": "Die Gutenberg-Bibel hat 1282 Seiten.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Sonette schrieb William Shakespeare?",
+          "answer": 154,
+          "unit": "Sonette",
+          "explanation": "Shakespeare schrieb 154 Sonette.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Bände umfasst die Harry-Potter-Reihe?",
+          "answer": 7,
+          "unit": "Bände",
+          "explanation": "Die Reihe besteht aus sieben Bänden.",
+          "difficulty": 1
         }
       ]
     },
@@ -20192,6 +20480,38 @@
           ],
           "explanation": "Picasso malte das Bild 1937.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie hoch ist die Mona Lisa?",
+          "answer": 77,
+          "unit": "cm",
+          "explanation": "Das Gemälde misst 77 x 53 cm.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie hoch ist Michelangelos David?",
+          "answer": 5.17,
+          "unit": "m",
+          "explanation": "Die Statue ist 5,17 Meter hoch.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie hoch ist der Eiffelturm mit Antenne?",
+          "answer": 330,
+          "unit": "m",
+          "explanation": "Seit 2022 ist der Eiffelturm mit Antenne 330 Meter hoch.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Jahre arbeitete Michelangelo an der Deckenbemalung der Sixtinischen Kapelle?",
+          "answer": 4,
+          "unit": "Jahre",
+          "explanation": "Die Deckenfresken entstanden von 1508 bis 1512.",
+          "difficulty": 3
         }
       ]
     },
@@ -21694,6 +22014,38 @@
           ],
           "explanation": "Das Schnabeltier lebt in Flüssen und Bächen.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie schnell rennt ein Gepard maximal?",
+          "answer": 100,
+          "unit": "km/h",
+          "explanation": "Geparden erreichen über 100 km/h, Spitzen bis etwa 110 bis 120 km/h.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang kann ein Blauwal werden?",
+          "answer": 33,
+          "unit": "m",
+          "explanation": "Ausgewachsene Blauwale werden bis etwa 33 m lang.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie schwer kann ein afrikanischer Elefantenbulle werden?",
+          "answer": 6,
+          "unit": "t",
+          "explanation": "Große Bullen wiegen rund 6 Tonnen.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Tragzeit eines Elefanten ungefähr?",
+          "answer": 660,
+          "unit": "Tage",
+          "explanation": "Elefanten tragen rund 22 Monate, also etwa 660 Tage.",
+          "difficulty": 3
         }
       ]
     },
@@ -23559,6 +23911,38 @@
           ],
           "explanation": "Siebzehn plus achtundzwanzig ergibt 45.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Primzahlen gibt es unter 1000?",
+          "answer": 168,
+          "unit": "Primzahlen",
+          "explanation": "Unter 1000 gibt es genau 168 Primzahlen.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Möglichkeiten gibt es beim Rubik's Cube ungefähr?",
+          "answer": 43,
+          "unit": "Trillionen",
+          "explanation": "Rund 43 Trillionen (4,3 × 10^19) Stellungen.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Sekunden hat eine Woche?",
+          "answer": 604800,
+          "unit": "Sekunden",
+          "explanation": "7 Tage × 24 Stunden × 3600 Sekunden = 604.800.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Ziffern hat die Zahl 2 hoch 100 ungefähr?",
+          "answer": 31,
+          "unit": "Ziffern",
+          "explanation": "2^100 ist rund 1,27 × 10^30, also 31 Ziffern.",
+          "difficulty": 3
         }
       ]
     },
@@ -24841,6 +25225,38 @@
           ],
           "explanation": "Das Bundesverfassungsgericht prüft Gesetze.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Abgeordnete hat der Deutsche Bundestag in der Wahlperiode 2025?",
+          "answer": 630,
+          "unit": "Abgeordnete",
+          "explanation": "Der Bundestag hat 630 Abgeordnete.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Abgeordnete hat das Europäische Parlament?",
+          "answer": 720,
+          "unit": "Abgeordnete",
+          "explanation": "Das Europäische Parlament hat 720 Abgeordnete.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Einwohner hat die Europäische Union ungefähr?",
+          "answer": 450,
+          "unit": "Mio.",
+          "explanation": "Die EU hat rund 450 Millionen Einwohner.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Mitglieder hat der UN-Sicherheitsrat?",
+          "answer": 15,
+          "unit": "Mitglieder",
+          "explanation": "Der Sicherheitsrat hat 15 Mitglieder, davon 5 ständige.",
+          "difficulty": 1
         }
       ]
     },
@@ -25980,6 +26396,38 @@
           ],
           "explanation": "Die Sonne gilt als gelber Zwergstern.",
           "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie weit ist die Erde im Mittel von der Sonne entfernt?",
+          "answer": 149.6,
+          "unit": "Mio. km",
+          "explanation": "Eine Astronomische Einheit entspricht 149,6 Millionen km.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie weit ist der Mond im Mittel von der Erde entfernt?",
+          "answer": 384400,
+          "unit": "km",
+          "explanation": "Die mittlere Entfernung beträgt 384.400 km.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lange braucht die ISS für eine Erdumrundung?",
+          "answer": 93,
+          "unit": "Minuten",
+          "explanation": "Die ISS umrundet die Erde in rund 92 bis 93 Minuten.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie groß ist der Durchmesser der Sonne?",
+          "answer": 1.39,
+          "unit": "Mio. km",
+          "explanation": "Der Sonnendurchmesser beträgt rund 1,39 Millionen km.",
+          "difficulty": 2
         }
       ]
     },
@@ -27053,6 +27501,38 @@
           ],
           "explanation": "Hieroglyphen sind die Bildschrift Ägyptens.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist der Äquator ungefähr?",
+          "answer": 40075,
+          "unit": "km",
+          "explanation": "Der Erdumfang am Äquator beträgt rund 40.075 km.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Herzschläge macht ein Mensch an einem Tag ungefähr?",
+          "answer": 100000,
+          "unit": "Schläge",
+          "explanation": "Bei rund 70 Schlägen pro Minute sind es etwa 100.000 am Tag.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Liter fasst ein olympisches Schwimmbecken ungefähr?",
+          "answer": 2.5,
+          "unit": "Mio. Liter",
+          "explanation": "50 m × 25 m × 2 m ergibt rund 2.500 m³, also 2,5 Mio. Liter.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Jahre braucht Jupiter für einen Umlauf um die Sonne?",
+          "answer": 11.9,
+          "unit": "Jahre",
+          "explanation": "Die Umlaufzeit des Jupiters beträgt rund 11,9 Jahre.",
+          "difficulty": 2
         }
       ]
     },
@@ -28313,6 +28793,38 @@
           ],
           "explanation": "Mascagni schrieb die Oper 1890.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Sitzplätze hat der Große Saal der Berliner Philharmonie?",
+          "answer": 2250,
+          "unit": "Plätze",
+          "explanation": "Der Große Saal bietet rund 2.250 Plätze.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Plätze hat der Große Saal der Elbphilharmonie?",
+          "answer": 2100,
+          "unit": "Plätze",
+          "explanation": "Der Große Saal fasst 2.100 Besucher.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Jahre lief das Musical 'Cats' im Londoner West End?",
+          "answer": 21,
+          "unit": "Jahre",
+          "explanation": "Die Londoner Produktion lief von 1981 bis 2002.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Vorstellungen gab es von 'Cats' im Londoner West End?",
+          "answer": 8949,
+          "unit": "Vorstellungen",
+          "explanation": "Die Produktion erlebte 8.949 Vorstellungen.",
+          "difficulty": 3
         }
       ]
     },
@@ -29364,6 +29876,38 @@
           ],
           "explanation": "Der Mini gehört seit 2001 zur BMW-Gruppe.",
           "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie schnell fährt der Bugatti Chiron maximal (elektronisch begrenzt)?",
+          "answer": 420,
+          "unit": "km/h",
+          "explanation": "Der Bugatti Chiron ist elektronisch auf 420 km/h begrenzt.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele PS hatte der erste VW Käfer (1938)?",
+          "answer": 24,
+          "unit": "PS",
+          "explanation": "Der KdF-Wagen von 1938 leistete rund 24 PS.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Nordschleife des Nürburgrings?",
+          "answer": 20.8,
+          "unit": "km",
+          "explanation": "Die Nordschleife ist rund 20,8 km lang.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie lang ist die Route 66?",
+          "answer": 3940,
+          "unit": "km",
+          "explanation": "Die Route 66 ist rund 3.940 km (2.448 Meilen) lang.",
+          "difficulty": 3
         }
       ]
     },
@@ -30734,6 +31278,38 @@
           ],
           "explanation": "Das Fest Mariä Geburt wird am 8. September gefeiert.",
           "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Suren hat der Koran?",
+          "answer": 114,
+          "unit": "Suren",
+          "explanation": "Der Koran gliedert sich in 114 Suren.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Bücher hat die Bibel nach katholischer Zählung?",
+          "answer": 73,
+          "unit": "Bücher",
+          "explanation": "Katholische Zählung: 46 im Alten und 27 im Neuen Testament.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Gebetszeiten hat der Islam täglich?",
+          "answer": 5,
+          "unit": "Gebetszeiten",
+          "explanation": "Die fünf täglichen Gebete sind Pflicht.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Köpfe hat der Höllenhund Kerberos in der griechischen Mythologie?",
+          "answer": 3,
+          "unit": "Köpfe",
+          "explanation": "Kerberos wird meist mit drei Köpfen dargestellt.",
+          "difficulty": 1
         }
       ]
     },
@@ -31927,6 +32503,38 @@
             "Bretonisch"
           ],
           "explanation": "Irisch ist neben Englisch Amtssprache der Republik Irland.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Sprachen werden weltweit gesprochen?",
+          "answer": 7000,
+          "unit": "Sprachen",
+          "explanation": "Ethnologue zählt rund 7.100 Sprachen; Schätzungen liegen bei etwa 7.000.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Menschen sprechen Deutsch als Muttersprache?",
+          "answer": 95,
+          "unit": "Mio.",
+          "explanation": "Schätzungen nennen 90 bis 100 Millionen Muttersprachler.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Menschen sprechen Englisch als Muttersprache?",
+          "answer": 380,
+          "unit": "Mio.",
+          "explanation": "Laut Wikipedia rund 380 Millionen Muttersprachler (Stand 2021).",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Buchstaben hat das Wort 'Donaudampfschifffahrtsgesellschaftskapitän'?",
+          "answer": 42,
+          "unit": "Buchstaben",
+          "explanation": "Das Wort hat 42 Buchstaben.",
           "difficulty": 2
         }
       ]
@@ -33154,6 +33762,38 @@
             "Speiseröhre"
           ],
           "explanation": "Lymphknoten filtern die Lymphe.",
+          "difficulty": 2
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Kilokalorien hat ein Gramm Kohlenhydrate?",
+          "answer": 4,
+          "unit": "kcal",
+          "explanation": "Kohlenhydrate liefern rund 4 kcal pro Gramm.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viel Prozent des menschlichen Körpers bestehen aus Wasser?",
+          "answer": 60,
+          "unit": "%",
+          "explanation": "Der Körper besteht zu etwa 60 Prozent aus Wasser.",
+          "difficulty": 1
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Nervenzellen hat das menschliche Gehirn ungefähr?",
+          "answer": 86,
+          "unit": "Mrd.",
+          "explanation": "Das Gehirn enthält rund 86 Milliarden Neuronen.",
+          "difficulty": 3
+        },
+        {
+          "type": "estimate",
+          "question": "Wie viele Atemzüge macht ein Erwachsener am Tag ungefähr?",
+          "answer": 20000,
+          "unit": "Atemzüge",
+          "explanation": "Bei etwa 14 bis 16 Atemzügen pro Minute sind es rund 20.000 am Tag.",
           "difficulty": 2
         }
       ]
