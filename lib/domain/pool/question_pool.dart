@@ -18,7 +18,7 @@ class PoolCategory {
 }
 
 /// Combines the active sets into one pool: categories with the same
-/// normalized name are merged and duplicate questions (same fingerprint)
+/// [categoryKey] are merged and duplicate questions (same fingerprint)
 /// appear only once (plan section 4.4).
 class QuestionPool {
   const QuestionPool(this.categories);
@@ -28,7 +28,7 @@ class QuestionPool {
     final byId = <String, PoolCategory>{};
     for (final set in sets.where((s) => s.enabled)) {
       for (final category in set.categories) {
-        final id = slugify(category.name);
+        final id = categoryKey(category.name);
         final fresh = [
           for (final q in category.questions)
             if (seen.add(q.fingerprint)) q,

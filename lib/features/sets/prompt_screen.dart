@@ -1,30 +1,70 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/utils/text_normalize.dart';
 import '../../core/widgets/primary_button.dart';
+import '../../data/models/question_set.dart';
+import '../../data/providers.dart';
 import 'prompt_text.dart';
 
 /// Form that fills the KI prompt and copies it (task 3.1).
-class PromptScreen extends StatefulWidget {
+class PromptScreen extends ConsumerStatefulWidget {
   const PromptScreen({super.key});
 
   @override
-  State<PromptScreen> createState() => _PromptScreenState();
+  ConsumerState<PromptScreen> createState() => _PromptScreenState();
 }
 
-class _PromptScreenState extends State<PromptScreen> {
+class _PromptScreenState extends ConsumerState<PromptScreen> {
   final _topic = TextEditingController();
-  double _categories = 4;
+  final _newCategory = TextEditingController();
+  // Chosen category names, each shown once (compared by categoryKey).
+  final List<String> _chosen = [];
   double _questions = 12;
   String _difficulty = S.promptMixed;
 
   @override
   void dispose() {
     _topic.dispose();
+    _newCategory.dispose();
     super.dispose();
+  }
+
+  /// Every category name already in use, one entry per [categoryKey].
+  List<String> _existingCategories(List<QuestionSet> sets) {
+    final byKey = <String, String>{};
+    for (final set in sets) {
+      for (final c in set.categories) {
+        byKey.putIfAbsent(categoryKey(c.name), () => c.name);
+      }
+    }
+    return byKey.values.toList()..sort();
+  }
+
+  bool _isChosen(String name) =>
+      _chosen.any((c) => categoryKey(c) == categoryKey(name));
+
+  void _toggle(String name) {
+    setState(() {
+      if (_isChosen(name)) {
+        _chosen.removeWhere((c) => categoryKey(c) == categoryKey(name));
+      } else if (_chosen.length < 8) {
+        _chosen.add(name);
+      }
+    });
+  }
+
+  void _addNew() {
+    final name = _newCategory.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (name.isEmpty) return;
+    if (!_isChosen(name) && _chosen.length < 8) {
+      setState(() => _chosen.add(name));
+    }
+    _newCategory.clear();
   }
 
   Future<void> _copy() async {
@@ -35,9 +75,10 @@ class _PromptScreenState extends State<PromptScreen> {
       );
       return;
     }
+    _addNew();
     final text = buildSetPrompt(
       topic: _topic.text,
-      categories: _categories.round(),
+      categories: _chosen,
       questionsPerCategory: _questions.round(),
       difficulty: _difficulty,
     );
@@ -48,6 +89,9 @@ class _PromptScreenState extends State<PromptScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final existing = _existingCategories(
+      ref.watch(setsProvider).value ?? const <QuestionSet>[],
+    );
     return Scaffold(
       appBar: AppBar(title: const Text(S.setsCreateWithAi)),
       body: SafeArea(
@@ -66,18 +110,45 @@ class _PromptScreenState extends State<PromptScreen> {
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(
-              S.promptCategories(_categories.round()),
-              style: textTheme.titleSmall,
+            Text(S.promptCategoriesPick, style: textTheme.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final name in {...existing, ..._chosen}.toList()..sort())
+                  FilterChip(
+                    label: Text(name),
+                    selected: _isChosen(name),
+                    selectedColor: AppColors.gold,
+                    onSelected: (_) => _toggle(name),
+                  ),
+              ],
             ),
-            Slider(
-              value: _categories,
-              min: 1,
-              max: 8,
-              divisions: 7,
-              activeColor: AppColors.gold,
-              onChanged: (v) => setState(() => _categories = v),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _newCategory,
+                    maxLength: 30,
+                    textInputAction: TextInputAction.done,
+                    decoration: const InputDecoration(
+                      labelText: S.promptNewCategory,
+                      hintText: S.promptNewCategoryHint,
+                    ),
+                    onSubmitted: (_) => setState(_addNew),
+                  ),
+                ),
+                IconButton(
+                  tooltip: S.promptAddCategory,
+                  icon: const Icon(Icons.add_circle, color: AppColors.gold),
+                  onPressed: () => setState(_addNew),
+                ),
+              ],
             ),
+            Text(S.promptCategoriesHint, style: textTheme.bodySmall),
+            const SizedBox(height: AppSpacing.md),
             Text(
               S.promptQuestions(_questions.round()),
               style: textTheme.titleSmall,

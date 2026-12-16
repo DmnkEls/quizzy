@@ -23,6 +23,8 @@ class ValidationResult {
 /// Checks the import format from plan section 4.2 against the rules in 4.3
 /// and converts it into the internal model. Structural problems are errors;
 /// single broken questions are dropped with a warning.
+final RegExp _whitespace = RegExp(r'\s+');
+
 class SetValidator {
   const SetValidator();
 
@@ -177,8 +179,9 @@ class SetValidator {
   List<Category> _mergeSameNames(List<Category> categories) {
     final byId = <String, Category>{};
     for (final c in categories) {
-      final existing = byId[c.id];
-      byId[c.id] = existing == null
+      final key = categoryKey(c.name);
+      final existing = byId[key];
+      byId[key] = existing == null
           ? c
           : existing.copyWith(
               questions: [...existing.questions, ...c.questions],
@@ -194,9 +197,11 @@ class SetValidator {
     return normalized.isEmpty ? answer.trim().toLowerCase() : normalized;
   }
 
+  /// Trimmed text on one line: line breaks and repeated spaces from the
+  /// pasted AI answer are collapsed so the texts don't wrap oddly.
   static String? _string(Object? value) {
     if (value is! String) return null;
-    final trimmed = value.trim();
+    final trimmed = value.replaceAll(_whitespace, ' ').trim();
     return trimmed.isEmpty ? null : trimmed;
   }
 

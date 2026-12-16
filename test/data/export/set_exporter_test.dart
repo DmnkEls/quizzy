@@ -43,15 +43,28 @@ void main() {
   test('Prompt enthält die ausgefüllten Werte und keine Platzhalter', () {
     final text = buildSetPrompt(
       topic: '  Filme der 90er ',
-      categories: 4,
+      categories: ['Film & Serien', ' Musik ', 'musik', 'Kino-Klassiker'],
       questionsPerCategory: 12,
       difficulty: 'gemischt',
     );
     expect(text, contains('THEMA: Filme der 90er\n'));
-    expect(text, contains('ANZAHL KATEGORIEN: 4'));
+    expect(
+      text,
+      contains('KATEGORIEN: „Film & Serien“, „Musik“, „Kino-Klassiker“'),
+    );
     expect(text, contains('FRAGEN PRO KATEGORIE: 12'));
     expect(text, contains('SCHWIERIGKEIT: gemischt'));
     expect(text, isNot(contains('{{')));
+  });
+
+  test('Ohne gewählte Kategorien überlässt der Prompt die Auswahl der KI', () {
+    final text = buildSetPrompt(
+      topic: 'Tiere',
+      categories: const [],
+      questionsPerCategory: 10,
+      difficulty: 'leicht',
+    );
+    expect(text, contains('KATEGORIEN: frei wählen'));
   });
 
   test('Der exportierte Name ist im Format quizzy-set', () {

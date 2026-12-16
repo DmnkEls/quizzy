@@ -5,7 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models/match_record.dart';
 import 'models/question_set.dart';
+import '../domain/pool/play_memory.dart';
 import 'repositories/history_repository.dart';
+import 'repositories/play_memory_repository.dart';
 import 'repositories/set_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'storage/json_file_store.dart';
@@ -116,3 +118,17 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
     await repo.save(next);
   }
 }
+
+final playMemoryRepositoryProvider = FutureProvider<PlayMemoryRepository>((
+  ref,
+) async {
+  return PlayMemoryRepository(
+    await ref.watch(sharedPreferencesProvider.future),
+  );
+});
+
+/// What was played recently; the same object is updated during matches.
+final playMemoryProvider = FutureProvider<PlayMemory>((ref) async {
+  final repo = await ref.watch(playMemoryRepositoryProvider.future);
+  return repo.load();
+});

@@ -57,6 +57,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   Future<void> _start(List<QuestionSet> chosen) async {
     final names = _trimmed;
     final settings = ref.read(settingsProvider).value;
+    final memory = await ref.read(playMemoryProvider.future);
     await ref
         .read(settingsProvider.notifier)
         .change((s) => s.copyWith(lastPlayerNames: names));
@@ -65,6 +66,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
         .start(
           players: [for (final n in names) Player(id: newId(), name: n)],
           pool: QuestionPool.fromSets(chosen),
+          memory: memory,
           config: MatchConfig(
             timeLimitSeconds: settings == null ? 20 : settings.timeLimitSeconds,
           ),
