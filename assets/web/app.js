@@ -479,6 +479,11 @@
       renderBetPicker(box);
       return;
     }
+    renderAnswers(q, box);
+  }
+
+  // The answers of a question (or the input of a Schätzfrage).
+  function renderAnswers(q, box) {
     if (q.estimate) {
       renderEstimateInput(box, q.unit || '');
       return;
@@ -494,7 +499,7 @@
 
   // Wetteinsatz: the bet is set before the question is shown.
   function renderBetPicker(box) {
-    stopTimer();
+    // The clock runs during the bet, as in the app.
     $('play-hint').hidden = true;
     $('estimate-rule').hidden = true;
     box.append(el('h2', 'section', 'Wie viel setzt du?'));
@@ -505,7 +510,9 @@
       b.type = 'button';
       b.addEventListener('click', () => {
         bets[index] = bet;
-        renderQuestion();
+        const box = $('play-answers');
+        box.replaceChildren();
+        renderAnswers(questions[index], box);
       });
       box.append(b);
     }
