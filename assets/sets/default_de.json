@@ -21389,17 +21389,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wofür steht die Abkürzung OECD?",
-          "correct": "Organisation für wirtschaftliche Zusammenarbeit und Entwicklung",
-          "wrong": [
-            "Organisation europäischer Kommunen",
-            "Offene Europäische Handelsdeklaration",
-            "Organisation für ökologische Zusammenarbeit"
-          ],
-          "explanation": "Die OECD hat ihren Sitz in Paris.",
-          "difficulty": 3
-        },
-        {
           "question": "Wofür steht die Abkürzung UNESCO?",
           "correct": "UN-Organisation für Bildung, Wissenschaft und Kultur",
           "wrong": [
