@@ -117,19 +117,14 @@ void main() {
         guestContainer.dispose();
       });
 
-      const hostPort = 39124;
-      const proxyPort = 39123;
+      const hostPort = 23124;
+      const proxyPort = 23123;
       final host = hostContainer.read(netControllerProvider.notifier);
       await host.createRoom(name: 'Host', mode: NetMode.duel, port: hostPort);
       addTearDown(
         () => hostContainer.read(netControllerProvider.notifier).leave(),
       );
-
-      // Let the sockets settle after binding; a connect in the same event turn
-      // was seen to be reset on Linux.
-      await Future<void>.delayed(const Duration(milliseconds: 50));
       final proxy = await _TcpProxy.start(proxyPort, hostPort);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
       addTearDown(proxy.close);
 
       final guest = guestContainer.read(netControllerProvider.notifier);

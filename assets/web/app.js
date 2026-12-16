@@ -3,10 +3,29 @@
 (() => {
   'use strict';
 
-  const TOKEN_KEY = 'quizzy.token';
+  // The seat token is kept per host in localStorage, so the seat survives a
+  // reload, a tab that Safari discarded in the background and a new scan of
+  // the QR code.
+  const TOKEN_KEY = `quizzy.token@${location.host}`;
   const NAME_KEY = 'quizzy.name';
-  const GIVE_UP_MS = 120000;
+  const GIVE_UP_MS = 10 * 60 * 1000;
   const PING_MS = 3000;
+  const SILENT_MS = 10000;
+  const CONNECT_TIMEOUT_MS = 5000;
+
+  const store = {
+    get(key) {
+      try { return localStorage.getItem(key) || sessionStorage.getItem(key) || ''; } catch (_) { return ''; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); } catch (_) {
+        try { sessionStorage.setItem(key, value); } catch (_) { /* private mode */ }
+      }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); sessionStorage.removeItem(key); } catch (_) { /* ignore */ }
+    },
+  };
   const MODE_LABEL = { duel: 'Duell (2 Spieler)', party: 'Party (3–8 Spieler)' };
 
   const $ = (id) => document.getElementById(id);
@@ -23,7 +42,10 @@
   let index = 0;
   let answered = false;
   let shownAt = 0;
-  let closing = false;
+  let finished = false;
+  let lastSeen = 0;
+  let attempts = 0;
+  let errorAction = 'reload';
 
   // ---------------------------------------------------------------- views
 
@@ -55,35 +77,52 @@
   // ------------------------------------------------------------ transport
 
   function connect() {
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+    clearTimeout(retryTimer);
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-    const socket = new WebSocket(`${scheme}://${location.host}/ws`);
+    let socket;
+    try {
+      socket = new WebSocket(`${scheme}://${location.host}/ws`);
+    } catch (_) {
+      scheduleRetry();
+      return;
+    }
     ws = socket;
+    // A connect that hangs (e.g. right after unlocking the phone) is given up.
+    const opening = setTimeout(() => {
+      if (socket.readyState !== WebSocket.OPEN) socket.close();
+    }, CONNECT_TIMEOUT_MS);
     socket.onopen = () => {
-      closing = false;
-      const name = sessionStorage.getItem(NAME_KEY) || '';
-      const token = sessionStorage.getItem(TOKEN_KEY) || '';
-      raw('join', { name, token });
+      clearTimeout(opening);
+      lastSeen = Date.now();
+      raw('join', { name: store.get(NAME_KEY), token: store.get(TOKEN_KEY) });
       clearInterval(pingTimer);
-      pingTimer = setInterval(() => raw('ping', {}), PING_MS);
+      pingTimer = setInterval(beat, PING_MS);
     };
     socket.onmessage = (event) => {
+      lastSeen = Date.now();
       let message;
       try { message = JSON.parse(event.data); } catch (_) { return; }
       if (message && typeof message.t === 'string') handle(message.t, message.d || {});
     };
+    socket.onerror = () => {};
     socket.onclose = () => {
-      clearInterval(pingTimer);
+      clearTimeout(opening);
       if (ws !== socket) return;
+      clearInterval(pingTimer);
       ws = null;
-      if (view === 'error' || view === 'result' || closing) return;
-      lost();
+      if (!finished) lost();
     };
   }
 
   function raw(type, data) {
     if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ t: type, d: data }));
-      return true;
+      try {
+        ws.send(JSON.stringify({ t: type, d: data }));
+        return true;
+      } catch (_) {
+        return false;
+      }
     }
     return false;
   }
@@ -97,31 +136,107 @@
   function flushOutbox() {
     const queued = outbox;
     outbox = [];
-    for (const m of queued) raw(m.t, m.d);
+    for (const m of queued) {
+      if (!raw(m.t, m.d)) outbox.push(m);
+    }
+  }
+
+  // The host pings every 3 seconds. Silence means the socket is dead even if
+  // the browser still calls it open (typical for Safari after a lock).
+  function beat() {
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    if (Date.now() - lastSeen > SILENT_MS) {
+      drop();
+      return;
+    }
+    raw('ping', {});
+  }
+
+  function drop() {
+    const socket = ws;
+    ws = null;
+    clearInterval(pingTimer);
+    if (socket) {
+      socket.onclose = null;
+      try { socket.close(); } catch (_) { /* already closed */ }
+    }
+    if (!finished) lost();
   }
 
   function lost() {
     lostAt = lostAt || Date.now();
     setStatus('Verbindung unterbrochen. Verbinde neu …');
-    clearTimeout(retryTimer);
-    retryTimer = setTimeout(retry, 500);
+    scheduleRetry();
   }
 
-  // A failed attempt ends in onclose, which schedules the next one.
+  function scheduleRetry() {
+    clearTimeout(retryTimer);
+    const delay = attempts < 3 ? 500 : 2000;
+    attempts += 1;
+    retryTimer = setTimeout(retry, delay);
+  }
+
   function retry() {
+    if (finished) return;
     if (Date.now() - lostAt > GIVE_UP_MS) {
-      giveUp('Die Verbindung zum Host ist abgebrochen.');
+      offerRetry();
       return;
     }
     connect();
   }
 
-  function giveUp(text) {
-    closing = true;
+  // Back in the foreground (unlocked, tab or app switched back, network
+  // back): check the connection at once instead of waiting for a timer.
+  function wake() {
+    if (finished || view === 'join' || !store.get(NAME_KEY)) return;
+    if (ws && ws.readyState === WebSocket.CONNECTING) return;
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      const asked = Date.now();
+      raw('ping', {});
+      setTimeout(() => {
+        if (ws && ws.readyState === WebSocket.OPEN && lastSeen < asked) drop();
+      }, PING_MS + 500);
+      return;
+    }
+    lostAt = lostAt || Date.now();
+    attempts = 0;
+    connect();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') wake();
+  });
+  window.addEventListener('pageshow', wake);
+  window.addEventListener('online', wake);
+  window.addEventListener('focus', wake);
+
+  // No host for a long time: the player decides to try again.
+  function offerRetry() {
     clearTimeout(retryTimer);
-    if (ws) ws.close();
     setStatus('');
+    errorAction = 'retry';
+    $('error-title').textContent = 'Keine Verbindung zum Host';
+    $('error-text').textContent = 'Prüfe, ob du im selben WLAN oder Hotspot bist und der Host die App offen hat.';
+    $('error-again').textContent = 'Erneut verbinden';
+    show('error');
+  }
+
+  // The match is over for good (aborted by the host or refused).
+  function ended(text) {
+    finished = true;
+    clearTimeout(retryTimer);
+    clearInterval(pingTimer);
+    store.remove(TOKEN_KEY);
+    if (ws) {
+      ws.onclose = null;
+      ws.close();
+      ws = null;
+    }
+    setStatus('');
+    errorAction = 'reload';
+    $('error-title').textContent = 'Das Spiel ist beendet';
     $('error-text').textContent = text;
+    $('error-again').textContent = 'Neu starten';
     show('error');
   }
 
@@ -131,8 +246,9 @@
     switch (type) {
       case 'welcome':
         selfId = d.id || '';
-        if (d.token) sessionStorage.setItem(TOKEN_KEY, d.token);
+        if (d.token) store.set(TOKEN_KEY, d.token);
         lostAt = 0;
+        attempts = 0;
         setStatus('');
         send('sets', { categories: [] });
         break;
@@ -181,11 +297,11 @@
         renderResult(d);
         show('result');
         setStatus('');
-        closing = true;
+        finished = true;
+        store.remove(TOKEN_KEY);
         break;
       case 'error':
-        closing = true;
-        giveUp(d.message || 'Das Spiel wurde beendet.');
+        ended(d.message || 'Das Spiel wurde beendet.');
         break;
       default:
         break;
@@ -354,16 +470,28 @@
     event.preventDefault();
     const name = $('name').value.trim().slice(0, 20);
     if (!name) return;
-    sessionStorage.setItem(NAME_KEY, name);
+    store.set(NAME_KEY, name);
     show('wait');
     wait('Verbinde mit dem Host …', '');
     connect();
   });
 
-  $('error-again').addEventListener('click', () => location.reload());
+  $('error-again').addEventListener('click', () => {
+    if (errorAction === 'retry') {
+      lostAt = Date.now();
+      attempts = 0;
+      wait('Verbinde mit dem Host …', '');
+      setStatus('Verbinde neu …');
+      connect();
+    } else {
+      location.reload();
+    }
+  });
 
   // A reload during a game keeps the seat, so an open tab is resumed at once.
-  if (sessionStorage.getItem(TOKEN_KEY) && sessionStorage.getItem(NAME_KEY)) {
+  const savedName = store.get(NAME_KEY);
+  if (savedName) $('name').value = savedName;
+  if (store.get(TOKEN_KEY) && savedName) {
     wait('Verbinde mit dem Host …', '');
     connect();
   } else {

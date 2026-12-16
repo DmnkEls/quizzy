@@ -573,9 +573,21 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 - Adresserkennung: Der Host kündigt sein Spiel per UDP-Broadcast (Port 47475) an, die Beitrittsseite listet es auf. Das Netz wird als /24 angenommen.
 - Ports: TCP 47474 (App), UDP 47475 (Ankündigung), HTTP/WebSocket 47480 (Browser-Beitritt).
 - Browser-Beitritt: Der Host zeigt einen QR-Code mit dem Link `http://<IP>:47480/`. Die Seite liegt in `assets/web/` und spricht dasselbe Protokoll.
-- Wiederverbinden: Jeder Spieler bekommt ein geheimes Token. Nach einem Abbruch baut die App die Verbindung bis zu 2 Minuten lang neu auf und übernimmt den Platz. Der Host schickt den aktuellen Stand, danach gehen Antworten nach, die offline gegeben wurden. In der Lobby wird der Platz beim Abbruch frei und neu vergeben.
-- QR-Scan in der App: Der Beitritt-Screen hat „QR-Code scannen“ (mobile_scanner). Der gescannte Link liefert die Host-IP, der Beitritt läuft dann über TCP 47474.
-- Offen: Fortsetzen nach einem Neustart des Hosts, Rückfrage „Warten oder ohne Spieler weiterspielen“ nach 2 Minuten (jetzt wird das Spiel nach 2 Minuten beendet), Flugmodus- und Safari-Test auf echten Geräten.
+- Wiederverbinden: Jeder Spieler bekommt ein geheimes Token. Beide Seiten pingen alle 3 s, nach 10 s Stille gilt die Verbindung als weg. Die App versucht es bis zu 10 Minuten und sofort, wenn sie wieder in den Vordergrund kommt. Sie hört dabei auf die Ankündigung des Hosts und findet ihn auch unter einer neuen IP. Antworten, die offline gegeben wurden, gehen nach dem Wiederverbinden nach. In der Lobby wird der Platz beim Abbruch frei und neu vergeben.
+- Browser (iPhone): Das Token liegt im `localStorage` je Host. Der Platz bleibt nach Neuladen, nach einem von Safari verworfenen Tab und nach erneutem Scannen. Nach Entsperren, Tab-Wechsel oder Netzwechsel prüft die Seite die Verbindung sofort und baut sie bei Bedarf neu auf. Eine Verbindung ohne Ping vom Host gilt nach 10 s als tot.
+- Rückfrage: Ist ein Spieler 2 Minuten weg (oder hat das Spiel verlassen), fragt der Host „Weiter warten“ oder „Ohne <Name> weiter“. Während der Fragen zählen die offenen Fragen dann als nicht beantwortet. Vorher verlässt der Spieler das Spiel und die Runde wird neu aufgesetzt, wenn genug Spieler übrig sind.
+- Host-Neustart: Der Host speichert das laufende Spiel (`net/running_match.json`). Nach einem Neustart bietet der Beitritt-Screen „Spiel fortsetzen“ an (bis 30 Minuten). Die anderen verbinden sich mit ihrem Token automatisch wieder.
+- Beendet der Host das Spiel, bekommen alle eine Meldung und hören auf, neu zu verbinden.
+- Offen: nur noch der Test auf echten Geräten (siehe Checkliste unten).
+
+**Gerätetest Schritt 4 (Checkliste):**
+1. Android-Host öffnet den Hotspot, ein zweites Android-Handy findet das Spiel unter „Spiele in deinem Netz“ und spielt ein Duell.
+2. Gleicher Test im Flugmodus mit eingeschaltetem WLAN-Hotspot.
+3. Ein iPhone scannt den QR-Code mit der Kamera, öffnet Safari und spielt mit.
+4. Während der Fragen das iPhone 30 Sekunden sperren, entsperren: Die Seite verbindet sich neu und das Spiel geht an derselben Stelle weiter.
+5. Beim Android-Mitspieler WLAN kurz aus- und wieder einschalten: Das Spiel geht weiter.
+6. Einen Mitspieler 2 Minuten offline lassen: Der Host bekommt die Rückfrage, „Ohne … weiter“ beendet die Runde korrekt.
+7. Die App des Hosts während der Fragen schließen und neu öffnen, „Spiel fortsetzen“ tippen: Alle sind wieder im Spiel.
 
 ---
 

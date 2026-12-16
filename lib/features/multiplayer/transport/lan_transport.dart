@@ -84,6 +84,13 @@ void _listen(
   );
 }
 
+/// A reset connection also fails the socket's `done` future. The read side
+/// reports the loss already, so that error must not end up unhandled (it
+/// would surface as an app error after every dropped connection).
+void _ignoreDoneError(Socket socket) {
+  unawaited(socket.done.then<void>((_) {}, onError: (Object _) {}));
+}
+
 /// Decodes a line. Pings only keep the connection alive and are not passed on.
 NetMessage? _decodeForApp(String line) {
   final message = NetMessage.decodeLine(line);
@@ -112,6 +119,7 @@ class LanHost {
     final server = await ServerSocket.bind(InternetAddress.anyIPv4, port);
     _server = server;
     server.listen((socket) {
+      _ignoreDoneError(socket);
       socket.setOption(SocketOption.tcpNoDelay, true);
       accept(
         socket
@@ -252,6 +260,7 @@ class LanClient {
     Duration timeout = const Duration(seconds: 8),
   }) async {
     final socket = await Socket.connect(address, port, timeout: timeout);
+    _ignoreDoneError(socket);
     socket.setOption(SocketOption.tcpNoDelay, true);
     final link = _Link('', (line) => socket.write('$line\n'), socket.destroy);
     _link = link;
@@ -271,6 +280,10 @@ class LanClient {
     );
     _heartbeat = Timer.periodic(lanPingEvery, (_) => _beat());
   }
+
+  /// Checks the connection right away, e.g. when the app comes back to the
+  /// foreground: a long silence closes it, otherwise a ping goes out.
+  void checkNow() => _beat();
 
   /// Sends a message. Returns `false` when the connection is down.
   bool send(NetMessage message) {

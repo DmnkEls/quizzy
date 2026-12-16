@@ -13,6 +13,7 @@ class DiscoveredHost {
     required this.mode,
     required this.players,
     required this.maxPlayers,
+    this.room = '',
   });
 
   final String address;
@@ -22,9 +23,13 @@ class DiscoveredHost {
   final int players;
   final int maxPlayers;
 
+  /// Id of the room, so a reconnecting player finds its host again.
+  final String room;
+
   @override
   bool operator ==(Object other) =>
       other is DiscoveredHost &&
+      other.room == room &&
       other.address == address &&
       other.port == port &&
       other.name == name &&
@@ -34,7 +39,7 @@ class DiscoveredHost {
 
   @override
   int get hashCode =>
-      Object.hash(address, port, name, mode, players, maxPlayers);
+      Object.hash(address, port, name, mode, players, maxPlayers, room);
 }
 
 /// Encodes and decodes the UDP announcement of a host.
@@ -47,6 +52,7 @@ abstract final class Announcement {
     required int players,
     required int maxPlayers,
     int port = lanDefaultPort,
+    String room = '',
   }) => jsonEncode({
     'app': app,
     'v': 1,
@@ -55,6 +61,7 @@ abstract final class Announcement {
     'players': players,
     'max': maxPlayers,
     'port': port,
+    'room': room,
   });
 
   /// Returns `null` for anything that is not a Quizzy announcement.
@@ -74,6 +81,7 @@ abstract final class Announcement {
         mode: '${json['mode'] ?? ''}',
         players: players,
         maxPlayers: max,
+        room: '${json['room'] ?? ''}',
       );
     } on Object {
       return null;

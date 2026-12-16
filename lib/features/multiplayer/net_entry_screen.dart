@@ -28,11 +28,28 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
   final TextEditingController _address = TextEditingController();
   final HostScanner _scanner = HostScanner();
   bool _busy = false;
+  SavedMatchInfo? _savedMatch;
 
   @override
   void initState() {
     super.initState();
     _scanner.start();
+    ref.read(netControllerProvider.notifier).savedMatch().then((saved) {
+      if (mounted) setState(() => _savedMatch = saved);
+    });
+  }
+
+  Future<void> _resumeSaved() async {
+    setState(() => _busy = true);
+    await ref.read(netControllerProvider.notifier).resumeSavedMatch();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _openRoom();
+  }
+
+  Future<void> _discardSaved() async {
+    await ref.read(netControllerProvider.notifier).discardSavedMatch();
+    if (mounted) setState(() => _savedMatch = null);
   }
 
   @override
@@ -107,6 +124,32 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
             maxLength: 20,
             decoration: const InputDecoration(labelText: S.netNameLabel),
           ),
+          if (_savedMatch case final saved?) ...[
+            const SizedBox(height: AppSpacing.lg),
+            const SectionHeader(S.netResumeTitle),
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    S.netResumeText(saved.mode.label, saved.players.join(', ')),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.textMuted),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  PrimaryButton(
+                    label: S.netResume,
+                    icon: Icons.play_arrow,
+                    onPressed: _busy ? null : _resumeSaved,
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : _discardSaved,
+                    child: const Text(S.netResumeDiscard),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(S.netCreateTitle),
           AppCard(

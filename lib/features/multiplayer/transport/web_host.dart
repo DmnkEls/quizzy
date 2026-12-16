@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -44,6 +45,7 @@ class WebHost {
     final path = request.uri.path;
     if (path == '/ws' && WebSocketTransformer.isUpgradeRequest(request)) {
       final socket = await WebSocketTransformer.upgrade(request);
+      unawaited(socket.done.then<void>((_) {}, onError: (Object _) {}));
       host.accept(
         socket.where((e) => e is String).cast<String>(),
         socket.add,

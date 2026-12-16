@@ -11,6 +11,7 @@ abstract final class NetType {
   static const String jokerPick = 'joker_pick';
   static const String answer = 'answer';
   static const String synced = 'synced';
+  static const String bye = 'bye';
 
   // Both directions
   static const String ping = 'ping';
