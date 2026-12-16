@@ -165,10 +165,21 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
             Text(S.promptDifficulty, style: textTheme.titleSmall),
             const SizedBox(height: AppSpacing.sm),
             SegmentedButton<String>(
+              // No check icon: it squeezed "gemischt" into two lines.
+              showSelectedIcon: false,
               segments: const [
-                ButtonSegment(value: S.promptEasy, label: Text(S.promptEasy)),
-                ButtonSegment(value: S.promptMixed, label: Text(S.promptMixed)),
-                ButtonSegment(value: S.promptHard, label: Text(S.promptHard)),
+                ButtonSegment(
+                  value: S.promptEasy,
+                  label: _SegmentLabel(S.promptEasy),
+                ),
+                ButtonSegment(
+                  value: S.promptMixed,
+                  label: _SegmentLabel(S.promptMixed),
+                ),
+                ButtonSegment(
+                  value: S.promptHard,
+                  label: _SegmentLabel(S.promptHard),
+                ),
               ],
               selected: {_difficulty},
               onSelectionChanged: (s) => setState(() => _difficulty = s.first),
@@ -182,4 +193,15 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
       ),
     );
   }
+}
+
+/// One line only, so a short word is never broken in the middle.
+class _SegmentLabel extends StatelessWidget {
+  const _SegmentLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, maxLines: 1, softWrap: false, overflow: TextOverflow.fade);
 }
