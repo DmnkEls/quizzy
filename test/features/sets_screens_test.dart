@@ -202,7 +202,8 @@ void main() {
       await tester.tap(find.text(S.setsDelete).last);
       await tester.pumpAndSettle();
 
-      expect(appRouter.routeInformationProvider.value.uri.path, '/sets');
+      // The Sets list is shown again, reached by popping (not by replacing).
+      expect(find.text(S.titleSets), findsOneWidget);
       expect(appRouter.canPop(), isTrue);
     },
   );
