@@ -31,6 +31,7 @@ abstract final class S {
       'Dieser Bereich wird in einem späteren Schritt gebaut.';
   static const String notFound = 'Seite nicht gefunden';
   static const String backToHome = 'Zurück zur Startseite';
+  static const String setsBack = 'Zurück';
 
   // Titel der Platzhalter-Screens
   static const String titleLocalSetup = 'Lokales Spiel';

@@ -1,9 +1,10 @@
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart'
-    show EditableText, ListView, Scrollable, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quizzy/app.dart';
+import 'package:quizzy/core/navigation.dart';
 import 'package:quizzy/core/router.dart';
 import 'package:quizzy/core/strings.dart';
 import 'package:quizzy/data/models/question_set.dart';
@@ -187,5 +188,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(copied, contains('"format": "quizzy-set"'));
     expect(find.text(S.setsCopied), findsOneWidget);
+  });
+
+  testWidgets('backToSets geht zurück, wenn die Set-Liste darunter liegt', (
+    tester,
+  ) async {
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(path: '/', builder: (c, s) => const Text('start')),
+        GoRoute(path: '/sets', builder: (c, s) => const Text('liste')),
+        GoRoute(
+          path: '/sets/x',
+          builder: (c, s) => Scaffold(
+            body: TextButton(
+              onPressed: () => backToSets(c),
+              child: const Text('zurueck'),
+            ),
+          ),
+        ),
+      ],
+    );
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    router.push('/sets');
+    router.push('/sets/x');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('zurueck'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('liste'), findsOneWidget);
+    expect(router.canPop(), isTrue);
+  });
+
+  testWidgets('Set-Ansicht hat einen Zurück-Pfeil zur Set-Liste', (
+    tester,
+  ) async {
+    await _open(tester, '/sets/own', [_default(), _own()]);
+    await tester.tap(find.byTooltip(S.setsBack));
+    await tester.pumpAndSettle();
+    expect(appRouter.routeInformationProvider.value.uri.path, '/sets');
   });
 }
