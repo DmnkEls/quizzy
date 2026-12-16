@@ -73,7 +73,7 @@ void main() {
       ];
       NetState state(int i) => containers[i].read(netControllerProvider);
 
-      const port = 47493;
+      const port = 48301;
       await notifiers[0].createRoom(
         name: 'Anna',
         mode: NetMode.party,
@@ -199,7 +199,7 @@ void main() {
     final guest = containers[1].read(netControllerProvider.notifier);
     NetState state(int i) => containers[i].read(netControllerProvider);
 
-    const port = 47494;
+    const port = 48302;
     await host.createRoom(
       name: 'Team Rot',
       mode: NetMode.party,

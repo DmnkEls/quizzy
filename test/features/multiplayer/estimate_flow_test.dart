@@ -77,7 +77,7 @@ void main() {
       NetState hs() => hostContainer.read(netControllerProvider);
       NetState cs() => clientContainer.read(netControllerProvider);
 
-      const port = 47495;
+      const port = 48303;
       await host.createRoom(name: 'Anna', mode: NetMode.duel, port: port);
       await client.joinRoom(name: 'Ben', address: '127.0.0.1', port: port);
       await _waitFor(
