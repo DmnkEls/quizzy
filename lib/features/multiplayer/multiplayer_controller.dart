@@ -45,14 +45,19 @@ enum NetRule {
   classic,
   tournament,
   team,
-  blitz;
+  blitz,
+  survival,
+  bet;
 
   static const int tournamentRounds = 3;
 
   /// Blitzrunde: one match clock for everyone; each player answers as many
   /// questions as fit into it. Tests shorten the clock.
   static Duration blitzDuration = const Duration(seconds: 60);
-  static const int blitzQuestions = 30;
+
+  /// Questions per player in the rules where a match is long (Blitzrunde,
+  /// Survival): enough that nobody runs out.
+  static const int longQuestions = 30;
 
   /// Seconds per question. Teams get twice the time to discuss.
   static const int teamTimeFactor = 2;
@@ -62,6 +67,8 @@ enum NetRule {
     tournament => S.ruleTournament,
     team => S.ruleTeam,
     blitz => S.modeBlitz,
+    survival => S.modeSurvival,
+    bet => S.ruleBet,
   };
 
   /// Players (seats) the rule needs, given the player count of the mode.
@@ -641,9 +648,25 @@ class NetController extends Notifier<NetState> {
   static const MatchConfig _config = MatchConfig();
 
   /// The match config of a rule: the Blitzrunde plays more shared questions.
-  static MatchConfig _configFor(NetRule rule) => rule == NetRule.blitz
-      ? _config.copyWith(randomQuestions: NetRule.blitzQuestions)
-      : _config;
+  static MatchConfig _configFor(NetRule rule) => switch (rule) {
+    NetRule.blitz || NetRule.survival => _config.copyWith(
+      randomQuestions: NetRule.longQuestions,
+    ),
+    NetRule.bet => _config.copyWith(betting: true),
+    _ => _config,
+  };
+
+  /// Survival: a player is out after the first wrong answer (a timeout
+  /// counts as wrong). An out player waits for the others.
+  static bool _isOut(_Room room, String id) =>
+      room.rule == NetRule.survival &&
+      (room.answered[id] ?? const <AnsweredQuestion>[]).any(
+        (a) => !a.isCorrect && !a.isEstimate,
+      );
+
+  /// Whether a seat has nothing left to play in this match.
+  bool _isDone(_Room room, String id, int total) =>
+      (room.answered[id]?.length ?? 0) >= total || _isOut(room, id);
 
   /// How long the host waits for a player whose connection is down before it
   /// asks "Warten" or „Ohne Name weiterspielen“ (plan 4.7: two minutes).
@@ -871,7 +894,12 @@ class NetController extends Notifier<NetState> {
     _toHost(NetMessage(NetType.jokerPick, {'key': key}));
   }
 
-  void answer({required int? chosen, required int timeMs, double? value}) {
+  void answer({
+    required int? chosen,
+    required int timeMs,
+    double? value,
+    int? bet,
+  }) {
     final s = state;
     if (s.phase != NetPhase.playing || s.answered) return;
     // Set first: the host answers synchronously and sends the verdict.
@@ -882,6 +910,7 @@ class NetController extends Notifier<NetState> {
         'chosen': chosen,
         't': timeMs,
         'value': ?value,
+        'bet': ?bet,
       }),
     );
   }
@@ -963,9 +992,7 @@ class NetController extends Notifier<NetState> {
       _publishOverdue(room);
       _broadcastProgress();
       final everyoneDone = room.seats.every(
-        (s) =>
-            (room.answered[s.id]?.length ?? 0) >=
-            (room.questions[s.id]?.length ?? 0),
+        (s) => _isDone(room, s.id, room.questions[s.id]?.length ?? 0),
       );
       if (everyoneDone) {
         _finish();
@@ -1550,7 +1577,7 @@ class NetController extends Notifier<NetState> {
   void _sendMatch(_Room room, NetPlayer seat) {
     final questions = room.questions[seat.id] ?? const <PlayerQuestion>[];
     final answered = room.answered[seat.id]?.length ?? 0;
-    if (answered >= questions.length) {
+    if (answered >= questions.length || _isOut(room, seat.id)) {
       _sendTo(seat.id, const NetMessage(NetType.waitResults));
       return;
     }
@@ -1600,6 +1627,10 @@ class NetController extends Notifier<NetState> {
         ? raw
         : null;
     final guess = estimate ? _estimateGuess(d['value']) : null;
+    // Wetteinsatz: the bet the player set before the question (1 to 3).
+    final bet = room.rule == NetRule.bet
+        ? (_int(d['bet']) ?? 1).clamp(1, MatchConfig.maxBet)
+        : 0;
     list.add(
       AnsweredQuestion(
         questionId: question.question.id,
@@ -1612,6 +1643,7 @@ class NetController extends Notifier<NetState> {
         timeMs: timeMs,
         unit: question.question.unit,
         guess: guess,
+        bet: bet,
       ),
     );
     _sendTo(
@@ -1630,7 +1662,7 @@ class NetController extends Notifier<NetState> {
     if (estimate) _resolveEstimate(room, qi);
     _broadcastProgress();
     final everyoneDone = room.seats.every(
-      (s) => (room.answered[s.id]?.length ?? 0) >= questions.length,
+      (s) => _isDone(room, s.id, room.questions[s.id]?.length ?? 0),
     );
     if (everyoneDone) _finish();
   }
@@ -1771,7 +1803,7 @@ class NetController extends Notifier<NetState> {
   NetMessage _roundEndMessage(_Room room) {
     final scores = [
       for (final s in room.seats)
-        Scoring.score(_allAnswers(room, s.id), _config),
+        Scoring.score(_allAnswers(room, s.id), _configFor(room.rule)),
     ];
     return NetMessage(NetType.roundEnd, {
       'round': room.round + 1,
@@ -1831,7 +1863,7 @@ class NetController extends Notifier<NetState> {
   NetMessage _resultMessage(_Room room) {
     final scores = [
       for (final s in room.seats)
-        Scoring.score(_allAnswers(room, s.id), _config),
+        Scoring.score(_allAnswers(room, s.id), _configFor(room.rule)),
     ];
     return NetMessage(NetType.result, {
       'names': [for (final s in room.seats) s.name],
@@ -2212,7 +2244,9 @@ class NetController extends Notifier<NetState> {
             ],
     ];
     final names = _strList(d['names']);
-    final scores = [for (final list in answers) Scoring.score(list, _config)];
+    final scores = [
+      for (final list in answers) Scoring.score(list, _configFor(state.rule)),
+    ];
     final order = NetDraw.ranking(scores, [
       for (var i = 0; i < scores.length; i++) i,
     ]);

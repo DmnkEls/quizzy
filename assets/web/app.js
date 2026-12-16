@@ -30,7 +30,9 @@
     },
   };
   const MODE_LABEL = { duel: 'Duell', party: 'Party' };
-  const RULE_LABEL = { tournament: 'Turnier', team: 'Team-Modus', blitz: 'Blitzrunde' };
+  const RULE_LABEL = {
+    tournament: 'Turnier', team: 'Team-Modus', blitz: 'Blitzrunde', survival: 'Survival', bet: 'Wetteinsatz',
+  };
   // Rounds in which the app shows "Runde x von y" as the title.
   const ROUND_PHASES = ['choose', 'waitCat', 'joker', 'waitJoker', 'play', 'waitRes', 'roundend'];
 
@@ -54,6 +56,8 @@
   let questionTimer = null;
   let tickTimer = null;
   let estimateLine = null;
+  // Wetteinsatz: the bet per question index, set before the question shows.
+  const bets = {};
   let questions = [];
   let index = 0;
   let answered = false;
@@ -350,6 +354,8 @@
         questions = Array.isArray(d.questions) ? d.questions : [];
         index = Number.isInteger(d.qi) ? d.qi : 0;
         answered = false;
+        // Bets belong to one match: a rematch asks again.
+        for (const key of Object.keys(bets)) delete bets[key];
         renderQuestion();
         screen('play', 'play');
         break;
@@ -469,6 +475,10 @@
     $('estimate-rule').hidden = !q.estimate;
     const box = $('play-answers');
     box.replaceChildren();
+    if (rule === 'bet' && !(index in bets)) {
+      renderBetPicker(box);
+      return;
+    }
     if (q.estimate) {
       renderEstimateInput(box, q.unit || '');
       return;
@@ -480,6 +490,25 @@
       b.addEventListener('click', () => answer(i));
       box.append(b);
     });
+  }
+
+  // Wetteinsatz: the bet is set before the question is shown.
+  function renderBetPicker(box) {
+    stopTimer();
+    $('play-hint').hidden = true;
+    $('estimate-rule').hidden = true;
+    box.append(el('h2', 'section', 'Wie viel setzt du?'));
+    box.append(el('p', 'muted small',
+      'Richtig bringt dir der Einsatz Punkte, falsch zieht er sie ab. Bei der Gegnerfrage zählt er doppelt.'));
+    for (let bet = 1; bet <= 3; bet++) {
+      const b = el('button', '', `${bet} ${bet === 1 ? 'Punkt' : 'Punkte'}`);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        bets[index] = bet;
+        renderQuestion();
+      });
+      box.append(b);
+    }
   }
 
   // Schätzfrage: a typed number. Comma and dot are both accepted.
@@ -515,7 +544,7 @@
     stopTimer();
     $('play-hint').hidden = true;
     for (const b of $('play-answers').children) b.disabled = true;
-    send('answer', { qi: index, chosen: null, t: questionSeconds * 1000 });
+    send('answer', { qi: index, chosen: null, t: questionSeconds * 1000, bet: bets[index] || 1 });
   }
 
   function answerEstimate(raw) {
@@ -528,7 +557,7 @@
     $('play-hint').hidden = true;
     const t = Math.max(0, Math.min(600000, Date.now() - shownAt));
     for (const b of $('play-answers').children) b.disabled = true;
-    send('answer', { qi: index, chosen: null, t, value });
+    send('answer', { qi: index, chosen: null, t, value, bet: bets[index] || 1 });
   }
 
   function answer(chosen) {
@@ -540,7 +569,7 @@
     for (const b of $('play-answers').children) b.disabled = true;
     const picked = $('play-answers').children[chosen];
     if (picked) picked.classList.add('dim');
-    send('answer', { qi: index, chosen, t });
+    send('answer', { qi: index, chosen, t, bet: bets[index] || 1 });
   }
 
   // Standings after a tournament round, sorted by points like the app.
