@@ -31,7 +31,7 @@ void main() {
     expect(sets.first.id, QuestionSet.defaultId);
     expect(sets.first.isDefault, isTrue);
     expect(sets.first.enabled, isTrue);
-    expect(sets.first.questionCount, 2676);
+    expect(sets.first.questionCount, 2878);
   });
 
   test('default set can be disabled and stays disabled', () async {
