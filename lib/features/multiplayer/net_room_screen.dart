@@ -426,6 +426,7 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _timer;
   final Stopwatch _watch = Stopwatch();
+  final TextEditingController _guessText = TextEditingController();
   int get _limitSeconds => ref.read(netControllerProvider).limitSeconds;
 
   @override
@@ -445,7 +446,22 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
   @override
   void dispose() {
     _timer.dispose();
+    _guessText.dispose();
     super.dispose();
+  }
+
+  /// Schätzfrage: sends the typed number. Anything that is not a number is
+  /// ignored, the timer keeps running.
+  void _submitEstimate() {
+    final state = ref.read(netControllerProvider);
+    if (state.answered) return;
+    final value = double.tryParse(_guessText.text.trim().replaceAll(',', '.'));
+    if (value == null || !value.isFinite) return;
+    _timer.stop();
+    _watch.stop();
+    ref
+        .read(netControllerProvider.notifier)
+        .answer(chosen: null, timeMs: _watch.elapsedMilliseconds, value: value);
   }
 
   void _timeUp() {
@@ -523,16 +539,19 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
         const SizedBox(height: AppSpacing.xs),
         Text(question.text, style: textTheme.titleLarge),
         const SizedBox(height: AppSpacing.lg),
-        for (var i = 0; i < question.answers.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: AnswerTile(
-              text: question.answers[i],
-              state: _tileState(state, i),
-              onTap: state.answered ? null : () => _choose(i),
+        if (question.estimate)
+          _estimateBlock(state, question, textTheme)
+        else
+          for (var i = 0; i < question.answers.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: AnswerTile(
+                text: question.answers[i],
+                state: _tileState(state, i),
+                onTap: state.answered ? null : () => _choose(i),
+              ),
             ),
-          ),
-        if (!state.answered) ...[
+        if (!state.answered && !question.estimate) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
             S.netTimeHint,
@@ -554,6 +573,111 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
       ],
     );
   }
+
+  Widget _estimateBlock(
+    NetState state,
+    NetQuestion question,
+    TextTheme textTheme,
+  ) {
+    if (state.answered) {
+      return _estimateVerdict(state, question, textTheme);
+    }
+    return Column(
+      children: [
+        TextField(
+          controller: _guessText,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textAlign: TextAlign.center,
+          style: textTheme.headlineMedium?.copyWith(color: AppColors.gold),
+          decoration: InputDecoration(
+            hintText: S.netEstimateHint,
+            suffixText: question.unit,
+          ),
+          onSubmitted: (_) => _submitEstimate(),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        PrimaryButton(
+          label: S.netEstimateSubmit,
+          icon: Icons.check,
+          onPressed: _submitEstimate,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          S.netEstimateRule,
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+        ),
+      ],
+    );
+  }
+
+  Widget _estimateVerdict(
+    NetState state,
+    NetQuestion question,
+    TextTheme textTheme,
+  ) {
+    final unit = question.unit ?? '';
+    final guess = state.guess;
+    final correct = state.correctValue;
+    final result = state.estimateResult;
+    final own = state.players.indexWhere((p) => p.id == state.selfId);
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            guess == null
+                ? S.netEstimateNoAnswer
+                : S.netEstimateYours(formatEstimate(guess), unit),
+            style: textTheme.titleMedium,
+          ),
+          if (correct != null)
+            Text(
+              S.netEstimateCorrect(formatEstimate(correct), unit),
+              style: textTheme.titleMedium?.copyWith(color: AppColors.gold),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          if (result == null)
+            Text(
+              S.netEstimateWaiting,
+              style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+            )
+          else ...[
+            Text(
+              own >= 0 && result.won[own]
+                  ? S.netEstimateWon
+                  : S.netEstimateLost,
+              style: textTheme.titleSmall,
+            ),
+            for (var i = 0; i < state.players.length; i++)
+              if (i < result.guesses.length && i != own)
+                Text(
+                  S.netEstimateOther(
+                    state.players[i].name,
+                    result.guesses[i] == null
+                        ? S.netEstimateNoAnswer
+                        : '${formatEstimate(result.guesses[i]!)} $unit',
+                  ),
+                  style: textTheme.bodySmall,
+                ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A number as the German players write it: no trailing zeros, comma as the
+/// decimal mark.
+String formatEstimate(double value) {
+  final text = value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value
+            .toStringAsFixed(2)
+            .replaceFirst(RegExp(r'0+$'), '')
+            .replaceFirst(RegExp(r'\.$'), '');
+  return text.replaceAll('.', ',');
 }
 
 /// Standings after a tournament round. The host starts the next round.

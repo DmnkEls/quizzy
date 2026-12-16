@@ -23,7 +23,12 @@ class PoolCategory {
 class QuestionPool {
   const QuestionPool(this.categories);
 
-  factory QuestionPool.fromSets(List<QuestionSet> sets) {
+  /// [includeEstimates] keeps Schätzfragen in the pool. Only the networked
+  /// Duell and Party play them so far; the other modes leave them out.
+  factory QuestionPool.fromSets(
+    List<QuestionSet> sets, {
+    bool includeEstimates = false,
+  }) {
     final seen = <String>{};
     final byId = <String, PoolCategory>{};
     for (final set in sets.where((s) => s.enabled)) {
@@ -31,7 +36,8 @@ class QuestionPool {
         final id = categoryKey(category.name);
         final fresh = [
           for (final q in category.questions)
-            if (seen.add(q.fingerprint)) q,
+            if ((includeEstimates || !q.isEstimate) && seen.add(q.fingerprint))
+              q,
         ];
         final existing = byId[id];
         byId[id] = existing == null

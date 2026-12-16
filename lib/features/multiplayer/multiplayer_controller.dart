@@ -11,6 +11,7 @@ import '../../data/models/match_record.dart';
 import '../../data/models/question.dart';
 import '../../data/models/question_set.dart';
 import '../../data/providers.dart';
+import '../../domain/match/estimate_judge.dart';
 import '../../domain/match/match_config.dart';
 import '../../domain/match/match_state.dart';
 import '../../domain/match/scoring.dart';
@@ -160,6 +161,7 @@ class NetQuestion {
     required this.category,
     required this.answers,
     required this.joker,
+    this.unit,
   });
 
   final String key;
@@ -167,6 +169,25 @@ class NetQuestion {
   final String category;
   final List<String> answers;
   final bool joker;
+
+  /// Unit of a Schätzfrage; `null` for a quiz question.
+  final String? unit;
+
+  bool get estimate => unit != null;
+}
+
+/// Outcome of a Schätzfrage once every player has answered it. Lists are in
+/// seat order; [won] marks the closest guess.
+class NetEstimateResult {
+  const NetEstimateResult({
+    required this.correct,
+    required this.guesses,
+    required this.won,
+  });
+
+  final double correct;
+  final List<double?> guesses;
+  final List<bool> won;
 }
 
 /// A question offered for the Gegnerfrage (text only).
@@ -189,6 +210,9 @@ class NetState {
     this.rounds = 1,
     this.roundStandings = const [],
     this.limitSeconds = 20,
+    this.guess,
+    this.correctValue,
+    this.estimateResult,
     this.players = const [],
     this.addresses = const [],
     this.port = lanDefaultPort,
@@ -228,6 +252,12 @@ class NetState {
 
   /// Seconds per question for this match.
   final int limitSeconds;
+
+  /// Schätzfrage: the own guess, the correct value and, once all players
+  /// answered, the outcome of the current question.
+  final double? guess;
+  final double? correctValue;
+  final NetEstimateResult? estimateResult;
   final List<NetPlayer> players;
 
   /// Addresses at which other devices can reach the host.
@@ -286,6 +316,9 @@ class NetState {
     int? rounds,
     List<NetStanding>? roundStandings,
     int? limitSeconds,
+    double? Function()? guess,
+    double? Function()? correctValue,
+    NetEstimateResult? Function()? estimateResult,
     List<NetPlayer>? players,
     List<String>? addresses,
     int? port,
@@ -318,6 +351,11 @@ class NetState {
     rounds: rounds ?? this.rounds,
     roundStandings: roundStandings ?? this.roundStandings,
     limitSeconds: limitSeconds ?? this.limitSeconds,
+    guess: guess == null ? this.guess : guess(),
+    correctValue: correctValue == null ? this.correctValue : correctValue(),
+    estimateResult: estimateResult == null
+        ? this.estimateResult
+        : estimateResult(),
     players: players ?? this.players,
     addresses: addresses ?? this.addresses,
     port: port ?? this.port,
@@ -737,7 +775,13 @@ class NetController extends Notifier<NetState> {
     }
     state = state.copyWith(error: '');
     final playable = _buildPool(room)
-        .where((c) => c.questions.length >= _config.minQuestionsPerCategory)
+        // Quiz questions decide: the Gegnerfrage needs one of them left after
+        // the shared questions, Schätzfragen do not replace it.
+        .where(
+          (c) =>
+              c.questions.where((q) => !q.isEstimate).length >=
+              _config.minQuestionsPerCategory,
+        )
         .toList();
     if (playable.isEmpty) {
       _abortRoom(S.netErrorNoCategory);
@@ -806,7 +850,7 @@ class NetController extends Notifier<NetState> {
     _toHost(NetMessage(NetType.jokerPick, {'key': key}));
   }
 
-  void answer({required int? chosen, required int timeMs}) {
+  void answer({required int? chosen, required int timeMs, double? value}) {
     final s = state;
     if (s.phase != NetPhase.playing || s.answered) return;
     // Set first: the host answers synchronously and sends the verdict.
@@ -816,6 +860,7 @@ class NetController extends Notifier<NetState> {
         'qi': s.questionIndex,
         'chosen': chosen,
         't': timeMs,
+        'value': ?value,
       }),
     );
   }
@@ -832,6 +877,9 @@ class NetController extends Notifier<NetState> {
         answered: false,
         chosen: () => null,
         correctIndex: () => null,
+        guess: () => null,
+        correctValue: () => null,
+        estimateResult: () => null,
       );
     } else {
       state = s.copyWith(phase: NetPhase.waitResults);
@@ -1498,6 +1546,10 @@ class NetController extends Notifier<NetState> {
               'category': pq.categoryName,
               'answers': pq.shownAnswers,
               'joker': pq.isJoker,
+              if (pq.question.isEstimate) ...{
+                'estimate': true,
+                'unit': pq.question.unit,
+              },
             },
         ],
       }),
@@ -1513,12 +1565,18 @@ class NetController extends Notifier<NetState> {
     final qi = _int(d['qi']);
     if (qi == null || qi != list.length || qi >= questions.length) return;
     final question = questions[qi];
-    final raw = _int(d['chosen']);
-    final chosen = raw != null && raw >= 0 && raw < question.shownAnswers.length
-        ? raw
-        : null;
     final rawTime = _int(d['t']) ?? 0;
     final timeMs = rawTime < 0 ? 0 : (rawTime > 600000 ? 600000 : rawTime);
+    final estimate = question.question.isEstimate;
+    final raw = _int(d['chosen']);
+    final chosen =
+        !estimate &&
+            raw != null &&
+            raw >= 0 &&
+            raw < question.shownAnswers.length
+        ? raw
+        : null;
+    final guess = estimate ? _estimateGuess(d['value']) : null;
     list.add(
       AnsweredQuestion(
         questionId: question.question.id,
@@ -1529,6 +1587,8 @@ class NetController extends Notifier<NetState> {
         chosenIndex: chosen,
         isJoker: question.isJoker,
         timeMs: timeMs,
+        unit: question.question.unit,
+        guess: guess,
       ),
     );
     _sendTo(
@@ -1537,13 +1597,63 @@ class NetController extends Notifier<NetState> {
         'qi': qi,
         'correct': question.correctIndex,
         'chosen': chosen,
+        if (estimate) ...{
+          'estimate': true,
+          'value': guess,
+          'correctValue': question.question.estimateValue,
+        },
       }),
     );
+    if (estimate) _resolveEstimate(room, qi);
     _broadcastProgress();
     final everyoneDone = room.seats.every(
       (s) => (room.answered[s.id]?.length ?? 0) >= questions.length,
     );
     if (everyoneDone) _finish();
+  }
+
+  /// A typed Schätzung: a finite number, comma or dot as decimal mark.
+  static double? _estimateGuess(Object? raw) {
+    final value = switch (raw) {
+      num() => raw.toDouble(),
+      String() => double.tryParse(raw.trim().replaceAll(',', '.')),
+      _ => null,
+    };
+    if (value == null || !value.isFinite || value.abs() > 1e12) return null;
+    return value;
+  }
+
+  /// Once every player has answered a Schätzfrage, the closest guess wins
+  /// the point. Equal distance: the faster player wins. The result goes to
+  /// everyone.
+  void _resolveEstimate(_Room room, int qi) {
+    final seats = room.seats;
+    for (final seat in seats) {
+      if ((room.answered[seat.id]?.length ?? 0) <= qi) return;
+    }
+    final pq = room.questions[seats.first.id]?[qi];
+    final correct = pq?.question.estimateValue;
+    if (pq == null || correct == null || !pq.question.isEstimate) return;
+    final guesses = [
+      for (final seat in seats) room.answered[seat.id]![qi].guess,
+    ];
+    final won = EstimateJudge.winners(
+      correct: correct,
+      guesses: guesses,
+      timesMs: [for (final seat in seats) room.answered[seat.id]![qi].timeMs],
+    );
+    for (var i = 0; i < seats.length; i++) {
+      final list = room.answered[seats[i].id]!;
+      list[qi] = list[qi].copyWith(estimateWon: won[i]);
+    }
+    _broadcastAll(
+      NetMessage(NetType.estimateResult, {
+        'qi': qi,
+        'correct': correct,
+        'guesses': guesses,
+        'won': won,
+      }),
+    );
   }
 
   void _broadcastProgress() {
@@ -1725,7 +1835,15 @@ class NetController extends Notifier<NetState> {
           if (index == null || fingerprint.isEmpty) continue;
           if (!seen.add(fingerprint)) continue;
           final key = '${seat.id}|$index';
-          questions[id]!.add(Question(id: key, text: '', answers: const ['']));
+          questions[id]!.add(
+            Question(
+              id: key,
+              text: '',
+              answers: const [''],
+              // Only the flag: the real unit comes with the question text.
+              unit: raw['e'] == true ? '' : null,
+            ),
+          );
         }
       }
     }
@@ -1826,17 +1944,36 @@ class NetController extends Notifier<NetState> {
                 category: _str(q['category']),
                 answers: _strList(q['answers']),
                 joker: q['joker'] == true,
+                unit: q['estimate'] == true ? _str(q['unit']) : null,
               ),
           ],
           answered: false,
           chosen: () => null,
           correctIndex: () => null,
+          guess: () => null,
+          correctValue: () => null,
+          estimateResult: () => null,
         );
       case NetType.verdict:
         state = state.copyWith(
           answered: true,
           chosen: () => _int(d['chosen']),
           correctIndex: () => _int(d['correct']),
+          guess: () => _double(d['value']),
+          correctValue: () => _double(d['correctValue']),
+        );
+      case NetType.estimateResult:
+        if (_int(d['qi']) != state.questionIndex) return;
+        final correct = _double(d['correct']);
+        if (correct == null) return;
+        state = state.copyWith(
+          estimateResult: () => NetEstimateResult(
+            correct: correct,
+            guesses: [
+              for (final g in d['guesses'] as List? ?? const []) _double(g),
+            ],
+            won: [for (final w in d['won'] as List? ?? const []) w == true],
+          ),
         );
       case NetType.progress:
         state = state.copyWith(
@@ -2069,7 +2206,11 @@ class NetController extends Notifier<NetState> {
         final questions = <Map<String, dynamic>>[];
         for (final question in category.questions) {
           byIndex[index] = question;
-          questions.add({'k': index, 'fp': question.fingerprint});
+          questions.add({
+            'k': index,
+            'fp': question.fingerprint,
+            if (question.isEstimate) 'e': true,
+          });
           index++;
         }
         summary.add({
@@ -2094,6 +2235,12 @@ class NetController extends Notifier<NetState> {
   static String _str(Object? value) => value is String ? value : '';
 
   static int? _int(Object? value) => value is num ? value.toInt() : null;
+
+  static double? _double(Object? value) => switch (value) {
+    num() => value.toDouble(),
+    String() => double.tryParse(value.replaceAll(',', '.')),
+    _ => null,
+  };
 
   static List<String> _strList(Object? value) => value is List
       ? [
@@ -2129,7 +2276,11 @@ class NetController extends Notifier<NetState> {
           'icon': _str(cat['icon']),
           'q': [
             for (final q in _mapList(cat['q']))
-              {'k': _int(q['k']), 'fp': _str(q['fp'])},
+              {
+                'k': _int(q['k']),
+                'fp': _str(q['fp']),
+                if (q['e'] == true) 'e': true,
+              },
           ],
         },
     ];

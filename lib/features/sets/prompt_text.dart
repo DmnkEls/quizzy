@@ -23,14 +23,14 @@ REGELN:
 - "explanation" ist ein kurzer Satz mit einem belegbaren Hintergrund.
 - "difficulty": 1 = leicht, 2 = mittel, 3 = schwer. Die Verteilung steht bei SCHWIERIGKEIT.
 - "icon" ist genau einer dieser Werte: quiz, public, history_edu, science, sports_soccer, movie, music_note, menu_book, palette, pets, restaurant, computer, flag, calculate, theater_comedy, star
-
+{{SCHAETZ_REGELN}}
 AUSGABE:
 Gib AUSSCHLIESSLICH gültiges JSON aus, ohne Erklärtext davor oder danach, ohne Kommentare, in genau dieser Struktur.
 Wichtig: Kein Markdown (keine Codeblöcke mit ```), keine Escapes wie \[ oder \], keine HTML-Entities wie &amp; oder &quot;. Nur normale Anführungszeichen und normale eckige Klammern verwenden. Umlaute und „ß“ direkt schreiben.
 
 {
   "format": "quizzy-set",
-  "version": 1,
+  "version": {{VERSION}},
   "name": "<Name des Sets, max. 40 Zeichen>",
   "description": "<ein Satz>",
   "language": "de",
@@ -45,7 +45,7 @@ Wichtig: Kein Markdown (keine Codeblöcke mit ```), keine Escapes wie \[ oder \]
           "wrong": ["<falsch 1>", "<falsch 2>", "<falsch 3>"],
           "explanation": "<kurzer Satz>",
           "difficulty": 2
-        }
+        }{{SCHAETZ_BEISPIEL}}
       ]
     }
   ]
@@ -61,6 +61,7 @@ String buildSetPrompt({
   required List<String> categories,
   required int questionsPerCategory,
   required String difficulty,
+  int estimatesPerCategory = 0,
 }) {
   final names = <String>[];
   final seen = <String>{};
@@ -71,7 +72,14 @@ String buildSetPrompt({
   final list = names.isEmpty
       ? 'frei wählen'
       : names.map((n) => '„$n“').join(', ');
+  final withEstimates = estimatesPerCategory > 0;
   return setPromptTemplate
+      .replaceAll('{{VERSION}}', withEstimates ? '2' : '1')
+      .replaceAll(
+        '{{SCHAETZ_REGELN}}',
+        withEstimates ? _estimateRules(estimatesPerCategory) : '',
+      )
+      .replaceAll('{{SCHAETZ_BEISPIEL}}', withEstimates ? _estimateExample : '')
       .replaceAll('{{THEMA}}', topic.trim())
       .replaceAll('{{KATEGORIEN}}', list)
       .replaceAll('{{FRAGEN}}', '$questionsPerCategory')
@@ -88,3 +96,24 @@ String _difficultyText(String difficulty) {
     _ => difficulty,
   };
 }
+
+/// Rules for Schätzfragen, added only when the set should contain some.
+String _estimateRules(int perCategory) =>
+    '\n'
+    '- SCHÄTZFRAGEN: Pro Kategorie genau $perCategory Schätzfragen zusätzlich '
+    'zu den Quizfragen. Eine Schätzfrage fragt nach einer Zahl (Menge, Jahr, '
+    'Entfernung, Größe), die man nur schätzen kann. Sie hat "type": '
+    '"estimate", ein "answer" als Zahl (Dezimalkomma oder Punkt) und eine '
+    '"unit" mit der Einheit, z. B. „km“ oder „Mio. Einwohner“, höchstens 20 '
+    'Zeichen. Die Zahl muss eindeutig belegbar sein. Quizfragen bekommen '
+    '"type": "quiz" oder gar kein type-Feld.\n';
+
+const String _estimateExample = ''',
+        {
+          "type": "estimate",
+          "question": "<Schätzfrage mit Zahl als Antwort>",
+          "answer": 3.7,
+          "unit": "<Einheit>",
+          "explanation": "<kurzer Satz>",
+          "difficulty": 2
+        }''';

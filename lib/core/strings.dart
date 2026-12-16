@@ -426,4 +426,37 @@ abstract final class S {
   static const String netNextRound = 'Nächste Runde';
   static const String netWaitHostNext =
       'Warte, bis der Host die nächste Runde startet …';
+
+  // Schätzfragen im Set-Format (version 2).
+  static String importEstimateNeedsVersion(String question) =>
+      'Schätzfrage „$question“ braucht "version": 2 und wurde übersprungen.';
+  static String importQuestionType(String question) =>
+      'Unbekannter Fragetyp bei „$question“. Erlaubt sind "quiz" und "estimate".';
+  static String importEstimateAnswer(String question) =>
+      'Schätzfrage „$question“: "answer" muss eine Zahl sein.';
+  static String importEstimateUnit(String question) =>
+      'Schätzfrage „$question“: "unit" fehlt oder ist zu lang (max. 20 Zeichen).';
+  static String promptEstimates(int n) => n == 0
+      ? 'Schätzfragen pro Kategorie: keine'
+      : 'Schätzfragen pro Kategorie: $n';
+  static const String promptEstimatesHint =
+      'Zahlenfragen mit Einheit, z. B. „Wie hoch ist der Eiffelturm in Metern?“. Man tippt eine Zahl statt eine Antwort zu wählen.';
+  static const String estimateBadge = 'Schätzfrage';
+  static String estimateAnswerLabel(String answer, String unit) =>
+      '$answer $unit';
+  // Schätzfrage im Spiel.
+  static const String netEstimateHint = 'Deine Schätzung';
+  static const String netEstimateSubmit = 'Schätzung senden';
+  static const String netEstimateRule =
+      'Wer am nächsten dran ist, bekommt den Punkt. Bei Gleichstand gewinnt, wer schneller war.';
+  static const String netEstimateNoAnswer = 'Keine Antwort';
+  static String netEstimateYours(String value, String unit) =>
+      'Deine Schätzung: $value $unit';
+  static String netEstimateCorrect(String value, String unit) =>
+      'Richtig: $value $unit';
+  static const String netEstimateWaiting =
+      'Auswertung, sobald alle geantwortet haben …';
+  static const String netEstimateWon = 'Am nächsten dran: +1 Punkt';
+  static const String netEstimateLost = 'Nicht am nächsten';
+  static String netEstimateOther(String name, String guess) => '$name: $guess';
 }

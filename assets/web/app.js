@@ -38,6 +38,8 @@
   let outbox = [];
   let view = 'join';
   let selfId = '';
+  let lobbyPlayers = [];
+  let estimateLine = null;
   let questions = [];
   let index = 0;
   let answered = false;
@@ -257,6 +259,7 @@
         break;
       case 'lobby':
         $('lobby-mode').textContent = MODE_LABEL[d.mode] || '';
+        lobbyPlayers = Array.isArray(d.players) ? d.players : [];
         renderPlayers(d.players || []);
         show('lobby');
         break;
@@ -269,6 +272,9 @@
         break;
       case 'round_end':
         renderRoundEnd(d);
+        break;
+      case 'estimate_result':
+        showEstimateResult(d);
         break;
       case 'loading':
         wait('Fragen werden vorbereitet …', '');
@@ -376,6 +382,10 @@
     $('play-next').hidden = true;
     const box = $('play-answers');
     box.replaceChildren();
+    if (q.estimate) {
+      renderEstimateInput(box, q.unit || '');
+      return;
+    }
     (q.answers || []).forEach((text, i) => {
       const b = el('button', '', text);
       b.type = 'button';
@@ -383,6 +393,43 @@
       b.addEventListener('click', () => answer(i));
       box.append(b);
     });
+  }
+
+  // Schätzfrage: a typed number. Comma and dot are both accepted.
+  function renderEstimateInput(box, unit) {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.inputMode = 'decimal';
+    input.autocomplete = 'off';
+    input.placeholder = 'Deine Schätzung';
+    input.id = 'estimate-input';
+    const row = el('div', 'estimate-row', '');
+    const label = el('span', 'estimate-unit', unit);
+    const submit = el('button', 'estimate-submit', 'Schätzung senden');
+    submit.type = 'button';
+    const send_ = () => answerEstimate(input.value);
+    submit.addEventListener('click', send_);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send_(); });
+    row.append(input, label);
+    box.append(row, submit);
+    input.focus();
+  }
+
+  function fmtNum(v) {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return '';
+    const n = Number(v);
+    const text = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    return text.replace('.', ',');
+  }
+
+  function answerEstimate(raw) {
+    if (answered || !questions[index]) return;
+    const value = Number(String(raw || '').trim().replace(',', '.'));
+    if (String(raw || '').trim() === '' || !Number.isFinite(value)) return;
+    answered = true;
+    const t = Math.max(0, Math.min(600000, Date.now() - shownAt));
+    for (const b of $('play-answers').children) b.disabled = true;
+    send('answer', { qi: index, chosen: null, t, value });
   }
 
   function answer(chosen) {
@@ -409,8 +456,50 @@
     wait(`Runde ${d.round} von ${d.rounds} ist vorbei`, sub || 'Warte auf die nächste Runde.');
   }
 
+  function showEstimateVerdict(d) {
+    const unit = (questions[index] && questions[index].unit) || '';
+    const box = $('play-answers');
+    box.replaceChildren();
+    box.append(
+      el('div', 'estimate-verdict', d.value === null || d.value === undefined
+        ? 'Keine Antwort'
+        : `Deine Schätzung: ${fmtNum(d.value)} ${unit}`),
+      el('div', 'estimate-verdict', `Richtig: ${fmtNum(d.correctValue)} ${unit}`),
+      el('div', 'estimate-verdict muted', 'Auswertung, sobald alle geantwortet haben …'),
+    );
+    estimateLine = box.lastChild;
+    const next = $('play-next');
+    next.textContent = index + 1 < questions.length ? 'Weiter' : 'Fertig';
+    next.hidden = false;
+    next.onclick = () => {
+      if (index + 1 < questions.length) {
+        index += 1;
+        renderQuestion();
+      } else {
+        wait('Warten auf die anderen', 'Die Auswertung kommt gleich.');
+      }
+    };
+    $('play-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+  }
+
+  // Once every player has answered: whether this player was the closest.
+  function showEstimateResult(d) {
+    if (!estimateLine || d.qi !== index) return;
+    const own = seatOf(selfId);
+    const won = own >= 0 && Array.isArray(d.won) && d.won[own];
+    estimateLine.textContent = won ? 'Am nächsten dran: +1 Punkt' : 'Nicht am nächsten';
+  }
+
+  function seatOf(id) {
+    return lobbyPlayers.findIndex((p) => p.id === id);
+  }
+
   function showVerdict(d) {
     answered = true;
+    if (d.estimate) {
+      showEstimateVerdict(d);
+      return;
+    }
     const buttons = $('play-answers').children;
     for (const b of buttons) b.disabled = true;
     const correct = d.correct;

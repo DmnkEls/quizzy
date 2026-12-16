@@ -204,3 +204,11 @@ button.primary {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Schätzfrage: Zahleneingabe mit Einheit */
+.estimate-row { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
+.estimate-row input { flex: 1; font-size: 22px; font-weight: 700; text-align: center; padding: 12px; border-radius: 12px; border: 2px solid #4fd1c5; background: #0b1424; color: #ffd766; }
+.estimate-unit { color: #9fb0cc; font-size: 14px; min-width: 60px; }
+.estimate-submit { width: 100%; padding: 12px; border: 0; border-radius: 12px; font-weight: 800; background: linear-gradient(180deg, #ffd766, #f2b632); color: #1b1606; }
+.estimate-verdict { padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; background: #18263f; }
+.estimate-verdict.muted { color: #9fb0cc; font-size: 13px; }

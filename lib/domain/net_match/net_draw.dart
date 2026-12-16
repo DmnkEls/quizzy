@@ -69,7 +69,12 @@ abstract final class NetDraw {
   }) {
     final all = [...category.questions]..shuffle(random);
     final shared = all.take(config.randomQuestions).toList();
-    final rest = all.skip(config.randomQuestions).toList();
+    // Schätzfragen are only played as shared questions: the Gegnerfrage
+    // needs a quiz question with one correct answer.
+    final rest = all
+        .skip(config.randomQuestions)
+        .where((q) => !q.isEstimate)
+        .toList();
     final options = <String, List<Question>>{};
     for (var i = 0; i < playerIds.length; i++) {
       final count = min(config.jokerOptions, rest.length);
