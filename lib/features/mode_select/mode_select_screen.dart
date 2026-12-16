@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/widgets/menu_icon_tile.dart';
 import '../../domain/solo/solo_engine.dart';
 
 /// Step 1: how many players, Step 2 (`/play/rules`): which rule.
@@ -18,24 +19,28 @@ class ModeSelectScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           _ModeCard(
+            icon: const Icon(Icons.person_outline),
             title: S.playersSolo,
             subtitle: S.playersSoloSub,
             onTap: () => context.push('/play/rules?players=solo'),
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
+            icon: const Icon(Icons.people_outline),
             title: S.playersLocal,
             subtitle: S.playersLocalSub,
             onTap: () => context.push('/play/rules?players=local'),
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
+            icon: const _VersusGlyph(),
             title: S.playersDuel,
             subtitle: S.playersDuelSub,
             onTap: () => context.push('/play/rules?players=duel'),
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
+            icon: const Icon(Icons.celebration_outlined),
             title: S.playersParty,
             subtitle: S.playersPartySub,
             onTap: () => context.push('/play/rules?players=party'),
@@ -46,8 +51,8 @@ class ModeSelectScreen extends StatelessWidget {
   }
 }
 
-/// Step 2: the rule for the chosen player count. Rules a count does not
-/// support yet show „Bald verfügbar“.
+/// Step 2 (`/play/rules`): the rule for the chosen player count. Rules a
+/// count does not support yet show „Bald verfügbar“.
 class RuleSelectScreen extends StatelessWidget {
   const RuleSelectScreen({super.key, required this.players});
 
@@ -64,6 +69,7 @@ class RuleSelectScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           _ModeCard(
+            icon: const Icon(Icons.quiz_outlined),
             title: S.ruleClassic,
             subtitle: S.ruleClassicSub,
             onTap: () => context.push(_classicRoute),
@@ -72,6 +78,7 @@ class RuleSelectScreen extends StatelessWidget {
           if (players != 'solo') ...[
             const SizedBox(height: AppSpacing.md),
             _ModeCard(
+              icon: const Icon(Icons.monetization_on_outlined),
               title: S.ruleBet,
               subtitle: S.ruleBetSub,
               enabled: players == 'local',
@@ -81,12 +88,14 @@ class RuleSelectScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           if (players == 'party') ...[
             _ModeCard(
+              icon: const Icon(Icons.emoji_events_outlined),
               title: S.ruleTournament,
               subtitle: S.ruleTournamentSub,
               onTap: () => context.push('/play/net?mode=party&rule=tournament'),
             ),
             const SizedBox(height: AppSpacing.md),
             _ModeCard(
+              icon: const Icon(Icons.groups_outlined),
               title: S.ruleTeam,
               subtitle: S.ruleTeamSub,
               onTap: () => context.push('/play/net?mode=party&rule=team'),
@@ -94,6 +103,7 @@ class RuleSelectScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
           ],
           _ModeCard(
+            icon: const Icon(Icons.bolt_outlined),
             title: S.modeBlitz,
             subtitle: S.ruleBlitzSub,
             enabled: !_networked,
@@ -101,6 +111,7 @@ class RuleSelectScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
+            icon: const Icon(Icons.favorite_border),
             title: S.modeSurvival,
             subtitle: S.ruleSurvivalSub,
             enabled: !_networked,
@@ -122,14 +133,39 @@ class RuleSelectScreen extends StatelessWidget {
       '/play/solo?rule=${rule.name}&players=${players == 'local' ? 2 : 1}';
 }
 
+/// „VS“ im Kreis: Symbol für das Duell, weil kein Material-Icon passt.
+class _VersusGlyph extends StatelessWidget {
+  const _VersusGlyph();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 26,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: IconTheme.of(context).color ?? AppColors.gold,
+          width: 1.8,
+        ),
+        shape: BoxShape.circle,
+      ),
+      child: const Text('VS'),
+    );
+  }
+}
+
 class _ModeCard extends StatelessWidget {
   const _ModeCard({
+    required this.icon,
     required this.title,
     required this.subtitle,
     this.enabled = true,
     this.onTap,
   });
 
+  /// Symbol links in der Kachel, z. B. ein `Icon`.
+  final Widget icon;
   final String title;
   final String subtitle;
   final bool enabled;
@@ -138,7 +174,7 @@ class _ModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final muted = enabled ? AppColors.textMuted : AppColors.textMuted;
+    final muted = AppColors.textMuted;
 
     return Card(
       child: InkWell(
@@ -148,6 +184,8 @@ class _ModeCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Row(
             children: [
+              MenuIconTile(glyph: icon, enabled: enabled),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
