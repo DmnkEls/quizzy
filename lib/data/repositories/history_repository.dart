@@ -13,10 +13,16 @@ class HistoryRepository {
   Future<List<MatchRecord>> load() async {
     final json = await store.read(path);
     if (json is! List) return const [];
-    return json
-        .whereType<Map<String, dynamic>>()
-        .map(MatchRecord.fromJson)
-        .toList();
+    // One damaged entry must not block saving new matches or hide the rest.
+    final records = <MatchRecord>[];
+    for (final entry in json.whereType<Map<String, dynamic>>()) {
+      try {
+        records.add(MatchRecord.fromJson(entry));
+      } on Object {
+        continue;
+      }
+    }
+    return records;
   }
 
   Future<List<MatchRecord>> add(MatchRecord record) async {
