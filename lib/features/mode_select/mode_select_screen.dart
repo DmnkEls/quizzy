@@ -5,7 +5,8 @@ import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
 
-/// Modusauswahl. Einzelspieler zeigt „Bald verfügbar“, die übrigen Modi sind aktiv.
+/// Modusauswahl. Alle Modi sind aktiv; „Bald verfügbar“ erscheint nur für
+/// Modi, die noch fehlen.
 class ModeSelectScreen extends StatelessWidget {
   const ModeSelectScreen({super.key});
 
@@ -22,7 +23,11 @@ class ModeSelectScreen extends StatelessWidget {
             onTap: () => context.push('/play/local/setup'),
           ),
           const SizedBox(height: AppSpacing.md),
-          const _ModeCard(title: S.modeSingle, enabled: false),
+          _ModeCard(
+            title: S.modeSingle,
+            enabled: true,
+            onTap: () => context.push('/play/solo?mode=single'),
+          ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
             title: S.modeDuel,
@@ -34,6 +39,18 @@ class ModeSelectScreen extends StatelessWidget {
             title: S.modeParty,
             enabled: true,
             onTap: () => context.push('/play/net?mode=party'),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          _ModeCard(
+            title: S.modeBlitz,
+            enabled: true,
+            onTap: () => context.push('/play/solo?mode=blitz'),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          _ModeCard(
+            title: S.modeSurvival,
+            enabled: true,
+            onTap: () => context.push('/play/solo?mode=survival'),
           ),
         ],
       ),

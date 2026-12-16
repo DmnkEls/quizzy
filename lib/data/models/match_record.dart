@@ -71,6 +71,12 @@ class MatchRecord {
   static const String modeDuel = 'duel';
   static const String modeParty = 'party';
   static const String modeSolo = 'solo';
+  static const String modeBlitz = 'blitz';
+  static const String modeSurvival = 'survival';
+
+  /// Solo runs have no opponent and no winner.
+  static bool isSolo(String mode) =>
+      mode == modeSolo || mode == modeBlitz || mode == modeSurvival;
 
   final String id;
   final DateTime playedAt;

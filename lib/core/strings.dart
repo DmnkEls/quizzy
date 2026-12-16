@@ -25,6 +25,44 @@ abstract final class S {
   static const String modeDuel = 'Duell';
   static const String modeParty = 'Party';
   static const String comingSoon = 'Bald verfügbar';
+  static const String modeBlitz = 'Blitzrunde';
+  static const String modeSurvival = 'Survival';
+
+  // Einzelspieler-Modi (Plan 4.9, Abschnitt 10)
+  static const String soloYou = 'Du';
+  static const String modeSoloShort = 'Einzelspieler';
+  static const String modeBlitzShort = 'Blitzrunde';
+  static const String modeSurvivalShort = 'Survival';
+  static const String soloSingleIntro =
+      'Zehn Fragen aus einer Kategorie. Wähle deine Kategorie.';
+  static const String soloBlitzIntro =
+      '60 Sekunden: So viele Fragen wie möglich. Jede falsche Antwort kostet einen Punkt.';
+  static const String soloSurvivalIntro =
+      'Beantworte Fragen, bis die erste falsch ist. Wie viele schaffst du?';
+  static const String soloStart = 'Los geht’s';
+  static const String soloNoCategory =
+      'Keine Kategorie mit genug Fragen (mindestens 5). Aktiviere ein Set mit mehr Fragen.';
+  static const String soloNoQuestions =
+      'Keine aktiven Fragen. Aktiviere mindestens ein Set.';
+  static const String soloBestNone = 'Noch kein Ergebnis';
+  static const String soloPoints = 'Punkte';
+  static const String soloPlayAgain = 'Nochmal spielen';
+  static const String soloReviewTitle = 'Fragen ansehen';
+  static const String soloNoAnswer = 'Keine Antwort';
+  static const String soloGameTime = 'Zeit';
+  static String soloBest(int points) => 'Bestwert: $points';
+  static String soloCategoryCount(int count) => '$count Fragen';
+  static String soloCorrectWrong(int correct, int wrong) =>
+      '$correct richtig · $wrong falsch';
+  static String soloStreak(int count) => 'Serie: $count';
+  static String soloCorrectCount(int count) => 'Richtig: $count';
+  static String soloBlitzPoints(int points) => 'Punkte: $points';
+  static String soloYourAnswer(String text) => 'Deine Antwort: $text';
+  static String soloRightAnswer(String text) => 'Richtig: $text';
+  static String soloSingleResult(int correct) => '$correct von 10 richtig';
+  static String soloSurvivalResult(int correct) => correct == 1
+      ? '1 Frage in Folge richtig'
+      : '$correct Fragen in Folge richtig';
 
   // Platzhalter-Screens
   static const String placeholderText =

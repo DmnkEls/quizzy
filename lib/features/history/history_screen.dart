@@ -159,6 +159,15 @@ class _RecordTile extends StatelessWidget {
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
+  static String _modeLabel(String mode) => switch (mode) {
+    MatchRecord.modeDuel => S.modeDuel,
+    MatchRecord.modeParty => S.modeParty,
+    MatchRecord.modeSolo => S.modeSoloShort,
+    MatchRecord.modeBlitz => S.modeBlitzShort,
+    MatchRecord.modeSurvival => S.modeSurvivalShort,
+    _ => S.modeLocalShort,
+  };
+
   static String formatDate(DateTime d) =>
       '${_two(d.day)}.${_two(d.month)}.${d.year}, '
       '${_two(d.hour)}:${_two(d.minute)}';
@@ -169,6 +178,7 @@ class _RecordTile extends StatelessWidget {
     final winner = record.winnerName;
     final score = record.results.map((p) => p.points).join(' : ');
     final names = record.results.map((p) => p.name).join(' vs. ');
+    final solo = MatchRecord.isSolo(record.mode);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -186,20 +196,31 @@ class _RecordTile extends StatelessWidget {
                 Text(
                   [
                     formatDate(record.playedAt.toLocal()),
-                    S.modeLocalShort,
+                    _modeLabel(record.mode),
                     if (record.categoryName != null) record.categoryName!,
                   ].join(' · '),
                   style: textTheme.bodySmall,
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
-                  winner == null ? S.historyDraw : S.historyWin(winner),
-                  style: textTheme.labelMedium?.copyWith(
-                    color: winner == null
-                        ? AppColors.textMuted
-                        : AppColors.gold,
+                if (solo)
+                  Text(
+                    S.soloCorrectWrong(
+                      record.results.first.correct,
+                      record.results.first.wrong,
+                    ),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.textMuted,
+                    ),
+                  )
+                else
+                  Text(
+                    winner == null ? S.historyDraw : S.historyWin(winner),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: winner == null
+                          ? AppColors.textMuted
+                          : AppColors.gold,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
