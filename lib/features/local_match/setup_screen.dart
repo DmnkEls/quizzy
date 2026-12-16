@@ -17,7 +17,10 @@ import 'local_match_controller.dart';
 
 /// Player names and set selection for a local match (task 2.6).
 class SetupScreen extends ConsumerStatefulWidget {
-  const SetupScreen({super.key});
+  const SetupScreen({super.key, this.betting = false});
+
+  /// Wetteinsatz rule (plan section 10).
+  final bool betting;
 
   @override
   ConsumerState<SetupScreen> createState() => _SetupScreenState();
@@ -65,10 +68,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
         .read(localMatchControllerProvider.notifier)
         .start(
           players: [for (final n in names) Player(id: newId(), name: n)],
-          pool: QuestionPool.fromSets(chosen),
+          pool: QuestionPool.fromSets(chosen, includeEstimates: true),
           memory: memory,
           config: MatchConfig(
             timeLimitSeconds: settings == null ? 20 : settings.timeLimitSeconds,
+            betting: widget.betting,
           ),
         );
     if (mounted) context.go('/play/local/game');
@@ -85,7 +89,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     if (setsAsync.hasValue) _selected ??= {for (final s in active) s.id};
     final selected = _selected ?? <String>{};
     final chosen = active.where((s) => selected.contains(s.id)).toList();
-    final pool = QuestionPool.fromSets(chosen);
+    final pool = QuestionPool.fromSets(chosen, includeEstimates: true);
     final playable = pool
         .playableCategories(const MatchConfig().minQuestionsPerCategory)
         .length;

@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
@@ -25,7 +25,14 @@ class SetDetailScreen extends ConsumerWidget {
     }
     if (set == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(S.titleSetDetail)),
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: S.setsBack,
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => backToSets(context),
+          ),
+          title: const Text(S.titleSetDetail),
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -34,6 +41,11 @@ class SetDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          tooltip: S.setsBack,
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => backToSets(context),
+        ),
         title: Text(current.name),
         actions: [
           if (!current.isDefault)
@@ -91,8 +103,8 @@ class SetDetailScreen extends ConsumerWidget {
                       dense: true,
                       title: Text(q.text),
                       subtitle: Text(
-                        '${q.answers.first} · '
-                        '${S.difficultyLabel(q.difficulty)}',
+                        '${q.isEstimate ? S.estimateAnswerLabel(q.answers.first, q.unit!) : q.answers.first} · '
+                        '${S.difficultyLabel(q.difficulty)}${q.isEstimate ? ' · ${S.estimateBadge}' : ''}',
                         style: textTheme.bodySmall?.copyWith(
                           color: AppColors.turquoise,
                         ),
@@ -166,6 +178,6 @@ class SetDetailScreen extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text(S.setsDeleted)));
-    context.go('/sets');
+    backToSets(context);
   }
 }

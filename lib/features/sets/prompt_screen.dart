@@ -25,6 +25,8 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
   // Chosen category names, each shown once (compared by categoryKey).
   final List<String> _chosen = [];
   double _questions = 12;
+  // Schätzfragen per category; 0 keeps the plain version 1 format.
+  double _estimates = 0;
   String _difficulty = S.promptMixed;
 
   @override
@@ -81,6 +83,7 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
       categories: _chosen,
       questionsPerCategory: _questions.round(),
       difficulty: _difficulty,
+      estimatesPerCategory: _estimates.round(),
     );
     await Clipboard.setData(ClipboardData(text: text));
     messenger.showSnackBar(const SnackBar(content: Text(S.promptCopied)));
@@ -162,13 +165,37 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
               onChanged: (v) => setState(() => _questions = v),
             ),
             const SizedBox(height: AppSpacing.sm),
+            Text(
+              S.promptEstimates(_estimates.round()),
+              style: textTheme.titleSmall,
+            ),
+            Text(S.promptEstimatesHint, style: textTheme.bodySmall),
+            Slider(
+              value: _estimates,
+              max: 10,
+              divisions: 10,
+              activeColor: AppColors.gold,
+              onChanged: (v) => setState(() => _estimates = v),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             Text(S.promptDifficulty, style: textTheme.titleSmall),
             const SizedBox(height: AppSpacing.sm),
             SegmentedButton<String>(
+              // No check icon: it squeezed "gemischt" into two lines.
+              showSelectedIcon: false,
               segments: const [
-                ButtonSegment(value: S.promptEasy, label: Text(S.promptEasy)),
-                ButtonSegment(value: S.promptMixed, label: Text(S.promptMixed)),
-                ButtonSegment(value: S.promptHard, label: Text(S.promptHard)),
+                ButtonSegment(
+                  value: S.promptEasy,
+                  label: _SegmentLabel(S.promptEasy),
+                ),
+                ButtonSegment(
+                  value: S.promptMixed,
+                  label: _SegmentLabel(S.promptMixed),
+                ),
+                ButtonSegment(
+                  value: S.promptHard,
+                  label: _SegmentLabel(S.promptHard),
+                ),
               ],
               selected: {_difficulty},
               onSelectionChanged: (s) => setState(() => _difficulty = s.first),
@@ -182,4 +209,15 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
       ),
     );
   }
+}
+
+/// One line only, so a short word is never broken in the middle.
+class _SegmentLabel extends StatelessWidget {
+  const _SegmentLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, maxLines: 1, softWrap: false, overflow: TextOverflow.fade);
 }

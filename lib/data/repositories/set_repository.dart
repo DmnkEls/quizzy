@@ -32,8 +32,14 @@ class SetRepository {
     final defaultSet = await _loadDefault();
     final own = <QuestionSet>[];
     for (final name in await store.list(setsDir)) {
-      final json = await store.read('$setsDir/$name');
-      if (json is Map<String, dynamic>) own.add(QuestionSet.fromJson(json));
+      // A damaged file must not hide all other sets; it is skipped so the
+      // user can still delete it.
+      try {
+        final json = await store.read('$setsDir/$name');
+        if (json is Map<String, dynamic>) own.add(QuestionSet.fromJson(json));
+      } on Object {
+        continue;
+      }
     }
     own.sort((a, b) => a.createdAt.compareTo(b.createdAt));
     return [defaultSet, ...own];

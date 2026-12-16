@@ -31,6 +31,8 @@ abstract final class NetType {
   static const String loading = 'loading';
   static const String waitJoker = 'wait_joker';
   static const String waitResults = 'wait_results';
+  static const String roundEnd = 'round_end';
+  static const String estimateResult = 'estimate_result';
 }
 
 /// One protocol message.

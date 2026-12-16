@@ -11,6 +11,11 @@ import '../features/local_match/setup_screen.dart';
 import '../features/multiplayer/multiplayer_controller.dart';
 import '../features/multiplayer/net_entry_screen.dart';
 import '../features/multiplayer/net_room_screen.dart';
+import '../domain/solo/solo_engine.dart';
+import '../features/solo/solo_game_screen.dart';
+import '../features/solo/solo_handover_screen.dart';
+import '../features/solo/solo_result_screen.dart';
+import '../features/solo/solo_setup_screen.dart';
 import '../features/mode_select/mode_select_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../features/result/result_screen.dart';
@@ -30,9 +35,35 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const ModeSelectScreen(),
     ),
     GoRoute(
+      path: '/play/rules',
+      builder: (context, state) => RuleSelectScreen(
+        players: state.uri.queryParameters['players'] ?? 'solo',
+      ),
+    ),
+    GoRoute(
+      path: '/play/solo',
+      builder: (context, state) => SoloSetupScreen(
+        rule: RunRule.parse(state.uri.queryParameters['rule']),
+        players: state.uri.queryParameters['players'] == '2' ? 2 : 1,
+      ),
+    ),
+    GoRoute(
+      path: '/play/solo/game',
+      builder: (context, state) => const SoloGameScreen(),
+    ),
+    GoRoute(
+      path: '/play/solo/handover',
+      builder: (context, state) => const SoloHandoverScreen(),
+    ),
+    GoRoute(
+      path: '/play/solo/result',
+      builder: (context, state) => const SoloResultScreen(),
+    ),
+    GoRoute(
       path: '/play/net',
       builder: (context, state) => NetEntryScreen(
         mode: NetMode.parse(state.uri.queryParameters['mode']),
+        rule: NetRule.parse(state.uri.queryParameters['rule']),
       ),
     ),
     GoRoute(
@@ -41,7 +72,8 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/play/local/setup',
-      builder: (context, state) => const SetupScreen(),
+      builder: (context, state) =>
+          SetupScreen(betting: state.uri.queryParameters['bet'] == '1'),
     ),
     GoRoute(
       path: '/play/local/game',

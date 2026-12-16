@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/utils/estimate_format.dart';
 import '../../core/widgets/answer_tile.dart';
 import '../../core/widgets/joker_badge.dart';
 import '../../data/models/answered_question.dart';
@@ -95,6 +96,32 @@ class _ReviewCard extends StatelessWidget {
     return AnswerTileState.idle;
   }
 
+  /// Schätzfrage: the typed number, the correct value and the outcome.
+  Widget _estimateLines(TextTheme textTheme) {
+    final unit = answer.unit ?? '';
+    final guess = answer.guess;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          guess == null
+              ? S.netEstimateNoAnswer
+              : S.netEstimateYours(formatEstimate(guess), unit),
+          style: textTheme.titleSmall,
+        ),
+        Text(
+          S.netEstimateCorrect(answer.shownAnswers.first, unit),
+          style: textTheme.titleSmall?.copyWith(color: AppColors.gold),
+        ),
+        Text(
+          answer.isCorrect ? S.netEstimateWon : S.netEstimateLost,
+          style: textTheme.bodySmall,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -124,11 +151,14 @@ class _ReviewCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(answer.questionText, style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.md - 4),
-          for (var i = 0; i < answer.shownAnswers.length; i++) ...[
-            AnswerTile(text: answer.shownAnswers[i], state: _state(i)),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          if (answer.chosenIndex == null)
+          if (answer.isEstimate)
+            _estimateLines(textTheme)
+          else
+            for (var i = 0; i < answer.shownAnswers.length; i++) ...[
+              AnswerTile(text: answer.shownAnswers[i], state: _state(i)),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+          if (!answer.isEstimate && answer.chosenIndex == null)
             Text(
               S.timeUp,
               style: textTheme.titleSmall?.copyWith(color: AppColors.coral),

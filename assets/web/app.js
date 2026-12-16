@@ -1,5 +1,7 @@
 // Quizzy – Browser-Mitspieler (z. B. iPhone in Safari). Spricht dasselbe
 // Protokoll wie die App (lib/features/multiplayer/transport/net_message.dart).
+// Texte und Abläufe der Mitspieler-Ansichten folgen der App 1:1
+// (lib/features/multiplayer/net_room_screen.dart, lib/core/strings.dart).
 (() => {
   'use strict';
 
@@ -12,6 +14,7 @@
   const PING_MS = 3000;
   const SILENT_MS = 10000;
   const CONNECT_TIMEOUT_MS = 5000;
+  const JOKER_POINTS = 2;
 
   const store = {
     get(key) {
@@ -26,10 +29,13 @@
       try { localStorage.removeItem(key); sessionStorage.removeItem(key); } catch (_) { /* ignore */ }
     },
   };
-  const MODE_LABEL = { duel: 'Duell (2 Spieler)', party: 'Party (3–8 Spieler)' };
+  const MODE_LABEL = { duel: 'Duell', party: 'Party' };
+  const RULE_LABEL = { tournament: 'Turnier', team: 'Team-Modus', blitz: 'Blitzrunde' };
+  // Rounds in which the app shows "Runde x von y" as the title.
+  const ROUND_PHASES = ['choose', 'waitCat', 'joker', 'waitJoker', 'play', 'waitRes', 'roundend'];
 
   const $ = (id) => document.getElementById(id);
-  const views = ['join', 'lobby', 'wait', 'choose', 'joker', 'play', 'result', 'error'];
+  const views = ['join', 'lobby', 'wait', 'choose', 'roundend', 'joker', 'play', 'result', 'error'];
 
   let ws = null;
   let pingTimer = null;
@@ -38,6 +44,16 @@
   let outbox = [];
   let view = 'join';
   let selfId = '';
+  let lobbyPlayers = [];
+  let mode = 'duel';
+  let rule = 'classic';
+  let roundNo = 0;
+  let roundTotal = 0;
+  // Seconds per question come from the host; the browser runs the clock.
+  let questionSeconds = 20;
+  let questionTimer = null;
+  let tickTimer = null;
+  let estimateLine = null;
   let questions = [];
   let index = 0;
   let answered = false;
@@ -46,13 +62,49 @@
   let lastSeen = 0;
   let attempts = 0;
   let errorAction = 'reload';
+  let progressCounts = [];
+  // Correct value of each answered Schätzfrage, by question id (for the review).
+  const estimateCorrect = {};
 
   // ---------------------------------------------------------------- views
 
   function show(name) {
     view = name;
     for (const v of views) $('view-' + v).hidden = v !== name;
+    if (name === 'join' || name === 'error') setTitle('');
     window.scrollTo(0, 0);
+  }
+
+  // The title mirrors the app bar of the native screen.
+  function titleFor(p) {
+    if (p === 'lobby') return rule === 'classic' ? 'Lobby' : (RULE_LABEL[rule] || 'Lobby');
+    if (roundTotal > 1 && ROUND_PHASES.includes(p)) return `Runde ${roundNo} von ${roundTotal}`;
+    switch (p) {
+      case 'choose': return 'Kategorie wählen';
+      case 'joker':
+      case 'waitJoker': return 'Gegnerfrage';
+      case 'play': return 'Frage';
+      case 'roundend': return 'Runde beendet';
+      case 'result': return 'Auswertung';
+      default: return rule === 'classic' ? (MODE_LABEL[mode] || '') : (RULE_LABEL[rule] || '');
+    }
+  }
+
+  function setTitle(text) {
+    const el = $('screen-title');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  // Shows a view and sets its title; p names the phase for the title.
+  function screen(name, p) {
+    show(name);
+    setTitle(p ? titleFor(p) : '');
+  }
+
+  function rememberRound(d) {
+    if (Number.isInteger(d.round)) roundNo = d.round;
+    if (Number.isInteger(d.rounds)) roundTotal = d.rounds;
   }
 
   function setStatus(text) {
@@ -61,10 +113,10 @@
     el.textContent = text || '';
   }
 
-  function wait(text, sub) {
+  function wait(text, sub, p) {
     $('wait-text').textContent = text;
     $('wait-sub').textContent = sub || '';
-    show('wait');
+    screen('wait', p);
   }
 
   function el(tag, className, text) {
@@ -224,6 +276,7 @@
   // The match is over for good (aborted by the host or refused).
   function ended(text) {
     finished = true;
+    stopTimer();
     clearTimeout(retryTimer);
     clearInterval(pingTimer);
     store.remove(TOKEN_KEY);
@@ -246,6 +299,8 @@
     switch (type) {
       case 'welcome':
         selfId = d.id || '';
+        mode = d.mode || mode;
+        rule = d.rule || rule;
         if (d.token) store.set(TOKEN_KEY, d.token);
         lostAt = 0;
         attempts = 0;
@@ -256,33 +311,47 @@
         flushOutbox();
         break;
       case 'lobby':
-        $('lobby-mode').textContent = MODE_LABEL[d.mode] || '';
-        renderPlayers(d.players || []);
-        show('lobby');
+        mode = d.mode || mode;
+        rule = d.rule || rule;
+        roundNo = 0;
+        roundTotal = 0;
+        lobbyPlayers = Array.isArray(d.players) ? d.players : [];
+        renderPlayers(lobbyPlayers);
+        screen('lobby', 'lobby');
         break;
       case 'choose_category':
         renderCategories(d.options || []);
-        show('choose');
+        screen('choose', 'choose');
         break;
       case 'wait_category':
-        wait('Warten auf die Kategorie', `${d.chooser || 'Ein Mitspieler'} wählt.`);
+        rememberRound(d);
+        wait(`${d.chooser || 'Ein Mitspieler'} wählt die Kategorie …`, '', 'waitCat');
+        break;
+      case 'round_end':
+        rememberRound(d);
+        renderRoundEnd(d);
+        break;
+      case 'estimate_result':
+        showEstimateResult(d);
         break;
       case 'loading':
-        wait('Fragen werden vorbereitet …', '');
+        wait('Fragen werden vorbereitet …', '', 'loading');
         break;
       case 'round':
         renderJoker(d);
-        show('joker');
+        screen('joker', 'joker');
         break;
       case 'wait_joker':
-        wait('Warten auf die anderen', 'Die Gegnerfragen werden festgelegt.');
+        wait('Warte, bis alle ihre Gegnerfrage gewählt haben …', '', 'waitJoker');
         break;
       case 'match_start':
+        rememberRound(d);
+        questionSeconds = Number.isInteger(d.seconds) ? d.seconds : 20;
         questions = Array.isArray(d.questions) ? d.questions : [];
         index = Number.isInteger(d.qi) ? d.qi : 0;
         answered = false;
         renderQuestion();
-        show('play');
+        screen('play', 'play');
         break;
       case 'verdict':
         if (d.qi === index) showVerdict(d);
@@ -291,14 +360,14 @@
         progressCounts = Array.isArray(d.counts) ? d.counts : [];
         break;
       case 'wait_results':
-        wait('Warten auf die anderen', 'Die Auswertung kommt gleich.');
+        wait('Warte auf die anderen Spieler …', progressText(), 'waitRes');
         break;
       case 'result':
+        // The seat stays: the host can start a rematch in the same lobby.
+        stopTimer();
         renderResult(d);
-        show('result');
+        screen('result', 'result');
         setStatus('');
-        finished = true;
-        store.remove(TOKEN_KEY);
         break;
       case 'error':
         ended(d.message || 'Das Spiel wurde beendet.');
@@ -308,7 +377,9 @@
     }
   }
 
-  let progressCounts = [];
+  function progressText() {
+    return progressCounts.length ? `Beantwortet: ${progressCounts.join(' · ')}` : '';
+  }
 
   // ------------------------------------------------------------- rendering
 
@@ -320,7 +391,7 @@
       li.append(el('span', '', p.name || ''));
       const tags = [];
       if (i === 0) tags.push('Host');
-      if (p.id === selfId) tags.push('du');
+      if (p.id === selfId) tags.push('(du)');
       if (tags.length) li.append(el('span', 'badge', tags.join(' · ')));
       list.append(li);
     });
@@ -332,20 +403,22 @@
     for (const o of options) {
       const b = el('button', '');
       b.type = 'button';
-      b.append(el('span', '', `${o.icon || ''} ${o.name || ''}`.trim()));
+      // The icon is a Material icon key (e.g. „restaurant“), not text: only the name is shown, as in the app.
+      b.append(el('span', '', o.name || ''));
       b.append(el('small', '', `${o.count || 0} Fragen`));
       b.addEventListener('click', () => {
         b.disabled = true;
         send('pick_category', { id: o.id });
-        wait('Kategorie gewählt', 'Die Fragen werden geladen.');
+        wait('Fragen werden vorbereitet …', '', 'loading');
       });
       grid.append(b);
     }
   }
 
   function renderJoker(d) {
-    $('joker-title').textContent = `Gegnerfrage für ${d.target || 'deinen Gegner'}`;
-    $('joker-sub').textContent = `Kategorie: ${d.category || ''}. Wähle eine Frage für ${d.target || 'deinen Gegner'}.`;
+    const target = d.target || 'deinen Gegner';
+    $('joker-title').textContent = `Wähle eine Gegnerfrage für ${target}`;
+    $('joker-sub').textContent = `Richtig beantwortet bringt sie ${JOKER_POINTS} Punkte.`;
     const box = $('joker-options');
     box.replaceChildren();
     for (const o of d.options || []) {
@@ -353,10 +426,30 @@
       b.type = 'button';
       b.addEventListener('click', () => {
         send('joker_pick', { key: o.k });
-        wait('Gegnerfrage festgelegt', 'Warten auf die anderen.');
+        wait('Warte, bis alle ihre Gegnerfrage gewählt haben …', '', 'waitJoker');
       });
       box.append(b);
     }
+  }
+
+  function stopTimer() {
+    clearTimeout(questionTimer);
+    clearInterval(tickTimer);
+    questionTimer = null;
+    tickTimer = null;
+  }
+
+  // The countdown runs in the browser; the host decides the time-out too.
+  function startTimer() {
+    stopTimer();
+    const total = questionSeconds * 1000;
+    const bar = $('play-timer');
+    bar.style.width = '100%';
+    questionTimer = setTimeout(timeUp, total);
+    tickTimer = setInterval(() => {
+      const left = Math.max(0, 1 - (Date.now() - shownAt) / total);
+      bar.style.width = `${left * 100}%`;
+    }, 200);
   }
 
   function renderQuestion() {
@@ -364,15 +457,22 @@
     if (!q) return;
     answered = false;
     shownAt = Date.now();
+    startTimer();
     const total = questions.length;
     $('play-count').textContent = `Frage ${index + 1} von ${total}`;
     $('play-category').textContent = q.category || '';
-    $('play-bar').style.width = `${(index / total) * 100}%`;
     $('play-tag').hidden = !q.joker;
     $('play-question').textContent = q.text || '';
     $('play-next').hidden = true;
+    $('timer-bar').hidden = false;
+    $('play-hint').hidden = !!q.estimate;
+    $('estimate-rule').hidden = !q.estimate;
     const box = $('play-answers');
     box.replaceChildren();
+    if (q.estimate) {
+      renderEstimateInput(box, q.unit || '');
+      return;
+    }
     (q.answers || []).forEach((text, i) => {
       const b = el('button', '', text);
       b.type = 'button';
@@ -382,9 +482,60 @@
     });
   }
 
-  function answer(chosen) {
+  // Schätzfrage: a typed number. Comma and dot are both accepted.
+  function renderEstimateInput(box, unit) {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.inputMode = 'decimal';
+    input.autocomplete = 'off';
+    input.id = 'estimate-input';
+    const row = el('div', 'estimate-row', '');
+    const label = el('span', 'estimate-unit', unit);
+    const submit = el('button', 'estimate-submit', 'Schätzung senden');
+    submit.type = 'button';
+    const send_ = () => answerEstimate(input.value);
+    submit.addEventListener('click', send_);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send_(); });
+    row.append(input, label);
+    box.append(row, submit);
+    input.focus();
+  }
+
+  function fmtNum(v) {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return '';
+    const n = Number(v);
+    const text = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    return text.replace('.', ',');
+  }
+
+  // Time is up: send "no answer"; the host's verdict then shows the result.
+  function timeUp() {
     if (answered || !questions[index]) return;
     answered = true;
+    stopTimer();
+    $('play-hint').hidden = true;
+    for (const b of $('play-answers').children) b.disabled = true;
+    send('answer', { qi: index, chosen: null, t: questionSeconds * 1000 });
+  }
+
+  function answerEstimate(raw) {
+    if (answered || !questions[index]) return;
+    const text = String(raw || '').trim();
+    const value = Number(text.replace(',', '.'));
+    if (text === '' || !Number.isFinite(value)) return;
+    answered = true;
+    stopTimer();
+    $('play-hint').hidden = true;
+    const t = Math.max(0, Math.min(600000, Date.now() - shownAt));
+    for (const b of $('play-answers').children) b.disabled = true;
+    send('answer', { qi: index, chosen: null, t, value });
+  }
+
+  function answer(chosen) {
+    if (answered || !questions[index]) return;
+    stopTimer();
+    answered = true;
+    $('play-hint').hidden = true;
     const t = Math.max(0, Math.min(600000, Date.now() - shownAt));
     for (const b of $('play-answers').children) b.disabled = true;
     const picked = $('play-answers').children[chosen];
@@ -392,8 +543,94 @@
     send('answer', { qi: index, chosen, t });
   }
 
+  // Standings after a tournament round, sorted by points like the app.
+  function renderRoundEnd(d) {
+    const names = Array.isArray(d.names) ? d.names : [];
+    const points = Array.isArray(d.points) ? d.points : [];
+    const ranked = names
+      .map((name, i) => ({ name, points: points[i] || 0 }))
+      .sort((a, b) => b.points - a.points);
+    $('round-title').textContent = `Runde ${d.round} von ${d.rounds} ist vorbei`;
+    const list = $('round-list');
+    list.replaceChildren();
+    ranked.forEach((r, i) => {
+      const row = el('div', 'card score');
+      row.style.marginTop = '0';
+      row.append(el('span', '', `${i + 1}. ${r.name}`), el('strong', '', `${r.points} Punkte`));
+      list.append(row);
+    });
+    $('round-wait').textContent = 'Warte, bis der Host die nächste Runde startet …';
+    screen('roundend', 'roundend');
+  }
+
+  function unitOf(i) {
+    return (questions[i] && questions[i].unit) || '';
+  }
+
+  // Schätzfrage: the own guess and the correct value once the host answered.
+  function showEstimateVerdict(d) {
+    const unit = unitOf(index);
+    const box = $('play-answers');
+    box.replaceChildren();
+    box.append(
+      el('div', 'estimate-verdict', d.value === null || d.value === undefined
+        ? 'Keine Antwort'
+        : `Deine Schätzung: ${fmtNum(d.value)} ${unit}`),
+      el('div', 'estimate-verdict', `Richtig: ${fmtNum(d.correctValue)} ${unit}`),
+    );
+    if (questions[index]) estimateCorrect[questions[index].k] = d.correctValue;
+    estimateLine = el('div', 'estimate-verdict muted', 'Auswertung, sobald alle geantwortet haben …');
+    box.append(estimateLine);
+    showNext();
+  }
+
+  // Once every player has answered: whether this player was the closest,
+  // and what the others guessed.
+  function showEstimateResult(d) {
+    if (!estimateLine || d.qi !== index) return;
+    const own = seatOf(selfId);
+    const won = own >= 0 && Array.isArray(d.won) && d.won[own] === true;
+    const unit = unitOf(index);
+    estimateLine.textContent = won ? 'Am nächsten dran: +1 Punkt' : 'Nicht am nächsten';
+    const guesses = Array.isArray(d.guesses) ? d.guesses : [];
+    let anchor = estimateLine;
+    lobbyPlayers.forEach((p, i) => {
+      if (i === own) return;
+      const g = guesses[i];
+      const text = g === null || g === undefined ? 'Keine Antwort' : `${fmtNum(g)} ${unit}`;
+      const line = el('div', 'estimate-verdict muted', `${p.name}: ${text}`);
+      anchor.after(line);
+      anchor = line;
+    });
+    estimateLine = null;
+  }
+
+  function seatOf(id) {
+    return lobbyPlayers.findIndex((p) => p.id === id);
+  }
+
+  function showNext() {
+    const next = $('play-next');
+    next.textContent = 'Weiter';
+    next.hidden = false;
+    next.onclick = () => {
+      if (index + 1 < questions.length) {
+        index += 1;
+        renderQuestion();
+      } else {
+        wait('Warte auf die anderen Spieler …', progressText(), 'waitRes');
+      }
+    };
+  }
+
   function showVerdict(d) {
     answered = true;
+    stopTimer();
+    $('play-hint').hidden = true;
+    if (d.estimate) {
+      showEstimateVerdict(d);
+      return;
+    }
     const buttons = $('play-answers').children;
     for (const b of buttons) b.disabled = true;
     const correct = d.correct;
@@ -404,18 +641,7 @@
       else if (i === chosen) buttons[i].classList.add('wrong');
       else buttons[i].classList.add('dim');
     }
-    const next = $('play-next');
-    next.textContent = index + 1 < questions.length ? 'Weiter' : 'Fertig';
-    next.hidden = false;
-    next.onclick = () => {
-      if (index + 1 < questions.length) {
-        index += 1;
-        renderQuestion();
-      } else {
-        wait('Warten auf die anderen', 'Die Auswertung kommt gleich.');
-      }
-    };
-    $('play-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+    showNext();
   }
 
   function renderResult(d) {
@@ -426,6 +652,13 @@
       if ((pb.points || 0) !== (pa.points || 0)) return (pb.points || 0) - (pa.points || 0);
       return (pa.time || 0) - (pb.time || 0);
     });
+    const first = scores[order[0]] || {};
+    const second = order.length > 1 ? (scores[order[1]] || {}) : null;
+    const draw = second !== null
+      && (first.points || 0) === (second.points || 0)
+      && (first.time || 0) === (second.time || 0);
+    $('winner').textContent = draw ? 'Unentschieden' : `${names[order[0]] || ''} gewinnt`;
+
     const board = $('scoreboard');
     board.replaceChildren();
     order.forEach((seat, rank) => {
@@ -433,17 +666,11 @@
       const row = el('div', 'card score');
       row.style.marginTop = '0';
       const left = el('div', '');
-      left.append(el('div', '', `${rank + 1}. ${names[seat] || ''}${seat === 0 ? ' (Host)' : ''}`));
+      left.append(el('div', '', `${rank + 1}. ${names[seat] || ''}`));
       left.append(el('div', 'muted small', `${s.correct || 0} richtig · ${s.wrong || 0} falsch`));
-      row.append(left, el('strong', '', `${s.points || 0} Pkt.`));
+      row.append(left, el('strong', '', `${s.points || 0} Punkte`));
       board.append(row);
     });
-    if (order.length >= 2) {
-      const a = scores[order[0]] || {}, b = scores[order[1]] || {};
-      const tie = (a.points || 0) === (b.points || 0) && (a.time || 0) === (b.time || 0);
-      const line = el('p', tie ? 'muted' : 'winner', tie ? 'Unentschieden.' : `${names[order[0]]} gewinnt!`);
-      board.append(line);
-    }
 
     const review = $('review');
     review.replaceChildren();
@@ -453,15 +680,28 @@
         const card = el('div', 'review');
         card.append(el('div', 'muted small', `${a.categoryName || ''}${a.isJoker ? ' · Gegnerfrage' : ''}`));
         card.append(el('div', '', a.questionText || ''));
-        const shown = Array.isArray(a.shownAnswers) ? a.shownAnswers : [];
-        const right = shown[a.correctIndex] ?? '';
-        const chosen = a.chosenIndex == null ? 'keine Antwort' : (shown[a.chosenIndex] ?? '');
-        const ok = a.chosenIndex === a.correctIndex;
-        card.append(el('div', 'ok', `Richtig: ${right}`));
-        if (!ok) card.append(el('div', 'no', `Gegeben: ${chosen}`));
+        if (a.unit !== undefined && a.unit !== null) {
+          const unit = a.unit || '';
+          const guess = a.guess === null || a.guess === undefined ? 'Keine Antwort' : `${fmtNum(a.guess)} ${unit}`;
+          card.append(el('div', '', `Gewählt: ${guess}`));
+          const correct = estimateCorrect[a.questionId];
+          if (correct !== undefined) card.append(el('div', 'ok', `Richtig: ${fmtNum(correct)} ${unit}`));
+          card.append(el('div', a.estimateWon ? 'ok' : 'no',
+            a.estimateWon ? 'Am nächsten dran: +1 Punkt' : 'Nicht am nächsten'));
+        } else {
+          const shown = Array.isArray(a.shownAnswers) ? a.shownAnswers : [];
+          const right = shown[a.correctIndex] ?? '';
+          const chosen = a.chosenIndex == null ? 'Keine Antwort (Zeit abgelaufen)' : (shown[a.chosenIndex] ?? '');
+          const ok = a.chosenIndex === a.correctIndex;
+          if (!ok) card.append(el('div', 'no', `Gewählt: ${chosen}`));
+          card.append(el('div', 'ok', `Richtig: ${right}`));
+        }
         review.append(card);
       }
     });
+    review.hidden = true;
+    $('show-review').hidden = false;
+    $('result-wait').hidden = false;
   }
 
   // ------------------------------------------------------------------ start
@@ -471,9 +711,18 @@
     const name = $('name').value.trim().slice(0, 20);
     if (!name) return;
     store.set(NAME_KEY, name);
-    show('wait');
     wait('Verbinde mit dem Host …', '');
     connect();
+  });
+
+  $('show-review').addEventListener('click', () => {
+    const review = $('review');
+    review.hidden = !review.hidden;
+  });
+
+  $('result-home').addEventListener('click', () => {
+    store.remove(TOKEN_KEY);
+    location.reload();
   });
 
   $('error-again').addEventListener('click', () => {

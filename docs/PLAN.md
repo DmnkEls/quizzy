@@ -567,6 +567,8 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 
 **4.9 Einzelspieler** (klein, nutzt Engine): 10 Fragen, Highscore je Kategorie im Verlauf.
 
+**Stand Spielerzahl und Regel (16.12.2026):** Auswahl in zwei Schritten: erst Spielerzahl (Solo, Lokal, Duell, Party), dann Regel (Klassisch, Blitzrunde, Survival). Blitzrunde und Survival laufen solo und lokal zu zweit (Übergabe zwischen den Läufen, beide bekommen dieselben Fragen). Im Netzwerk noch „Bald verfügbar“. Blitzrunde: 60 Sekunden, richtig +1, falsch −1, Uhr pausiert im Hintergrund. Survival: bis zur ersten falschen Antwort. Verlauf speichert Spielerzahl (`mode`) und Regel (`rule`), Bestwerte je Regel bzw. Kategorie. Regeln in `lib/domain/solo/`, Tests in `test/domain/solo_engine_test.dart` und `test/features/solo/`.
+
 **Abnahme Schritt 4:** Zwei Handys (iOS + Android) spielen ein Duell über Hotspot ohne Internet; Party mit 3 Geräten.
 
 **Stand (16.12.2026):** Umgesetzt sind 4.1 bis 4.7 sowie 4.2b, 4.2c und 4.3b, jeweils mit Tests (`test/features/multiplayer/`).

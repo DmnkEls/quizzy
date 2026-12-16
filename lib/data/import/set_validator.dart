@@ -46,7 +46,10 @@ class SetValidator {
     if (json is! Map<String, dynamic>) {
       return const ValidationResult(errors: [S.importErrorJson], warnings: []);
     }
-    if (json['format'] != 'quizzy-set' || json['version'] != 1) {
+    // Version 1: quiz questions only. Version 2 also allows Schätzfragen
+    // (`"type": "estimate"`).
+    final version = json['version'];
+    if (json['format'] != 'quizzy-set' || (version != 1 && version != 2)) {
       return const ValidationResult(
         errors: [S.importErrorFormat],
         warnings: [],
@@ -82,7 +85,13 @@ class SetValidator {
           : const [];
       final questions = <Question>[];
       for (var q = 0; q < rawQuestions.length; q++) {
-        final question = _question(rawQuestions[q], catName, q + 1, warnings);
+        final question = _question(
+          rawQuestions[q],
+          catName,
+          q + 1,
+          warnings,
+          allowEstimates: version == 2,
+        );
         if (question == null) continue;
         if (!seen.add(question.fingerprint)) {
           duplicates++;
@@ -129,8 +138,9 @@ class SetValidator {
     Object? raw,
     String category,
     int index,
-    List<String> warnings,
-  ) {
+    List<String> warnings, {
+    bool allowEstimates = false,
+  }) {
     if (raw is! Map) {
       warnings.add(S.importQuestionInvalidText(category, index));
       return null;
@@ -138,6 +148,18 @@ class SetValidator {
     final text = _string(raw['question']);
     if (text == null || text.length > maxQuestion) {
       warnings.add(S.importQuestionInvalidText(category, index));
+      return null;
+    }
+    final type = raw['type'] ?? 'quiz';
+    if (type == 'estimate') {
+      if (!allowEstimates) {
+        warnings.add(S.importEstimateNeedsVersion(_short(text)));
+        return null;
+      }
+      return _estimate(raw, text, warnings);
+    }
+    if (type != 'quiz') {
+      warnings.add(S.importQuestionType(_short(text)));
       return null;
     }
     final correct = _string(raw['correct']);
@@ -175,6 +197,52 @@ class SetValidator {
     );
   }
 
+  /// A Schätzfrage: one numeric answer and a unit. A comma or a dot is
+  /// accepted as decimal mark; the stored answer uses a comma.
+  Question? _estimate(Map raw, String text, List<String> warnings) {
+    final rawAnswer = raw['answer'];
+    final number = switch (rawAnswer) {
+      num() => rawAnswer.toDouble(),
+      String() => double.tryParse(rawAnswer.trim().replaceAll(',', '.')),
+      _ => null,
+    };
+    final unit = _string(raw['unit']);
+    if (number == null || !number.isFinite) {
+      warnings.add(S.importEstimateAnswer(_short(text)));
+      return null;
+    }
+    if (unit == null || unit.length > maxUnit) {
+      warnings.add(S.importEstimateUnit(_short(text)));
+      return null;
+    }
+    final display = _formatNumber(number);
+    final rawDifficulty = raw['difficulty'];
+    var difficulty = 2;
+    if (rawDifficulty is int && rawDifficulty >= 1 && rawDifficulty <= 3) {
+      difficulty = rawDifficulty;
+    } else {
+      warnings.add(S.importDifficultyFallback(_short(text)));
+    }
+    return Question(
+      id: questionFingerprint(text, display).substring(0, 16),
+      text: text,
+      answers: [display],
+      explanation: _string(raw['explanation']),
+      difficulty: difficulty,
+      unit: unit,
+    );
+  }
+
+  static const int maxUnit = 20;
+
+  /// Decimal comma, without trailing zeros: 3.70 → „3,7“, 12 → „12“.
+  static String _formatNumber(double value) {
+    var text = value.toStringAsFixed(6);
+    text = text.replaceFirst(RegExp(r'0+$'), '');
+    text = text.replaceFirst(RegExp(r'\.$'), '');
+    return text.replaceAll('.', ',');
+  }
+
   /// Categories with the same normalized name are merged into one.
   List<Category> _mergeSameNames(List<Category> categories) {
     final byId = <String, Category>{};
@@ -193,7 +261,10 @@ class SetValidator {
   /// Normalized answer for duplicate checks. Answers made only of symbols
   /// (e.g. "@" or "#") keep their raw form so they stay distinguishable.
   static String _answerKey(String answer) {
-    final normalized = normalizeText(answer);
+    // "C#" and "C++" would otherwise both normalize to "c".
+    final normalized = normalizeText(
+      answer.replaceAll('#', ' sharp ').replaceAll('+', ' plus '),
+    );
     return normalized.isEmpty ? answer.trim().toLowerCase() : normalized;
   }
 

@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
+import '../../core/utils/estimate_format.dart';
 import '../../core/widgets/answer_tile.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/joker_badge.dart';
@@ -59,6 +60,7 @@ class NetRoomScreen extends ConsumerWidget {
         text: S.netWaitOthers,
         counts: state.progress,
       ),
+      NetPhase.roundEnd => const _RoundEndView(),
       NetPhase.finished => const _ResultView(),
       NetPhase.aborted => _AbortedView(message: state.error),
     };
@@ -112,14 +114,30 @@ class NetRoomScreen extends ConsumerWidget {
     );
   }
 
-  static String _title(NetState state) => switch (state.phase) {
-    NetPhase.lobby => S.netTitleLobby,
-    NetPhase.chooseCategory => S.titleLocalCategory,
-    NetPhase.joker || NetPhase.waitJoker => S.titleLocalJoker,
-    NetPhase.playing => S.titleLocalQuestion,
-    NetPhase.finished => S.titleResult,
-    _ => state.mode.label,
-  };
+  static String _title(NetState state) {
+    final inRound =
+        state.rounds > 1 &&
+        const {
+          NetPhase.chooseCategory,
+          NetPhase.waitCategory,
+          NetPhase.joker,
+          NetPhase.waitJoker,
+          NetPhase.playing,
+          NetPhase.waitResults,
+          NetPhase.roundEnd,
+        }.contains(state.phase);
+    if (inRound) return S.netRoundOf(state.round, state.rounds);
+    return switch (state.phase) {
+      NetPhase.lobby =>
+        state.rule == NetRule.classic ? S.netTitleLobby : state.rule.label,
+      NetPhase.chooseCategory => S.titleLocalCategory,
+      NetPhase.joker || NetPhase.waitJoker => S.titleLocalJoker,
+      NetPhase.playing => S.titleLocalQuestion,
+      NetPhase.roundEnd => S.netRoundEnded,
+      NetPhase.finished => S.titleResult,
+      _ => state.rule == NetRule.classic ? state.mode.label : state.rule.label,
+    };
+  }
 
   Future<void> _confirmLeave(BuildContext context, WidgetRef ref) async {
     final state = ref.read(netControllerProvider);
@@ -196,7 +214,9 @@ class _LobbyView extends ConsumerWidget {
     final state = ref.watch(netControllerProvider);
     final mode = state.mode;
     final count = state.players.length;
-    final startable = count >= mode.minPlayers && count <= mode.maxPlayers;
+    final startable =
+        count >= state.rule.minSeats(mode) &&
+        count <= state.rule.maxSeats(mode);
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -407,7 +427,8 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _timer;
   final Stopwatch _watch = Stopwatch();
-  int get _limitSeconds => const MatchConfig().timeLimitSeconds ?? 20;
+  final TextEditingController _guessText = TextEditingController();
+  int get _limitSeconds => ref.read(netControllerProvider).limitSeconds;
 
   @override
   void initState() {
@@ -426,7 +447,22 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
   @override
   void dispose() {
     _timer.dispose();
+    _guessText.dispose();
     super.dispose();
+  }
+
+  /// Schätzfrage: sends the typed number. Anything that is not a number is
+  /// ignored, the timer keeps running.
+  void _submitEstimate() {
+    final state = ref.read(netControllerProvider);
+    if (state.answered) return;
+    final value = double.tryParse(_guessText.text.trim().replaceAll(',', '.'));
+    if (value == null || !value.isFinite) return;
+    _timer.stop();
+    _watch.stop();
+    ref
+        .read(netControllerProvider.notifier)
+        .answer(chosen: null, timeMs: _watch.elapsedMilliseconds, value: value);
   }
 
   void _timeUp() {
@@ -504,16 +540,19 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
         const SizedBox(height: AppSpacing.xs),
         Text(question.text, style: textTheme.titleLarge),
         const SizedBox(height: AppSpacing.lg),
-        for (var i = 0; i < question.answers.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: AnswerTile(
-              text: question.answers[i],
-              state: _tileState(state, i),
-              onTap: state.answered ? null : () => _choose(i),
+        if (question.estimate)
+          _estimateBlock(state, question, textTheme)
+        else
+          for (var i = 0; i < question.answers.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: AnswerTile(
+                text: question.answers[i],
+                state: _tileState(state, i),
+                onTap: state.answered ? null : () => _choose(i),
+              ),
             ),
-          ),
-        if (!state.answered) ...[
+        if (!state.answered && !question.estimate) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
             S.netTimeHint,
@@ -533,6 +572,153 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
           ),
         ],
       ],
+    );
+  }
+
+  Widget _estimateBlock(
+    NetState state,
+    NetQuestion question,
+    TextTheme textTheme,
+  ) {
+    if (state.answered) {
+      return _estimateVerdict(state, question, textTheme);
+    }
+    return Column(
+      children: [
+        TextField(
+          controller: _guessText,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textAlign: TextAlign.center,
+          style: textTheme.headlineMedium?.copyWith(color: AppColors.gold),
+          decoration: InputDecoration(suffixText: question.unit),
+          onSubmitted: (_) => _submitEstimate(),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        PrimaryButton(
+          label: S.netEstimateSubmit,
+          icon: Icons.check,
+          onPressed: _submitEstimate,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          S.netEstimateRule,
+          textAlign: TextAlign.center,
+          style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+        ),
+      ],
+    );
+  }
+
+  Widget _estimateVerdict(
+    NetState state,
+    NetQuestion question,
+    TextTheme textTheme,
+  ) {
+    final unit = question.unit ?? '';
+    final guess = state.guess;
+    final correct = state.correctValue;
+    final result = state.estimateResult;
+    final own = state.players.indexWhere((p) => p.id == state.selfId);
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            guess == null
+                ? S.netEstimateNoAnswer
+                : S.netEstimateYours(formatEstimate(guess), unit),
+            style: textTheme.titleMedium,
+          ),
+          if (correct != null)
+            Text(
+              S.netEstimateCorrect(formatEstimate(correct), unit),
+              style: textTheme.titleMedium?.copyWith(color: AppColors.gold),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          if (result == null)
+            Text(
+              S.netEstimateWaiting,
+              style: textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+            )
+          else ...[
+            Text(
+              own >= 0 && result.won[own]
+                  ? S.netEstimateWon
+                  : S.netEstimateLost,
+              style: textTheme.titleSmall,
+            ),
+            for (var i = 0; i < state.players.length; i++)
+              if (i < result.guesses.length && i != own)
+                Text(
+                  S.netEstimateOther(
+                    state.players[i].name,
+                    result.guesses[i] == null
+                        ? S.netEstimateNoAnswer
+                        : '${formatEstimate(result.guesses[i]!)} $unit',
+                  ),
+                  style: textTheme.bodySmall,
+                ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Standings after a tournament round. The host starts the next round.
+class _RoundEndView extends ConsumerWidget {
+  const _RoundEndView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(netControllerProvider);
+    final textTheme = Theme.of(context).textTheme;
+    final ranked = [...state.roundStandings]
+      ..sort((a, b) => b.points.compareTo(a.points));
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: ListView(
+        children: [
+          Text(
+            S.netRoundDone(state.round, state.rounds),
+            style: textTheme.titleLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          for (var i = 0; i < ranked.length; i++)
+            AppCard(
+              child: Row(
+                children: [
+                  Text('${i + 1}.', style: textTheme.titleMedium),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(ranked[i].name, style: textTheme.titleMedium),
+                  ),
+                  Text(
+                    S.netPoints(ranked[i].points),
+                    style: textTheme.titleMedium?.copyWith(
+                      color: AppColors.gold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: AppSpacing.lg),
+          if (state.isHost)
+            PrimaryButton(
+              label: S.netNextRound,
+              onPressed: () =>
+                  ref.read(netControllerProvider.notifier).continueTournament(),
+            )
+          else
+            Text(
+              S.netWaitHostNext,
+              textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -572,7 +758,23 @@ class _ResultView extends ConsumerWidget {
           onPressed: () => _showQuestions(context, ref),
         ),
         const SizedBox(height: AppSpacing.sm),
-        PrimaryButton(
+        if (state.isHost) ...[
+          PrimaryButton(
+            label: S.netRematch,
+            icon: Icons.replay,
+            onPressed: () => ref.read(netControllerProvider.notifier).rematch(),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ] else ...[
+          Text(
+            S.netWaitHostRematch,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        SecondaryButton(
           label: S.netBackToHome,
           onPressed: () {
             ref.read(netControllerProvider.notifier).leave();

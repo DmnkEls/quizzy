@@ -44,6 +44,18 @@ abstract final class Scoring {
     for (final a in answers) {
       time += a.timeMs;
       if (a.isJoker) jokerCorrect = a.isCorrect;
+      if (config.betting) {
+        // Wetteinsatz: the bet is won or lost. The Gegnerfrage counts double.
+        if (a.isCorrect) {
+          correct++;
+          points +=
+              (a.isJoker ? config.pointsPerJoker : config.pointsPerCorrect) *
+              a.bet;
+        } else {
+          points -= a.bet;
+        }
+        continue;
+      }
       if (!a.isCorrect) continue;
       correct++;
       points += a.isJoker ? config.pointsPerJoker : config.pointsPerCorrect;

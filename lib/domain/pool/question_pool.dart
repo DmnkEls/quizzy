@@ -23,7 +23,12 @@ class PoolCategory {
 class QuestionPool {
   const QuestionPool(this.categories);
 
-  factory QuestionPool.fromSets(List<QuestionSet> sets) {
+  /// [includeEstimates] keeps Schätzfragen in the pool. Only the networked
+  /// Duell and Party play them so far; the other modes leave them out.
+  factory QuestionPool.fromSets(
+    List<QuestionSet> sets, {
+    bool includeEstimates = false,
+  }) {
     final seen = <String>{};
     final byId = <String, PoolCategory>{};
     for (final set in sets.where((s) => s.enabled)) {
@@ -31,7 +36,8 @@ class QuestionPool {
         final id = categoryKey(category.name);
         final fresh = [
           for (final q in category.questions)
-            if (seen.add(q.fingerprint)) q,
+            if ((includeEstimates || !q.isEstimate) && seen.add(q.fingerprint))
+              q,
         ];
         final existing = byId[id];
         byId[id] = existing == null
@@ -57,8 +63,13 @@ class QuestionPool {
   int get questionCount =>
       categories.fold(0, (sum, c) => sum + c.questions.length);
 
-  List<PoolCategory> playableCategories(int minQuestions) =>
-      categories.where((c) => c.questions.length >= minQuestions).toList();
+  /// Quiz questions decide: a Schätzfrage never replaces a quiz question
+  /// for the Gegnerfrage.
+  List<PoolCategory> playableCategories(int minQuestions) => categories
+      .where(
+        (c) => c.questions.where((q) => !q.isEstimate).length >= minQuestions,
+      )
+      .toList();
 
   PoolCategory? byId(String id) {
     for (final c in categories) {

@@ -12,6 +12,10 @@ class AnsweredQuestion {
     required this.chosenIndex,
     required this.isJoker,
     required this.timeMs,
+    this.bet = 0,
+    this.unit,
+    this.guess,
+    this.estimateWon,
   });
 
   factory AnsweredQuestion.fromJson(Map<String, dynamic> json) =>
@@ -24,6 +28,10 @@ class AnsweredQuestion {
         chosenIndex: (json['chosenIndex'] as num?)?.toInt(),
         isJoker: json['isJoker'] as bool? ?? false,
         timeMs: (json['timeMs'] as num).toInt(),
+        bet: (json['bet'] as num?)?.toInt() ?? 0,
+        unit: json['unit'] as String?,
+        guess: (json['guess'] as num?)?.toDouble(),
+        estimateWon: json['estimateWon'] as bool?,
       );
 
   final String questionId;
@@ -37,7 +45,34 @@ class AnsweredQuestion {
   final bool isJoker;
   final int timeMs;
 
-  bool get isCorrect => chosenIndex == correctIndex;
+  /// Wetteinsatz of this question; 0 when the match has no betting.
+  final int bet;
+
+  /// Schätzfrage: the unit, the typed number and whether this player was
+  /// the closest one (set by the host once every player has answered).
+  final String? unit;
+  final double? guess;
+  final bool? estimateWon;
+
+  bool get isEstimate => unit != null;
+
+  bool get isCorrect =>
+      isEstimate ? estimateWon == true : chosenIndex == correctIndex;
+
+  AnsweredQuestion copyWith({bool? estimateWon}) => AnsweredQuestion(
+    questionId: questionId,
+    categoryName: categoryName,
+    questionText: questionText,
+    shownAnswers: shownAnswers,
+    correctIndex: correctIndex,
+    chosenIndex: chosenIndex,
+    isJoker: isJoker,
+    timeMs: timeMs,
+    bet: bet,
+    unit: unit,
+    guess: guess,
+    estimateWon: estimateWon ?? this.estimateWon,
+  );
 
   Map<String, dynamic> toJson() => {
     'questionId': questionId,
@@ -48,6 +83,10 @@ class AnsweredQuestion {
     'chosenIndex': chosenIndex,
     'isJoker': isJoker,
     'timeMs': timeMs,
+    'bet': bet,
+    if (unit != null) 'unit': unit,
+    if (guess != null) 'guess': guess,
+    if (estimateWon != null) 'estimateWon': estimateWon,
   };
 
   @override
@@ -60,7 +99,11 @@ class AnsweredQuestion {
       other.correctIndex == correctIndex &&
       other.chosenIndex == chosenIndex &&
       other.isJoker == isJoker &&
-      other.timeMs == timeMs;
+      other.timeMs == timeMs &&
+      other.bet == bet &&
+      other.unit == unit &&
+      other.guess == guess &&
+      other.estimateWon == estimateWon;
 
   @override
   int get hashCode => Object.hash(
@@ -72,5 +115,9 @@ class AnsweredQuestion {
     chosenIndex,
     isJoker,
     timeMs,
+    bet,
+    unit,
+    guess,
+    estimateWon,
   );
 }

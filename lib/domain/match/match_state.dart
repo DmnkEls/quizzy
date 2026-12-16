@@ -41,6 +41,7 @@ class MatchState {
     this.jokerFor = const {},
     this.questions = const {},
     this.answers = const {},
+    this.bets = const {},
     this.questionIndex = 0,
     this.afterHandover,
   });
@@ -65,6 +66,9 @@ class MatchState {
   final Map<int, Question> jokerFor;
   final Map<int, List<PlayerQuestion>> questions;
   final Map<int, List<AnsweredQuestion>> answers;
+
+  /// Wetteinsatz per player (key): one bet per question, in question order.
+  final Map<int, List<int>> bets;
   final int questionIndex;
 
   /// Phase that follows the handover screen.
@@ -79,6 +83,13 @@ class MatchState {
 
   PlayerQuestion? get currentQuestion {
     final list = currentQuestions;
+    return questionIndex < list.length ? list[questionIndex] : null;
+  }
+
+  /// Bet of the current player for the current question, `null` until it
+  /// is set (only used with [MatchConfig.betting]).
+  int? get currentBet {
+    final list = bets[currentPlayer] ?? const <int>[];
     return questionIndex < list.length ? list[questionIndex] : null;
   }
 
@@ -98,6 +109,7 @@ class MatchState {
     Map<int, Question>? jokerFor,
     Map<int, List<PlayerQuestion>>? questions,
     Map<int, List<AnsweredQuestion>>? answers,
+    Map<int, List<int>>? bets,
     int? questionIndex,
     MatchPhase? Function()? afterHandover,
   }) => MatchState(
@@ -113,6 +125,7 @@ class MatchState {
     jokerFor: jokerFor ?? this.jokerFor,
     questions: questions ?? this.questions,
     answers: answers ?? this.answers,
+    bets: bets ?? this.bets,
     questionIndex: questionIndex ?? this.questionIndex,
     afterHandover: afterHandover == null ? this.afterHandover : afterHandover(),
   );

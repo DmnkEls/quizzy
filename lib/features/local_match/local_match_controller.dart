@@ -65,13 +65,21 @@ class LocalMatchController extends Notifier<MatchState?> {
     _saveMemory();
   }
 
+  void placeBet(int bet) => _apply((e, s) => e.placeBet(s, bet));
+
   void chooseJoker(String questionId) =>
       _apply((e, s) => e.chooseJoker(s, questionId));
 
   void confirmHandover() => _apply((e, s) => e.confirmHandover(s));
 
-  void answer({required int? chosenIndex, required int timeMs}) =>
-      _apply((e, s) => e.answer(s, chosenIndex: chosenIndex, timeMs: timeMs));
+  void answer({
+    required int? chosenIndex,
+    required int timeMs,
+    double? guess,
+  }) => _apply(
+    (e, s) =>
+        e.answer(s, chosenIndex: chosenIndex, timeMs: timeMs, guess: guess),
+  );
 
   void next() {
     _apply((e, s) => e.next(s));

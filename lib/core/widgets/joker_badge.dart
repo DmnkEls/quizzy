@@ -32,6 +32,9 @@ class JokerBadge extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             label,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.fade,
             style: Theme.of(context).textTheme.labelMedium
                 ?.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
           ),

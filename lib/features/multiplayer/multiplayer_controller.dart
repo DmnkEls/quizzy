@@ -11,6 +11,7 @@ import '../../data/models/match_record.dart';
 import '../../data/models/question.dart';
 import '../../data/models/question_set.dart';
 import '../../data/providers.dart';
+import '../../domain/match/estimate_judge.dart';
 import '../../domain/match/match_config.dart';
 import '../../domain/match/match_state.dart';
 import '../../domain/match/scoring.dart';
@@ -36,6 +37,53 @@ enum NetMode {
   );
 }
 
+/// Rules of a networked match (plan section 10). `classic` is one round;
+/// `tournament` plays [NetRule.tournamentRounds] rounds with a new category
+/// each and a total ranking; `team` is a classic match between two teams,
+/// each team on one device, with a longer time to talk it over.
+enum NetRule {
+  classic,
+  tournament,
+  team,
+  blitz;
+
+  static const int tournamentRounds = 3;
+
+  /// Blitzrunde: one match clock for everyone; each player answers as many
+  /// questions as fit into it. Tests shorten the clock.
+  static Duration blitzDuration = const Duration(seconds: 60);
+  static const int blitzQuestions = 30;
+
+  /// Seconds per question. Teams get twice the time to discuss.
+  static const int teamTimeFactor = 2;
+
+  String get label => switch (this) {
+    classic => S.ruleClassic,
+    tournament => S.ruleTournament,
+    team => S.ruleTeam,
+    blitz => S.modeBlitz,
+  };
+
+  /// Players (seats) the rule needs, given the player count of the mode.
+  int minSeats(NetMode mode) => switch (this) {
+    team => 2,
+    _ => mode.minPlayers,
+  };
+
+  int maxSeats(NetMode mode) => switch (this) {
+    team => 2,
+    _ => mode.maxPlayers,
+  };
+
+  /// Rounds per match.
+  int get rounds => this == tournament ? tournamentRounds : 1;
+
+  static NetRule parse(String? raw) => NetRule.values.firstWhere(
+    (r) => r.name == raw,
+    orElse: () => NetRule.classic,
+  );
+}
+
 /// What the screen shows. The host and every client share these phases.
 enum NetPhase {
   idle,
@@ -48,8 +96,17 @@ enum NetPhase {
   waitJoker,
   playing,
   waitResults,
+  roundEnd,
   finished,
   aborted,
+}
+
+/// Total points of one seat after a tournament round.
+class NetStanding {
+  const NetStanding({required this.name, required this.points});
+
+  final String name;
+  final int points;
 }
 
 class NetPlayer {
@@ -111,6 +168,7 @@ class NetQuestion {
     required this.category,
     required this.answers,
     required this.joker,
+    this.unit,
   });
 
   final String key;
@@ -118,6 +176,25 @@ class NetQuestion {
   final String category;
   final List<String> answers;
   final bool joker;
+
+  /// Unit of a Schätzfrage; `null` for a quiz question.
+  final String? unit;
+
+  bool get estimate => unit != null;
+}
+
+/// Outcome of a Schätzfrage once every player has answered it. Lists are in
+/// seat order; [won] marks the closest guess.
+class NetEstimateResult {
+  const NetEstimateResult({
+    required this.correct,
+    required this.guesses,
+    required this.won,
+  });
+
+  final double correct;
+  final List<double?> guesses;
+  final List<bool> won;
 }
 
 /// A question offered for the Gegnerfrage (text only).
@@ -135,6 +212,14 @@ class NetState {
     this.isHost = false,
     this.selfId = '',
     this.mode = NetMode.duel,
+    this.rule = NetRule.classic,
+    this.round = 1,
+    this.rounds = 1,
+    this.roundStandings = const [],
+    this.limitSeconds = 20,
+    this.guess,
+    this.correctValue,
+    this.estimateResult,
     this.players = const [],
     this.addresses = const [],
     this.port = lanDefaultPort,
@@ -163,6 +248,23 @@ class NetState {
   final bool isHost;
   final String selfId;
   final NetMode mode;
+  final NetRule rule;
+
+  /// Current round (1-based) and the rounds of the match.
+  final int round;
+  final int rounds;
+
+  /// Total points after the last round (tournament only).
+  final List<NetStanding> roundStandings;
+
+  /// Seconds per question for this match.
+  final int limitSeconds;
+
+  /// Schätzfrage: the own guess, the correct value and, once all players
+  /// answered, the outcome of the current question.
+  final double? guess;
+  final double? correctValue;
+  final NetEstimateResult? estimateResult;
   final List<NetPlayer> players;
 
   /// Addresses at which other devices can reach the host.
@@ -216,6 +318,14 @@ class NetState {
     bool? isHost,
     String? selfId,
     NetMode? mode,
+    NetRule? rule,
+    int? round,
+    int? rounds,
+    List<NetStanding>? roundStandings,
+    int? limitSeconds,
+    double? Function()? guess,
+    double? Function()? correctValue,
+    NetEstimateResult? Function()? estimateResult,
     List<NetPlayer>? players,
     List<String>? addresses,
     int? port,
@@ -243,6 +353,16 @@ class NetState {
     isHost: isHost ?? this.isHost,
     selfId: selfId ?? this.selfId,
     mode: mode ?? this.mode,
+    rule: rule ?? this.rule,
+    round: round ?? this.round,
+    rounds: rounds ?? this.rounds,
+    roundStandings: roundStandings ?? this.roundStandings,
+    limitSeconds: limitSeconds ?? this.limitSeconds,
+    guess: guess == null ? this.guess : guess(),
+    correctValue: correctValue == null ? this.correctValue : correctValue(),
+    estimateResult: estimateResult == null
+        ? this.estimateResult
+        : estimateResult(),
     players: players ?? this.players,
     addresses: addresses ?? this.addresses,
     port: port ?? this.port,
@@ -274,15 +394,37 @@ final netControllerProvider = NotifierProvider<NetController, NetState>(
 );
 
 /// Phases of the host's own bookkeeping (the clients only see [NetPhase]).
-enum _RoomPhase { lobby, choosing, drawing, joker, playing, finished }
+enum _RoomPhase { lobby, choosing, drawing, joker, playing, between, finished }
 
 /// Everything only the host knows about the room.
 class _Room {
-  _Room({required this.mode, required this.hostId});
+  _Room({
+    required this.mode,
+    required this.hostId,
+    this.rule = NetRule.classic,
+  });
 
   final NetMode mode;
+  final NetRule rule;
   final String hostId;
   final List<NetPlayer> seats = [];
+
+  /// Blitzrunde: when the match clock runs out, and the timer that ends it.
+  DateTime? blitzEnd;
+  Timer? blitzTimer;
+
+  /// Current round, counted from 0, and the number of the match in this room
+  /// (each Revanche counts up).
+  int round = 0;
+  int matchNo = 0;
+
+  /// Category options of every round, and the answers of finished rounds.
+  List<List<PoolCategory>> roundOptions = const [];
+  final Map<String, List<AnsweredQuestion>> totals = {};
+
+  /// The seat that chooses the category of the current round. The choice
+  /// alternates between the players, also from match to match.
+  int get chooser => seats.isEmpty ? 0 : (round + matchNo) % seats.length;
 
   /// Category summaries per player (names, fingerprints, no texts).
   final Map<String, List<Map<String, dynamic>>> summaries = {};
@@ -316,6 +458,16 @@ class _Room {
   Map<String, dynamic> toJson() => {
     'v': 1,
     'mode': mode.name,
+    'rule': rule.name,
+    'round': round,
+    'matchNo': matchNo,
+    'roundOptions': [
+      for (final r in roundOptions) [for (final c in r) _categoryToJson(c)],
+    ],
+    'totals': {
+      for (final e in totals.entries)
+        e.key: [for (final a in e.value) a.toJson()],
+    },
     'hostId': hostId,
     'port': port,
     'seats': [
@@ -368,8 +520,20 @@ class _Room {
         Map<String, dynamic>.from(raw! as Map);
     final room = _Room(
       mode: NetMode.parse(json['mode'] as String?),
+      rule: NetRule.parse(json['rule'] as String?),
       hostId: json['hostId'] as String,
     )..port = (json['port'] as num?)?.toInt() ?? lanDefaultPort;
+    room.round = (json['round'] as num?)?.toInt() ?? 0;
+    room.matchNo = (json['matchNo'] as num?)?.toInt() ?? 0;
+    room.roundOptions = [
+      for (final r in (json['roundOptions'] as List?) ?? const [])
+        [for (final c in r as List) _categoryFromJson(map(c))],
+    ];
+    for (final e in map(json['totals'] ?? const {}).entries) {
+      room.totals[e.key] = [
+        for (final a in e.value as List) AnsweredQuestion.fromJson(map(a)),
+      ];
+    }
     for (final s in json['seats'] as List) {
       final seat = map(s);
       room.seats.add(NetPlayer(seat['id'] as String, seat['name'] as String));
@@ -476,6 +640,11 @@ const String savedMatchFile = 'net/running_match.json';
 class NetController extends Notifier<NetState> {
   static const MatchConfig _config = MatchConfig();
 
+  /// The match config of a rule: the Blitzrunde plays more shared questions.
+  static MatchConfig _configFor(NetRule rule) => rule == NetRule.blitz
+      ? _config.copyWith(randomQuestions: NetRule.blitzQuestions)
+      : _config;
+
   /// How long the host waits for a player whose connection is down before it
   /// asks "Warten" or „Ohne Name weiterspielen“ (plan 4.7: two minutes).
   /// Tests shorten it.
@@ -528,6 +697,7 @@ class NetController extends Notifier<NetState> {
   Future<void> createRoom({
     required String name,
     required NetMode mode,
+    NetRule rule = NetRule.classic,
     int port = lanDefaultPort,
   }) async {
     _closeNetwork();
@@ -543,7 +713,7 @@ class NetController extends Notifier<NetState> {
     _host = host;
     _selfId = hostId;
     _saved = false;
-    _room = _Room(mode: mode, hostId: hostId)
+    _room = _Room(mode: mode, hostId: hostId, rule: rule)
       ..port = port
       ..seats.add(NetPlayer(hostId, _cleanName(name)));
     _subscription = host.events.listen(_onLanEvent);
@@ -563,6 +733,7 @@ class NetController extends Notifier<NetState> {
       isHost: true,
       selfId: hostId,
       mode: mode,
+      rule: rule,
       addresses: addresses,
       port: port,
       webUrl: webUrl,
@@ -607,10 +778,9 @@ class NetController extends Notifier<NetState> {
     final room = _room;
     if (!_isHost || room == null || room.phase != _RoomPhase.lobby) return;
     final count = room.seats.length;
-    if (count < room.mode.minPlayers || count > room.mode.maxPlayers) {
-      state = state.copyWith(
-        error: room.mode == NetMode.duel ? S.netNeedDuel : S.netNeedParty,
-      );
+    if (count < room.rule.minSeats(room.mode) ||
+        count > room.rule.maxSeats(room.mode)) {
+      state = state.copyWith(error: _needMessage(room));
       return;
     }
     final local = await _readLocalSets();
@@ -626,19 +796,29 @@ class NetController extends Notifier<NetState> {
     }
     state = state.copyWith(error: '');
     final playable = _buildPool(room)
-        .where((c) => c.questions.length >= _config.minQuestionsPerCategory)
+        // Quiz questions decide: the Gegnerfrage needs one of them left after
+        // the shared questions, Schätzfragen do not replace it.
+        .where(
+          (c) =>
+              c.questions.where((q) => !q.isEstimate).length >=
+              _configFor(room.rule).minQuestionsPerCategory,
+        )
         .toList();
     if (playable.isEmpty) {
       _abortRoom(S.netErrorNoCategory);
       return;
     }
     _saved = false;
-    room.options = NetDraw.pickOptions(
-      playable,
-      _config.categoryOptions,
-      _random,
-    );
-    room.phase = _RoomPhase.choosing;
+    room
+      ..round = 0
+      ..roundOptions = NetDraw.roundOptions(
+        playable: playable,
+        rounds: room.rule.rounds,
+        count: _config.categoryOptions,
+        random: _random,
+      )
+      ..options = room.roundOptions.first
+      ..phase = _RoomPhase.choosing;
     for (final seat in room.seats) {
       _sendChoice(room, seat);
     }
@@ -647,11 +827,13 @@ class NetController extends Notifier<NetState> {
 
   /// What a player sees while the category is chosen.
   void _sendChoice(_Room room, NetPlayer seat) {
-    final chooser = room.seats.first;
+    final chooser = room.seats[room.chooser];
+    final round = {'round': room.round + 1, 'rounds': room.rule.rounds};
     if (seat.id == chooser.id) {
       _sendTo(
         seat.id,
         NetMessage(NetType.chooseCategory, {
+          ...round,
           'options': [
             for (final c in room.options)
               {
@@ -666,7 +848,7 @@ class NetController extends Notifier<NetState> {
     } else {
       _sendTo(
         seat.id,
-        NetMessage(NetType.waitCategory, {'chooser': chooser.name}),
+        NetMessage(NetType.waitCategory, {'chooser': chooser.name, ...round}),
       );
     }
   }
@@ -689,7 +871,7 @@ class NetController extends Notifier<NetState> {
     _toHost(NetMessage(NetType.jokerPick, {'key': key}));
   }
 
-  void answer({required int? chosen, required int timeMs}) {
+  void answer({required int? chosen, required int timeMs, double? value}) {
     final s = state;
     if (s.phase != NetPhase.playing || s.answered) return;
     // Set first: the host answers synchronously and sends the verdict.
@@ -699,6 +881,7 @@ class NetController extends Notifier<NetState> {
         'qi': s.questionIndex,
         'chosen': chosen,
         't': timeMs,
+        'value': ?value,
       }),
     );
   }
@@ -715,6 +898,9 @@ class NetController extends Notifier<NetState> {
         answered: false,
         chosen: () => null,
         correctIndex: () => null,
+        guess: () => null,
+        correctValue: () => null,
+        estimateResult: () => null,
       );
     } else {
       state = s.copyWith(phase: NetPhase.waitResults);
@@ -808,9 +994,8 @@ class NetController extends Notifier<NetState> {
     if (!room.seats.any((s) => s.id == id) || id == room.hostId) return false;
     return switch (room.phase) {
       _RoomPhase.playing => true,
-      _RoomPhase.choosing ||
-      _RoomPhase.drawing ||
-      _RoomPhase.joker => room.seats.length - 1 >= room.mode.minPlayers,
+      _RoomPhase.choosing || _RoomPhase.drawing || _RoomPhase.joker =>
+        room.seats.length - 1 >= room.rule.minSeats(room.mode),
       _ => false,
     };
   }
@@ -1124,7 +1309,7 @@ class NetController extends Notifier<NetState> {
       host.disconnect(id);
       return;
     }
-    if (room.seats.length >= room.mode.maxPlayers) {
+    if (room.seats.length >= room.rule.maxSeats(room.mode)) {
       host.send(
         id,
         const NetMessage(NetType.error, {'message': S.netErrorFull}),
@@ -1147,6 +1332,7 @@ class NetController extends Notifier<NetState> {
   NetMessage _welcome(_Room room, String id) => NetMessage(NetType.welcome, {
     'id': id,
     'mode': room.mode.name,
+    'rule': room.rule.name,
     'token': room.seatToToken[id] ?? '',
     'room': room.hostId,
   });
@@ -1198,7 +1384,7 @@ class NetController extends Notifier<NetState> {
   void _onPickCategory(String id, String categoryId) {
     final room = _room;
     if (room == null || room.phase != _RoomPhase.choosing) return;
-    if (id != room.seats.first.id) return;
+    if (id != room.seats[room.chooser].id) return;
     PoolCategory? category;
     for (final c in room.options) {
       if (c.id == categoryId) category = c;
@@ -1207,7 +1393,7 @@ class NetController extends Notifier<NetState> {
     final draft = NetDraw.draw(
       category: category,
       playerIds: [for (final s in room.seats) s.id],
-      config: _config,
+      config: _configFor(room.rule),
       random: _random,
     );
     room
@@ -1310,7 +1496,10 @@ class NetController extends Notifier<NetState> {
           _sendRound(room, seat);
         }
       case _RoomPhase.playing:
+        _ensureBlitzClock(room);
         _sendMatch(room, seat);
+      case _RoomPhase.between:
+        _sendTo(seat.id, _roundEndMessage(room));
       case _RoomPhase.finished:
         _sendTo(seat.id, _resultMessage(room));
     }
@@ -1336,6 +1525,7 @@ class NetController extends Notifier<NetState> {
     final draft = room?.draft;
     if (room == null || draft == null) return;
     room.phase = _RoomPhase.playing;
+    _ensureBlitzClock(room);
     final ids = [for (final s in room.seats) s.id];
     final jokers = NetDraw.assignJokers(ids, room.picks);
     final shared = [for (final q in draft.shared) room.texts[q.id]!];
@@ -1368,6 +1558,9 @@ class NetController extends Notifier<NetState> {
       seat.id,
       NetMessage(NetType.matchStart, {
         'qi': answered,
+        'round': room.round + 1,
+        'rounds': room.rule.rounds,
+        'seconds': _limitFor(room),
         'questions': [
           for (final pq in questions)
             {
@@ -1376,6 +1569,10 @@ class NetController extends Notifier<NetState> {
               'category': pq.categoryName,
               'answers': pq.shownAnswers,
               'joker': pq.isJoker,
+              if (pq.question.isEstimate) ...{
+                'estimate': true,
+                'unit': pq.question.unit,
+              },
             },
         ],
       }),
@@ -1391,12 +1588,18 @@ class NetController extends Notifier<NetState> {
     final qi = _int(d['qi']);
     if (qi == null || qi != list.length || qi >= questions.length) return;
     final question = questions[qi];
-    final raw = _int(d['chosen']);
-    final chosen = raw != null && raw >= 0 && raw < question.shownAnswers.length
-        ? raw
-        : null;
     final rawTime = _int(d['t']) ?? 0;
     final timeMs = rawTime < 0 ? 0 : (rawTime > 600000 ? 600000 : rawTime);
+    final estimate = question.question.isEstimate;
+    final raw = _int(d['chosen']);
+    final chosen =
+        !estimate &&
+            raw != null &&
+            raw >= 0 &&
+            raw < question.shownAnswers.length
+        ? raw
+        : null;
+    final guess = estimate ? _estimateGuess(d['value']) : null;
     list.add(
       AnsweredQuestion(
         questionId: question.question.id,
@@ -1407,6 +1610,8 @@ class NetController extends Notifier<NetState> {
         chosenIndex: chosen,
         isJoker: question.isJoker,
         timeMs: timeMs,
+        unit: question.question.unit,
+        guess: guess,
       ),
     );
     _sendTo(
@@ -1415,13 +1620,63 @@ class NetController extends Notifier<NetState> {
         'qi': qi,
         'correct': question.correctIndex,
         'chosen': chosen,
+        if (estimate) ...{
+          'estimate': true,
+          'value': guess,
+          'correctValue': question.question.estimateValue,
+        },
       }),
     );
+    if (estimate) _resolveEstimate(room, qi);
     _broadcastProgress();
     final everyoneDone = room.seats.every(
       (s) => (room.answered[s.id]?.length ?? 0) >= questions.length,
     );
     if (everyoneDone) _finish();
+  }
+
+  /// A typed Schätzung: a finite number, comma or dot as decimal mark.
+  static double? _estimateGuess(Object? raw) {
+    final value = switch (raw) {
+      num() => raw.toDouble(),
+      String() => double.tryParse(raw.trim().replaceAll(',', '.')),
+      _ => null,
+    };
+    if (value == null || !value.isFinite || value.abs() > 1e12) return null;
+    return value;
+  }
+
+  /// Once every player has answered a Schätzfrage, the closest guess wins
+  /// the point. Equal distance: the faster player wins. The result goes to
+  /// everyone.
+  void _resolveEstimate(_Room room, int qi) {
+    final seats = room.seats;
+    for (final seat in seats) {
+      if ((room.answered[seat.id]?.length ?? 0) <= qi) return;
+    }
+    final pq = room.questions[seats.first.id]?[qi];
+    final correct = pq?.question.estimateValue;
+    if (pq == null || correct == null || !pq.question.isEstimate) return;
+    final guesses = [
+      for (final seat in seats) room.answered[seat.id]![qi].guess,
+    ];
+    final won = EstimateJudge.winners(
+      correct: correct,
+      guesses: guesses,
+      timesMs: [for (final seat in seats) room.answered[seat.id]![qi].timeMs],
+    );
+    for (var i = 0; i < seats.length; i++) {
+      final list = room.answered[seats[i].id]!;
+      list[qi] = list[qi].copyWith(estimateWon: won[i]);
+    }
+    _broadcastAll(
+      NetMessage(NetType.estimateResult, {
+        'qi': qi,
+        'correct': correct,
+        'guesses': guesses,
+        'won': won,
+      }),
+    );
   }
 
   void _broadcastProgress() {
@@ -1439,6 +1694,13 @@ class NetController extends Notifier<NetState> {
   void _finish() {
     final room = _room;
     if (room == null) return;
+    room.blitzTimer?.cancel();
+    room.blitzTimer = null;
+    if (room.rule == NetRule.tournament && room.round + 1 < room.rule.rounds) {
+      _endRound(room);
+      return;
+    }
+    if (room.rule == NetRule.tournament) _accumulate(room);
     room.phase = _RoomPhase.finished;
     room.overdue.clear();
     _publishOverdue(room);
@@ -1446,21 +1708,142 @@ class NetController extends Notifier<NetState> {
     unawaited(_clearSaved());
   }
 
+  /// Every answer of a seat in the match: finished rounds first.
+  List<AnsweredQuestion> _allAnswers(_Room room, String id) => [
+    ...room.totals[id] ?? const <AnsweredQuestion>[],
+    ...room.answered[id] ?? const <AnsweredQuestion>[],
+  ];
+
+  /// Time per question: teams talk it over and get twice as long.
+  int _limitFor(_Room room) {
+    if (room.rule == NetRule.blitz) {
+      final end = room.blitzEnd;
+      if (end == null) return NetRule.blitzDuration.inSeconds;
+      final left = end.difference(DateTime.now()).inMilliseconds;
+      return max(1, (left / 1000).ceil());
+    }
+    final base = _config.timeLimitSeconds ?? 20;
+    return room.rule == NetRule.team ? base * NetRule.teamTimeFactor : base;
+  }
+
+  /// The Blitzrunde ends when its clock runs out, whatever the players have
+  /// answered. Started once per match; a resumed match keeps its end time.
+  void _ensureBlitzClock(_Room room) {
+    if (room.rule != NetRule.blitz || room.blitzTimer != null) return;
+    room.blitzEnd ??= DateTime.now().add(NetRule.blitzDuration);
+    final left = room.blitzEnd!.difference(DateTime.now());
+    room.blitzTimer = Timer(left.isNegative ? Duration.zero : left, () {
+      room.blitzTimer = null;
+      if (identical(_room, room) && room.phase == _RoomPhase.playing) {
+        _finish();
+      }
+    });
+  }
+
+  String _needMessage(_Room room) => switch (room.rule) {
+    NetRule.team => S.netNeedTeam,
+    _ => room.mode == NetMode.duel ? S.netNeedDuel : S.netNeedParty,
+  };
+
+  /// Moves the answers of the current round into the totals.
+  void _accumulate(_Room room) {
+    for (final seat in room.seats) {
+      room.totals[seat.id] = _allAnswers(room, seat.id);
+      room.answered[seat.id] = [];
+    }
+  }
+
+  /// Ends a tournament round with the standings. The host starts the next
+  /// one with [continueTournament].
+  void _endRound(_Room room) {
+    _accumulate(room);
+    room
+      ..draft = null
+      ..picks.clear()
+      ..missing.clear()
+      ..overdue.clear()
+      ..phase = _RoomPhase.between;
+    _publishOverdue(room);
+    _broadcastAll(_roundEndMessage(room));
+    _persist();
+  }
+
+  NetMessage _roundEndMessage(_Room room) {
+    final scores = [
+      for (final s in room.seats)
+        Scoring.score(_allAnswers(room, s.id), _config),
+    ];
+    return NetMessage(NetType.roundEnd, {
+      'round': room.round + 1,
+      'rounds': room.rule.rounds,
+      'names': [for (final s in room.seats) s.name],
+      'points': [for (final score in scores) score.points],
+    });
+  }
+
+  /// Host only: Revanche. The room goes back to the lobby with the same
+  /// players and their sets; the host starts the next match there.
+  void rematch() {
+    final room = _room;
+    if (!_isHost || room == null || room.phase != _RoomPhase.finished) return;
+    room
+      ..phase = _RoomPhase.lobby
+      ..matchNo += 1
+      ..round = 0
+      ..roundOptions = []
+      ..options = []
+      ..draft = null
+      ..categoryName = ''
+      ..picks.clear()
+      ..missing.clear()
+      ..questions.clear()
+      ..answered.clear()
+      ..totals.clear()
+      ..overdue.clear();
+    state = state.copyWith(
+      phase: NetPhase.lobby,
+      answers: const [],
+      scores: const [],
+      ranking: const [],
+      winner: () => null,
+      progress: const [],
+      roundStandings: const [],
+    );
+    _broadcastLobby();
+    _persist();
+  }
+
+  /// Host only: starts the next tournament round after the standings.
+  void continueTournament() {
+    final room = _room;
+    if (!_isHost || room == null || room.phase != _RoomPhase.between) return;
+    room
+      ..round += 1
+      ..options = room.roundOptions[room.round]
+      ..phase = _RoomPhase.choosing;
+    state = state.copyWith(roundStandings: const []);
+    for (final seat in room.seats) {
+      _sendChoice(room, seat);
+    }
+    _persist();
+  }
+
   NetMessage _resultMessage(_Room room) {
     final scores = [
       for (final s in room.seats)
-        Scoring.score(room.answered[s.id] ?? const [], _config),
+        Scoring.score(_allAnswers(room, s.id), _config),
     ];
     return NetMessage(NetType.result, {
       'names': [for (final s in room.seats) s.name],
       'mode': room.mode.name,
-      'category': room.categoryName,
+      'category': room.rule == NetRule.tournament
+          ? S.netTournamentLabel
+          : room.rule == NetRule.team
+          ? S.netTeamLabel
+          : room.categoryName,
       'answers': [
         for (final s in room.seats)
-          [
-            for (final a in room.answered[s.id] ?? const <AnsweredQuestion>[])
-              a.toJson(),
-          ],
+          [for (final a in _allAnswers(room, s.id)) a.toJson()],
       ],
       'scores': [
         for (final score in scores)
@@ -1483,6 +1866,7 @@ class NetController extends Notifier<NetState> {
           for (final s in room.seats) {'id': s.id, 'name': s.name},
         ],
         'mode': room.mode.name,
+        'rule': room.rule.name,
       }),
     );
     _announcer?.update(_announcement());
@@ -1495,7 +1879,9 @@ class NetController extends Notifier<NetState> {
       name: room?.seats.isEmpty ?? true ? '' : room!.seats.first.name,
       mode: room?.mode.name ?? NetMode.duel.name,
       players: room?.seats.length ?? 1,
-      maxPlayers: room?.mode.maxPlayers ?? NetMode.duel.maxPlayers,
+      maxPlayers: room == null
+          ? NetMode.duel.maxPlayers
+          : room.rule.maxSeats(room.mode),
       port: room?.port ?? lanDefaultPort,
       room: room?.hostId ?? '',
     );
@@ -1526,7 +1912,15 @@ class NetController extends Notifier<NetState> {
           if (index == null || fingerprint.isEmpty) continue;
           if (!seen.add(fingerprint)) continue;
           final key = '${seat.id}|$index';
-          questions[id]!.add(Question(id: key, text: '', answers: const ['']));
+          questions[id]!.add(
+            Question(
+              id: key,
+              text: '',
+              answers: const [''],
+              // Only the flag: the real unit comes with the question text.
+              unit: raw['e'] == true ? '' : null,
+            ),
+          );
         }
       }
     }
@@ -1556,6 +1950,7 @@ class NetController extends Notifier<NetState> {
         state = state.copyWith(
           selfId: _selfId,
           mode: NetMode.parse(_str(d['mode'])),
+          rule: NetRule.parse(_str(d['rule'])),
           reconnecting: false,
         );
         _client?.send(NetMessage(NetType.sets, {'categories': _localSummary}));
@@ -1571,6 +1966,7 @@ class NetController extends Notifier<NetState> {
         state = state.copyWith(
           phase: NetPhase.lobby,
           mode: NetMode.parse(_str(d['mode'])),
+          rule: NetRule.parse(_str(d['rule'])),
           players: [
             for (final p in _mapList(d['players']))
               NetPlayer(_str(p['id']), _str(p['name'])),
@@ -1581,6 +1977,8 @@ class NetController extends Notifier<NetState> {
       case NetType.chooseCategory:
         state = state.copyWith(
           phase: NetPhase.chooseCategory,
+          round: _int(d['round']) ?? 1,
+          rounds: _int(d['rounds']) ?? 1,
           categoryOptions: [
             for (final c in _mapList(d['options']))
               NetCategoryOption(
@@ -1595,6 +1993,8 @@ class NetController extends Notifier<NetState> {
         state = state.copyWith(
           phase: NetPhase.waitCategory,
           chooserName: _str(d['chooser']),
+          round: _int(d['round']) ?? 1,
+          rounds: _int(d['rounds']) ?? 1,
         );
       case NetType.round:
         state = state.copyWith(
@@ -1609,6 +2009,9 @@ class NetController extends Notifier<NetState> {
       case NetType.matchStart:
         state = state.copyWith(
           phase: NetPhase.playing,
+          round: _int(d['round']) ?? state.round,
+          rounds: _int(d['rounds']) ?? state.rounds,
+          limitSeconds: _int(d['seconds']) ?? state.limitSeconds,
           questionIndex: _int(d['qi']) ?? 0,
           questions: [
             for (final q in _mapList(d['questions']))
@@ -1618,21 +2021,55 @@ class NetController extends Notifier<NetState> {
                 category: _str(q['category']),
                 answers: _strList(q['answers']),
                 joker: q['joker'] == true,
+                unit: q['estimate'] == true ? _str(q['unit']) : null,
               ),
           ],
           answered: false,
           chosen: () => null,
           correctIndex: () => null,
+          guess: () => null,
+          correctValue: () => null,
+          estimateResult: () => null,
         );
       case NetType.verdict:
         state = state.copyWith(
           answered: true,
           chosen: () => _int(d['chosen']),
           correctIndex: () => _int(d['correct']),
+          guess: () => _double(d['value']),
+          correctValue: () => _double(d['correctValue']),
+        );
+      case NetType.estimateResult:
+        if (_int(d['qi']) != state.questionIndex) return;
+        final correct = _double(d['correct']);
+        if (correct == null) return;
+        state = state.copyWith(
+          estimateResult: () => NetEstimateResult(
+            correct: correct,
+            guesses: [
+              for (final g in d['guesses'] as List? ?? const []) _double(g),
+            ],
+            won: [for (final w in d['won'] as List? ?? const []) w == true],
+          ),
         );
       case NetType.progress:
         state = state.copyWith(
           progress: [for (final c in _intList(d['counts'])) c],
+        );
+      case NetType.roundEnd:
+        final names = _strList(d['names']);
+        final points = _intList(d['points']);
+        state = state.copyWith(
+          phase: NetPhase.roundEnd,
+          round: _int(d['round']) ?? state.round,
+          rounds: _int(d['rounds']) ?? state.rounds,
+          roundStandings: [
+            for (var i = 0; i < names.length; i++)
+              NetStanding(
+                name: names[i],
+                points: i < points.length ? points[i] : 0,
+              ),
+          ],
         );
       case NetType.result:
         _onResult(d);
@@ -1846,7 +2283,11 @@ class NetController extends Notifier<NetState> {
         final questions = <Map<String, dynamic>>[];
         for (final question in category.questions) {
           byIndex[index] = question;
-          questions.add({'k': index, 'fp': question.fingerprint});
+          questions.add({
+            'k': index,
+            'fp': question.fingerprint,
+            if (question.isEstimate) 'e': true,
+          });
           index++;
         }
         summary.add({
@@ -1871,6 +2312,12 @@ class NetController extends Notifier<NetState> {
   static String _str(Object? value) => value is String ? value : '';
 
   static int? _int(Object? value) => value is num ? value.toInt() : null;
+
+  static double? _double(Object? value) => switch (value) {
+    num() => value.toDouble(),
+    String() => double.tryParse(value.replaceAll(',', '.')),
+    _ => null,
+  };
 
   static List<String> _strList(Object? value) => value is List
       ? [
@@ -1906,7 +2353,11 @@ class NetController extends Notifier<NetState> {
           'icon': _str(cat['icon']),
           'q': [
             for (final q in _mapList(cat['q']))
-              {'k': _int(q['k']), 'fp': _str(q['fp'])},
+              {
+                'k': _int(q['k']),
+                'fp': _str(q['fp']),
+                if (q['e'] == true) 'e': true,
+              },
           ],
         },
     ];

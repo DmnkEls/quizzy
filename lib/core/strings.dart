@@ -20,17 +20,75 @@ abstract final class S {
 
   // Modi
   static const String modeTitle = 'Modus wählen';
-  static const String modeSingle = 'Einzelspieler';
   static const String modeLocal = 'Lokal';
   static const String modeDuel = 'Duell';
   static const String modeParty = 'Party';
   static const String comingSoon = 'Bald verfügbar';
+  static const String modeBlitz = 'Blitzrunde';
+  static const String modeSurvival = 'Survival';
+
+  // Spielerzahl und Regel (zweistufige Auswahl)
+  static const String playersTitle = 'Spielerzahl wählen';
+  static const String playersSolo = 'Solo';
+  static const String playersSoloSub = 'Alleine spielen';
+  static const String playersLocal = 'Lokal';
+  static const String playersLocalSub = 'Zu zweit an einem Gerät';
+  static const String playersDuel = 'Duell';
+  static const String playersDuelSub = 'Zu zweit über das Netzwerk';
+  static const String playersParty = 'Party';
+  static const String playersPartySub = 'Mehrere Spieler über das Netzwerk';
+  static const String ruleTitle = 'Regel wählen';
+  static const String ruleClassic = 'Klassisch';
+  static const String ruleClassicSub =
+      'Die Standardregeln mit Kategorie und Gegnerfrage';
+  static const String ruleBlitzSub = '60 Sekunden, so viele Fragen wie möglich';
+  static const String ruleSurvivalSub = 'Bis zur ersten falschen Antwort';
+  static const String modeSoloShort = 'Solo';
+
+  // Solo- und Lokal-Regeln (Plan 4.9, Abschnitt 10)
+  static const String soloYou = 'Du';
+  static const String soloSingleIntro =
+      'Zehn Fragen aus einer Kategorie. Wähle deine Kategorie.';
+  static const String soloBlitzIntro =
+      '60 Sekunden: So viele Fragen wie möglich. Jede falsche Antwort kostet einen Punkt.';
+  static const String soloSurvivalIntro =
+      'Beantworte Fragen, bis die erste falsch ist. Wie viele schaffst du?';
+  static const String soloHotSeatIntro =
+      'Ihr spielt nacheinander am selben Gerät. Beide bekommen dieselben Fragen.';
+  static const String soloHandoverText =
+      'Gib das Gerät weiter. Dann startet die Runde.';
+  static String soloHandoverTitle(String name) => 'Übergabe an $name';
+  static String soloDefaultName(int number) => 'Spieler $number';
+  static const String soloStart = 'Los geht’s';
+  static const String soloNoCategory =
+      'Keine Kategorie mit genug Fragen (mindestens 5). Aktiviere ein Set mit mehr Fragen.';
+  static const String soloNoQuestions =
+      'Keine aktiven Fragen. Aktiviere mindestens ein Set.';
+  static const String soloBestNone = 'Noch kein Ergebnis';
+  static const String soloPoints = 'Punkte';
+  static const String soloPlayAgain = 'Nochmal spielen';
+  static const String soloReviewTitle = 'Fragen ansehen';
+  static const String soloNoAnswer = 'Keine Antwort';
+  static String soloBest(int points) => 'Bestwert: $points';
+  static String soloCategoryCount(int count) => '$count Fragen';
+  static String soloCorrectWrong(int correct, int wrong) =>
+      '$correct richtig · $wrong falsch';
+  static String soloStreak(int count) => 'Serie: $count';
+  static String soloCorrectCount(int count) => 'Richtig: $count';
+  static String soloBlitzPoints(int points) => 'Punkte: $points';
+  static String soloYourAnswer(String text) => 'Deine Antwort: $text';
+  static String soloRightAnswer(String text) => 'Richtig: $text';
+  static String soloSingleResult(int correct) => '$correct von 10 richtig';
+  static String soloSurvivalResult(int correct) => correct == 1
+      ? '1 Frage in Folge richtig'
+      : '$correct Fragen in Folge richtig';
 
   // Platzhalter-Screens
   static const String placeholderText =
       'Dieser Bereich wird in einem späteren Schritt gebaut.';
   static const String notFound = 'Seite nicht gefunden';
   static const String backToHome = 'Zurück zur Startseite';
+  static const String setsBack = 'Zurück';
 
   // Titel der Platzhalter-Screens
   static const String titleLocalSetup = 'Lokales Spiel';
@@ -49,6 +107,9 @@ abstract final class S {
   // Set-Import: Fehler (Plan Abschnitt 4.3)
   static const String importErrorJson =
       'Das ist kein gültiges JSON. Bitte den kompletten Text kopieren.';
+  static String importErrorJsonAt(int line, int column, String snippet) =>
+      'Das JSON ist ungültig: Zeile $line, Spalte $column, in der Nähe von '
+      '„$snippet“. Bitte den Text erneut kopieren oder die Stelle korrigieren.';
   static const String importErrorFormat =
       'Unbekanntes Format. Bitte den Prompt aus der App verwenden.';
   static const String importErrorName =
@@ -337,4 +398,71 @@ abstract final class S {
       'Es gibt keine Kategorie mit genug Fragen. Aktiviere ein weiteres Set.';
   static String netErrorLeft(String name) =>
       '$name hat die Verbindung verloren. Das Spiel ist beendet.';
+
+  // Wetteinsatz (Plan Abschnitt 10)
+  static const String ruleBet = 'Wetteinsatz';
+  static const String ruleBetSub =
+      'Vor jeder Frage 1 bis 3 Punkte setzen. Richtig gewinnst du ihn, falsch verlierst du ihn.';
+  static const String titleLocalBet = 'Einsatz';
+  static const String betTitle = 'Wie viel setzt du?';
+  static const String betText =
+      'Richtig bringt dir der Einsatz Punkte, falsch zieht er sie ab. Bei der Gegnerfrage zählt er doppelt.';
+  static String betOption(int bet) => bet == 1 ? '1 Punkt' : '$bet Punkte';
+
+  // Turnier und Team-Modus (Party, plan section 10).
+  static const String ruleTournament = 'Turnier';
+  static const String ruleTournamentSub =
+      '3 Runden mit wechselnden Kategorien, Gesamtwertung am Ende';
+  static const String ruleTeam = 'Team-Modus';
+  static const String ruleTeamSub =
+      '2 Teams, je ein Gerät. Die Teams beraten sich und haben doppelt so viel Zeit';
+  static const String netNeedTeam = 'Der Team-Modus braucht genau 2 Geräte.';
+  static const String netTournamentLabel = 'Turnier';
+  static const String netTeamLabel = 'Team-Modus';
+  static String netRoundOf(int round, int rounds) => 'Runde $round von $rounds';
+  static const String netRoundEnded = 'Runde beendet';
+  static String netRoundDone(int round, int rounds) =>
+      'Runde $round von $rounds ist vorbei';
+  static const String netNextRound = 'Nächste Runde';
+  static const String netWaitHostNext =
+      'Warte, bis der Host die nächste Runde startet …';
+
+  // Schätzfragen im Set-Format (version 2).
+  static String importEstimateNeedsVersion(String question) =>
+      'Schätzfrage „$question“ braucht "version": 2 und wurde übersprungen.';
+  static String importQuestionType(String question) =>
+      'Unbekannter Fragetyp bei „$question“. Erlaubt sind "quiz" und "estimate".';
+  static String importEstimateAnswer(String question) =>
+      'Schätzfrage „$question“: "answer" muss eine Zahl sein.';
+  static String importEstimateUnit(String question) =>
+      'Schätzfrage „$question“: "unit" fehlt oder ist zu lang (max. 20 Zeichen).';
+  static String promptEstimates(int n) => n == 0
+      ? 'Schätzfragen pro Kategorie: keine'
+      : 'Schätzfragen pro Kategorie: $n';
+  static const String promptEstimatesHint =
+      'Zahlenfragen mit Einheit, z. B. „Wie hoch ist der Eiffelturm in Metern?“. Man tippt eine Zahl statt eine Antwort zu wählen.';
+  static const String estimateBadge = 'Schätzfrage';
+  static String estimateAnswerLabel(String answer, String unit) =>
+      '$answer $unit';
+  // Schätzfrage im Spiel.
+  static const String netEstimateHint = 'Deine Schätzung';
+  static const String netEstimateSubmit = 'Schätzung senden';
+  static const String netEstimateRule =
+      'Wer am nächsten dran ist, bekommt den Punkt. Bei Gleichstand gewinnt, wer schneller war.';
+  static const String netEstimateNoAnswer = 'Keine Antwort';
+  static String netEstimateYours(String value, String unit) =>
+      'Deine Schätzung: $value $unit';
+  static String netEstimateCorrect(String value, String unit) =>
+      'Richtig: $value $unit';
+  static const String netEstimateWaiting =
+      'Auswertung, sobald alle geantwortet haben …';
+  static const String netEstimateWon = 'Am nächsten dran: +1 Punkt';
+  static const String netEstimateLost = 'Nicht am nächsten';
+  static String netEstimateOther(String name, String guess) => '$name: $guess';
+  static const String estimateLocalWaiting =
+      'Auswertung, sobald der zweite Spieler geantwortet hat.';
+  static const String netRematch = 'Revanche';
+  static const String netWaitHostRematch =
+      'Der Host startet die Revanche in der Lobby.';
+  static const String netNameMissing = 'Bitte gib deinen Namen ein.';
 }
