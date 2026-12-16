@@ -39,6 +39,9 @@
   let view = 'join';
   let selfId = '';
   let lobbyPlayers = [];
+  // Seconds per question come from the host; the browser runs the clock.
+  let questionSeconds = 20;
+  let questionTimer = null;
   let estimateLine = null;
   let questions = [];
   let index = 0;
@@ -287,6 +290,7 @@
         wait('Warten auf die anderen', 'Die Gegnerfragen werden festgelegt.');
         break;
       case 'match_start':
+        questionSeconds = Number.isInteger(d.seconds) ? d.seconds : 20;
         questions = Array.isArray(d.questions) ? d.questions : [];
         index = Number.isInteger(d.qi) ? d.qi : 0;
         answered = false;
@@ -373,6 +377,10 @@
     if (!q) return;
     answered = false;
     shownAt = Date.now();
+    // Time runs out here too: without this the browser player would stall
+    // the whole match.
+    clearTimeout(questionTimer);
+    questionTimer = setTimeout(timeUp, questionSeconds * 1000);
     const total = questions.length;
     $('play-count').textContent = `Frage ${index + 1} von ${total}`;
     $('play-category').textContent = q.category || '';
@@ -422,8 +430,17 @@
     return text.replace('.', ',');
   }
 
+  // Time is up: send "no answer"; the host's verdict then shows the result.
+  function timeUp() {
+    if (answered || !questions[index]) return;
+    answered = true;
+    for (const b of $('play-answers').children) b.disabled = true;
+    send('answer', { qi: index, chosen: null, t: questionSeconds * 1000 });
+  }
+
   function answerEstimate(raw) {
     if (answered || !questions[index]) return;
+    clearTimeout(questionTimer);
     const value = Number(String(raw || '').trim().replace(',', '.'));
     if (String(raw || '').trim() === '' || !Number.isFinite(value)) return;
     answered = true;
@@ -434,6 +451,7 @@
 
   function answer(chosen) {
     if (answered || !questions[index]) return;
+    clearTimeout(questionTimer);
     answered = true;
     const t = Math.max(0, Math.min(600000, Date.now() - shownAt));
     for (const b of $('play-answers').children) b.disabled = true;

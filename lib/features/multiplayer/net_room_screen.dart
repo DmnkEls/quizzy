@@ -761,7 +761,23 @@ class _ResultView extends ConsumerWidget {
           onPressed: () => _showQuestions(context, ref),
         ),
         const SizedBox(height: AppSpacing.sm),
-        PrimaryButton(
+        if (state.isHost) ...[
+          PrimaryButton(
+            label: S.netRematch,
+            icon: Icons.replay,
+            onPressed: () => ref.read(netControllerProvider.notifier).rematch(),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ] else ...[
+          Text(
+            S.netWaitHostRematch,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        SecondaryButton(
           label: S.netBackToHome,
           onPressed: () {
             ref.read(netControllerProvider.notifier).leave();

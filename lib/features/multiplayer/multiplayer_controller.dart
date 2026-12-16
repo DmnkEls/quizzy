@@ -1736,6 +1736,37 @@ class NetController extends Notifier<NetState> {
     });
   }
 
+  /// Host only: Revanche. The room goes back to the lobby with the same
+  /// players and their sets; the host starts the next match there.
+  void rematch() {
+    final room = _room;
+    if (!_isHost || room == null || room.phase != _RoomPhase.finished) return;
+    room
+      ..phase = _RoomPhase.lobby
+      ..round = 0
+      ..roundOptions = []
+      ..options = []
+      ..draft = null
+      ..categoryName = ''
+      ..picks.clear()
+      ..missing.clear()
+      ..questions.clear()
+      ..answered.clear()
+      ..totals.clear()
+      ..overdue.clear();
+    state = state.copyWith(
+      phase: NetPhase.lobby,
+      answers: const [],
+      scores: const [],
+      ranking: const [],
+      winner: () => null,
+      progress: const [],
+      roundStandings: const [],
+    );
+    _broadcastLobby();
+    _persist();
+  }
+
   /// Host only: starts the next tournament round after the standings.
   void continueTournament() {
     final room = _room;
