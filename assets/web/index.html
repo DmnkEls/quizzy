@@ -14,6 +14,8 @@
   </header>
 
   <main>
+    <h1 id="screen-title" hidden></h1>
+
     <section id="view-join" class="view">
       <h1>Mitspielen</h1>
       <p class="muted">Gib deinen Namen ein. Du brauchst keine App, nur diesen Browser.</p>
@@ -25,10 +27,9 @@
     </section>
 
     <section id="view-lobby" class="view" hidden>
-      <h1>Warten auf die Mitspieler</h1>
-      <p class="muted" id="lobby-mode"></p>
+      <h2 class="section">Spieler</h2>
       <ul id="players" class="list"></ul>
-      <p class="muted small">Der Host startet das Spiel, sobald alle bereit sind.</p>
+      <p class="muted small" id="lobby-hint">Warte, bis der Host das Spiel startet …</p>
     </section>
 
     <section id="view-wait" class="view" hidden>
@@ -38,12 +39,18 @@
     </section>
 
     <section id="view-choose" class="view" hidden>
-      <h1>Wähle eine Kategorie</h1>
+      <h2 class="section">Wähle eine Kategorie</h2>
       <div id="categories" class="grid"></div>
     </section>
 
+    <section id="view-roundend" class="view" hidden>
+      <h2 id="round-title"></h2>
+      <div id="round-list" class="stack"></div>
+      <p class="muted small" id="round-wait"></p>
+    </section>
+
     <section id="view-joker" class="view" hidden>
-      <h1 id="joker-title">Gegnerfrage</h1>
+      <h2 id="joker-title">Gegnerfrage</h2>
       <p class="muted" id="joker-sub"></p>
       <div id="joker-options" class="stack"></div>
     </section>
@@ -51,20 +58,24 @@
     <section id="view-play" class="view" hidden>
       <div class="progress-row">
         <span id="play-count" class="muted small"></span>
-        <span id="play-category" class="pill"></span>
+        <span id="play-tag" class="tag" hidden>Gegnerfrage · zählt doppelt</span>
       </div>
-      <div class="bar"><div id="play-bar"></div></div>
-      <div id="play-tag" class="tag" hidden>Gegnerfrage · zählt doppelt</div>
+      <div class="bar" id="timer-bar"><div id="play-timer"></div></div>
+      <p id="play-category" class="muted small"></p>
       <h2 id="play-question" class="question"></h2>
+      <p class="muted small" id="estimate-rule" hidden>Wer am nächsten dran ist, bekommt den Punkt. Bei Gleichstand gewinnt, wer schneller war.</p>
       <div id="play-answers" class="stack"></div>
+      <p class="muted small" id="play-hint">Tippe die Antwort an. Die Zeit läuft.</p>
       <button id="play-next" class="primary" hidden>Weiter</button>
     </section>
 
     <section id="view-result" class="view" hidden>
-      <h1>Auswertung</h1>
+      <h2 id="winner"></h2>
       <div id="scoreboard" class="stack"></div>
-      <h2 class="section">Fragen</h2>
-      <div id="review" class="stack"></div>
+      <button id="show-review" class="secondary" type="button">Fragen ansehen</button>
+      <div id="review" class="stack" hidden></div>
+      <p class="muted small" id="result-wait">Der Host startet die Revanche in der Lobby.</p>
+      <button id="result-home" class="secondary" type="button">Zur Startseite</button>
     </section>
 
     <section id="view-error" class="view" hidden>
