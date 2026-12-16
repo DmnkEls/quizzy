@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
@@ -67,20 +68,44 @@ class NetRoomScreen extends ConsumerWidget {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(context, ref);
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(_title(state)),
-          leading: IconButton(
-            tooltip: S.netLeave,
-            icon: const Icon(Icons.close),
-            onPressed: () => _confirmLeave(context, ref),
+      child: _ForegroundWatcher(
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(_title(state)),
+            leading: IconButton(
+              tooltip: S.netLeave,
+              icon: const Icon(Icons.close),
+              onPressed: () => _confirmLeave(context, ref),
+            ),
           ),
-        ),
-        body: SafeArea(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 280),
-            switchInCurve: Curves.easeOutCubic,
-            child: KeyedSubtree(key: ValueKey(state.phase), child: body),
+          body: SafeArea(
+            child: Column(
+              children: [
+                if (state.reconnecting)
+                  Container(
+                    width: double.infinity,
+                    color: AppColors.surfaceHigh,
+                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    child: const Text(
+                      S.netRejoining,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.gold),
+                    ),
+                  ),
+                for (final player in state.overdue)
+                  _OverdueCard(player: player),
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 280),
+                    switchInCurve: Curves.easeOutCubic,
+                    child: KeyedSubtree(
+                      key: ValueKey(state.phase),
+                      child: body,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -193,6 +218,33 @@ class _LobbyView extends ConsumerWidget {
               ),
             ),
           ),
+        if (state.isHost && state.webUrl.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netWebTitle),
+          AppCard(
+            child: Column(
+              children: [
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  child: QrImageView(data: state.webUrl, size: 200),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                SelectableText(
+                  state.webUrl,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  S.netWebHint,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (state.isHost && state.addresses.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(S.netAddressesTitle),
@@ -648,6 +700,89 @@ class _AbortedView extends StatelessWidget {
               label: S.netBackToHome,
               onPressed: () => context.go('/play'),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tells the controller when the app comes back to the foreground, so a
+/// player reconnects at once (phones often cut the connection while locked).
+class _ForegroundWatcher extends ConsumerStatefulWidget {
+  const _ForegroundWatcher({required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<_ForegroundWatcher> createState() => _ForegroundWatcherState();
+}
+
+class _ForegroundWatcherState extends ConsumerState<_ForegroundWatcher> {
+  late final AppLifecycleListener _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    _listener = AppLifecycleListener(
+      onResume: () => ref.read(netControllerProvider.notifier).onAppResumed(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Host only: a player has been offline for longer than the grace time.
+class _OverdueCard extends ConsumerWidget {
+  const _OverdueCard({required this.player});
+
+  final NetOverdue player;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(netControllerProvider.notifier);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        0,
+      ),
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              S.netOverdueTitle(player.name),
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              player.canContinue ? S.netOverdueText : S.netOverdueNoContinue,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.textMuted,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            SecondaryButton(
+              label: S.netWaitLonger,
+              onPressed: () => controller.waitLonger(player.id),
+            ),
+            if (player.canContinue) ...[
+              const SizedBox(height: AppSpacing.sm),
+              PrimaryButton(
+                label: S.netContinueWithout(player.name),
+                onPressed: () => controller.continueWithout(player.id),
+              ),
+            ],
           ],
         ),
       ),

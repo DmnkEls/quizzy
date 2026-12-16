@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Quizzy liest den QR-Code des Hosts, um dem Spiel beizutreten.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Quizzy verbindet die Spieler im lokalen Netzwerk für Duelle und Partys.</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>

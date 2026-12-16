@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1424">
+  <title>Quizzy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark">Q</span><span>Quizzy</span></div>
+    <div id="status" class="status" hidden></div>
+  </header>
+
+  <main>
+    <section id="view-join" class="view">
+      <h1>Mitspielen</h1>
+      <p class="muted">Gib deinen Namen ein. Du brauchst keine App, nur diesen Browser.</p>
+      <form id="join-form" class="card">
+        <label for="name">Dein Name</label>
+        <input id="name" maxlength="20" autocomplete="off" placeholder="z. B. Mia" required>
+        <button type="submit" class="primary">Beitreten</button>
+      </form>
+    </section>
+
+    <section id="view-lobby" class="view" hidden>
+      <h1>Warten auf die Mitspieler</h1>
+      <p class="muted" id="lobby-mode"></p>
+      <ul id="players" class="list"></ul>
+      <p class="muted small">Der Host startet das Spiel, sobald alle bereit sind.</p>
+    </section>
+
+    <section id="view-wait" class="view" hidden>
+      <div class="pulse" aria-hidden="true"></div>
+      <h2 id="wait-text">Bitte warten …</h2>
+      <p class="muted" id="wait-sub"></p>
+    </section>
+
+    <section id="view-choose" class="view" hidden>
+      <h1>Wähle eine Kategorie</h1>
+      <div id="categories" class="grid"></div>
+    </section>
+
+    <section id="view-joker" class="view" hidden>
+      <h1 id="joker-title">Gegnerfrage</h1>
+      <p class="muted" id="joker-sub"></p>
+      <div id="joker-options" class="stack"></div>
+    </section>
+
+    <section id="view-play" class="view" hidden>
+      <div class="progress-row">
+        <span id="play-count" class="muted small"></span>
+        <span id="play-category" class="pill"></span>
+      </div>
+      <div class="bar"><div id="play-bar"></div></div>
+      <div id="play-tag" class="tag" hidden>Gegnerfrage · zählt doppelt</div>
+      <h2 id="play-question" class="question"></h2>
+      <div id="play-answers" class="stack"></div>
+      <button id="play-next" class="primary" hidden>Weiter</button>
+    </section>
+
+    <section id="view-result" class="view" hidden>
+      <h1>Auswertung</h1>
+      <div id="scoreboard" class="stack"></div>
+      <h2 class="section">Fragen</h2>
+      <div id="review" class="stack"></div>
+    </section>
+
+    <section id="view-error" class="view" hidden>
+      <h1 id="error-title">Das Spiel ist beendet</h1>
+      <p id="error-text" class="muted"></p>
+      <button id="error-again" class="primary" type="button">Neu starten</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

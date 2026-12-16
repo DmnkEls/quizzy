@@ -302,6 +302,35 @@ abstract final class S {
   static const String netErrorConnect =
       'Keine Verbindung. Prüfe Adresse, WLAN und Hotspot.';
   static const String netErrorLost = 'Die Verbindung wurde unterbrochen.';
+  static const String netRejoining = 'Verbindung unterbrochen. Verbinde neu …';
+  static const String netWebTitle = 'Browser-Beitritt (z. B. iPhone)';
+  static const String netWebHint =
+      'Die anderen scannen den Code mit der Kamera-App und öffnen den Link in Safari. Dafür brauchen sie keine App.';
+  static const String netFoundTitle = 'Spiele in deinem Netz';
+  static const String netScanTitle = 'Code scannen';
+  static const String netErrorHostLeft = 'Der Host hat das Spiel beendet.';
+  static const String netErrorResume =
+      'Das gespeicherte Spiel konnte nicht geladen werden.';
+  static String netOverdueTitle(String name) => 'Keine Verbindung zu $name';
+  static const String netOverdueText =
+      'Seit 2 Minuten keine Verbindung. Du kannst weiter warten oder ohne diesen Spieler weitermachen.';
+  static const String netOverdueNoContinue =
+      'Ohne diesen Spieler sind es zu wenige. Warte weiter oder beende das Spiel.';
+  static const String netWaitLonger = 'Weiter warten';
+  static String netContinueWithout(String name) => 'Ohne $name weiter';
+  static const String netResumeTitle = 'Laufendes Spiel';
+  static String netResumeText(String mode, String players) =>
+      '$mode mit $players wurde unterbrochen. Die anderen verbinden sich automatisch wieder.';
+  static const String netResume = 'Spiel fortsetzen';
+  static const String netResumeDiscard = 'Verwerfen';
+  static const String netScanHint =
+      'Richte die Kamera auf den QR-Code des Hosts. Der Beitritt startet danach automatisch.';
+  static const String netScanButton = 'QR-Code scannen';
+  static const String netScanInvalid = 'Das ist kein Quizzy-Code.';
+  static const String netFoundEmpty =
+      'Noch keine Spiele gefunden. Warte kurz oder gib die Adresse unten ein.';
+  static String netFoundPlayers(int count, int max) =>
+      '$count von $max Spielern';
   static const String netErrorRunning = 'Das Spiel läuft schon.';
   static const String netErrorFull = 'Der Raum ist voll.';
   static const String netErrorNoCategory =
