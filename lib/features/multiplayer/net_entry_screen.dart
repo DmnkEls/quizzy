@@ -9,6 +9,7 @@ import '../../core/widgets/app_card.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/section_header.dart';
 import 'multiplayer_controller.dart';
+import 'qr_scan_screen.dart';
 import 'transport/discovery.dart';
 import 'transport/lan_transport.dart';
 
@@ -54,6 +55,13 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
     if (!mounted) return;
     setState(() => _busy = false);
     _openRoom();
+  }
+
+  Future<void> _scan() async {
+    final host = await Navigator.of(context)
+        .push<String>(MaterialPageRoute(builder: (_) => const QrScanScreen()));
+    if (!mounted || host == null) return;
+    await _joinAt(host, lanDefaultPort);
   }
 
   Future<void> _join() async {
@@ -164,6 +172,12 @@ class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                PrimaryButton(
+                  label: S.netScanButton,
+                  icon: Icons.qr_code_scanner,
+                  onPressed: _busy ? null : _scan,
+                ),
+                const SizedBox(height: AppSpacing.md),
                 TextField(
                   controller: _address,
                   keyboardType: TextInputType.number,

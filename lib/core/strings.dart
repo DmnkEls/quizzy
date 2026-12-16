@@ -307,6 +307,11 @@ abstract final class S {
   static const String netWebHint =
       'Die anderen scannen den Code mit der Kamera-App und öffnen den Link in Safari. Dafür brauchen sie keine App.';
   static const String netFoundTitle = 'Spiele in deinem Netz';
+  static const String netScanTitle = 'Code scannen';
+  static const String netScanHint =
+      'Richte die Kamera auf den QR-Code des Hosts. Der Beitritt startet danach automatisch.';
+  static const String netScanButton = 'QR-Code scannen';
+  static const String netScanInvalid = 'Das ist kein Quizzy-Code.';
   static const String netFoundEmpty =
       'Noch keine Spiele gefunden. Warte kurz oder gib die Adresse unten ein.';
   static String netFoundPlayers(int count, int max) =>
