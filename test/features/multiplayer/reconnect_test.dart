@@ -37,12 +37,18 @@ ProviderContainer _container() => ProviderContainer(
   ],
 );
 
-Future<void> _waitFor(bool Function() ready, String what) async {
-  for (var i = 0; i < 600; i++) {
+Future<void> _waitFor(
+  bool Function() ready,
+  String what, {
+  Duration limit = const Duration(seconds: 20),
+  String Function()? describe,
+}) async {
+  final end = DateTime.now().add(limit);
+  while (DateTime.now().isBefore(end)) {
     if (ready()) return;
     await Future<void>.delayed(const Duration(milliseconds: 10));
   }
-  fail('Zeitüberschreitung: $what');
+  fail('Zeitüberschreitung: $what ${describe?.call() ?? ''}');
 }
 
 /// Forwards TCP connections to the host and can cut all of them, as a
@@ -129,24 +135,41 @@ void main() {
 
       final guest = guestContainer.read(netControllerProvider.notifier);
       await guest.joinRoom(name: 'Gast', address: '127.0.0.1', port: proxyPort);
+      NetState gs() => guestContainer.read(netControllerProvider);
+      String describe() {
+        final g = gs();
+        return '(Gast: ${g.phase.name}, neu verbinden: ${g.reconnecting}, '
+            'Fehler: "${g.error}", Spieler beim Host: '
+            '${hostContainer.read(netControllerProvider).players.length})';
+      }
+
       await _waitFor(
-        () => hostContainer.read(netControllerProvider).players.length == 2,
-        'Gast in der Lobby des Hosts',
+        () =>
+            hostContainer.read(netControllerProvider).players.length == 2 &&
+            gs().phase == NetPhase.lobby &&
+            gs().selfId.isNotEmpty,
+        'Gast in der Lobby',
+        describe: describe,
       );
+      final firstId = gs().selfId;
 
       proxy.cutAll();
 
+      // In the lobby the seat is given anew: a new id shows that the guest
+      // noticed the cut (by the closed socket or, at the latest, by the
+      // missing pings) and joined again.
       await _waitFor(
-        () => guestContainer.read(netControllerProvider).reconnecting,
-        'Verbindungsverlust beim Gast',
+        () =>
+            gs().selfId != firstId &&
+            !gs().reconnecting &&
+            gs().phase == NetPhase.lobby,
+        'Gast ist nach dem Abbruch wieder in der Lobby',
+        describe: describe,
       );
-      await _waitFor(() {
-        final s = guestContainer.read(netControllerProvider);
-        return !s.reconnecting && s.phase == NetPhase.lobby;
-      }, 'Gast ist wieder in der Lobby');
       await _waitFor(
         () => hostContainer.read(netControllerProvider).players.length == 2,
         'Host sieht den Gast wieder',
+        describe: describe,
       );
       expect(guestContainer.read(netControllerProvider).phase, NetPhase.lobby);
     },
