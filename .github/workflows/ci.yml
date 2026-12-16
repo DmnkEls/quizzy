@@ -3,7 +3,10 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['*']
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -11,19 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Format, analyze and unit tests. Runs in parallel with the APK build,
+  # so a failing check shows up after about 2 minutes instead of waiting
+  # for the release build.
+  checks:
     # GitHub-hosted by default (free for public repos). Repository variable
     # CI_RUNS_ON switches to another runner, e.g. '["self-hosted","Linux"]'.
     # Never use a self-hosted runner while the repo is public: pull requests
     # from forks could run code on it.
     runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -36,8 +38,36 @@ jobs:
         run: flutter analyze
       - name: Test
         run: flutter test
-      # Release build for arm64 only (Pixel 7 Pro and other 64-bit Android
-      # phones). Keeps the APK small.
+
+  # Release APK for arm64 only (Pixel 7 Pro and other 64-bit Android
+  # phones). Slow (about 5 minutes), so it only runs for tags, published
+  # releases and manual starts. Normal pushes and pull requests skip it.
+  apk:
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      # Gradle downloads and compile caches. Without this every run loads
+      # the Gradle distribution and all Android dependencies again.
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle*', 'android/gradle.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
       - name: Build release APK
         run: flutter build apk --release --target-platform android-arm64
       - name: Collect APK
