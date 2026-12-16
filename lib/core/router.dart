@@ -63,6 +63,7 @@ final GoRouter appRouter = GoRouter(
       path: '/play/net',
       builder: (context, state) => NetEntryScreen(
         mode: NetMode.parse(state.uri.queryParameters['mode']),
+        rule: NetRule.parse(state.uri.queryParameters['rule']),
       ),
     ),
     GoRoute(

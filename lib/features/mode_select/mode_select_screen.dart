@@ -79,6 +79,20 @@ class RuleSelectScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.md),
+          if (players == 'party') ...[
+            _ModeCard(
+              title: S.ruleTournament,
+              subtitle: S.ruleTournamentSub,
+              onTap: () => context.push('/play/net?mode=party&rule=tournament'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _ModeCard(
+              title: S.ruleTeam,
+              subtitle: S.ruleTeamSub,
+              onTap: () => context.push('/play/net?mode=party&rule=team'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
           _ModeCard(
             title: S.modeBlitz,
             subtitle: S.ruleBlitzSub,
