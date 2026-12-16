@@ -13,14 +13,16 @@ SPRACHE: Deutsch
 REGELN:
 - Verwende genau die oben genannten Kategorien mit exakt diesen Namen. Wurden keine genannt, wähle passende Kategorien selbst (2 bis 6).
 - Jede Kategorie hat ein eigenes Thema. Keine Frage darf in zwei Kategorien vorkommen, und keine Frage darf sich inhaltlich wiederholen.
-- Jede Frage hat genau 1 richtige und genau 3 falsche Antworten.
-- Falsche Antworten müssen plausibel sein, gleicher Typ und ähnliche Länge wie die richtige.
-- Antworten höchstens 60 Zeichen, Fragen höchstens 200 Zeichen, jeweils in einer einzigen Zeile ohne Zeilenumbruch.
-- Keine Fragen, deren Antwort sich schnell ändert (aktuelle Rekorde, Amtsinhaber usw.), außer mit Jahresangabe.
-- Nur Fakten, bei denen du dir sicher bist. Keine doppelten Fragen.
-- "difficulty": 1 = leicht, 2 = mittel, 3 = schwer.
+- Nur gesicherte Fakten, bei denen du dir sicher bist. Im Zweifel eine andere Frage wählen.
+- Keine Fragen zu Dingen, die sich schnell ändern (Rekorde, Amtsinhaber, aktuelle Zahlen, Rankings), außer mit eindeutiger Jahresangabe.
+- Jede Frage hat genau eine richtige Antwort. Die Frage muss so eindeutig formuliert sein, dass nur diese Antwort stimmt. Wenn mehrere Antworten passen könnten, wähle eine andere Frage.
+- Die richtige Antwort verrät die Frage nicht und umschreibt sie nicht. Vermeide Antworten wie „Der Kontinent“, „Die Stadt“ oder „Das Gleiche“. Nenne stattdessen den konkreten Namen, Begriff, die Zahl oder das Jahr.
+- Antworten kurz halten: am besten ein Name, ein Wort, eine Zahl oder ein kurzer Begriff, höchstens 60 Zeichen.
+- Falsche Antworten sind plausibel (gleiche Art, ähnliche Länge) und eindeutig falsch. Keine falsche Antwort darf ebenfalls richtig sein oder der richtigen Antwort gleichen.
+- Fragen und Antworten jeweils in einer einzigen Zeile. Fragen höchstens 200 Zeichen.
+- "explanation" ist ein kurzer Satz mit einem belegbaren Hintergrund.
+- "difficulty": 1 = leicht, 2 = mittel, 3 = schwer. Die Verteilung steht bei SCHWIERIGKEIT.
 - "icon" ist genau einer dieser Werte: quiz, public, history_edu, science, sports_soccer, movie, music_note, menu_book, palette, pets, restaurant, computer, flag, calculate, theater_comedy, star
-- "explanation" ist ein kurzer Satz mit Hintergrundinfo (optional, aber erwünscht).
 
 AUSGABE:
 Gib AUSSCHLIESSLICH gültiges JSON aus, ohne Erklärtext davor oder danach, ohne Kommentare, in genau dieser Struktur.
@@ -73,5 +75,16 @@ String buildSetPrompt({
       .replaceAll('{{THEMA}}', topic.trim())
       .replaceAll('{{KATEGORIEN}}', list)
       .replaceAll('{{FRAGEN}}', '$questionsPerCategory')
-      .replaceAll('{{SCHWIERIGKEIT}}', difficulty);
+      .replaceAll('{{SCHWIERIGKEIT}}', _difficultyText(difficulty));
+}
+
+/// Difficulty label plus the difficulty values the AI should use.
+String _difficultyText(String difficulty) {
+  return switch (difficulty) {
+    'leicht' => 'leicht (alle Fragen difficulty 1)',
+    'schwer' => 'schwer (alle Fragen difficulty 3)',
+    'gemischt' =>
+      'gemischt (etwa ein Drittel difficulty 1, ein Drittel 2, ein Drittel 3)',
+    _ => difficulty,
+  };
 }
