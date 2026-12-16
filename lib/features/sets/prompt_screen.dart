@@ -156,8 +156,8 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
             Slider(
               value: _questions,
               min: 5,
-              max: 30,
-              divisions: 25,
+              max: 50,
+              divisions: 45,
               activeColor: AppColors.gold,
               onChanged: (v) => setState(() => _questions = v),
             ),

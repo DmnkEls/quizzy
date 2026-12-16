@@ -498,7 +498,7 @@ Format je Task: **Ziel · Dateien · Umsetzung · Akzeptanzkriterien (AK)**. Tas
 ### Schritt 3 – Eigene Sets
 
 **3.1 Prompt-Screen**
-- Umsetzung: Kleines Formular (Thema, Anzahl Kategorien 1–8, Fragen je Kategorie 5–30, Schwierigkeit) → setzt Platzhalter im Prompt (Abschnitt 8); „Prompt kopieren“ (Zwischenablage + Snackbar); 3-Schritte-Anleitung („1. Kopieren 2. In ChatGPT/Claude/Gemini einfügen 3. Antwort kopieren und hier einfügen“).
+- Umsetzung: Kleines Formular (Thema, Anzahl Kategorien 1–8, Fragen je Kategorie 5–50, Schwierigkeit) → setzt Platzhalter im Prompt (Abschnitt 8); „Prompt kopieren“ (Zwischenablage + Snackbar); 3-Schritte-Anleitung („1. Kopieren 2. In ChatGPT/Claude/Gemini einfügen 3. Antwort kopieren und hier einfügen“).
 - AK: Kopierter Text enthält ausgefüllte Werte; Widget-Test.
 
 **3.2 Import-Screen**
