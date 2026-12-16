@@ -13203,11 +13203,11 @@
         },
         {
           "type": "estimate",
-          "question": "Wie viele Brandenburgische Konzerte schrieb Johann Sebastian Bach?",
-          "answer": 6,
-          "unit": "Konzerte",
-          "explanation": "Die Brandenburgischen Konzerte sind sechs Konzerte, 1721 gewidmet.",
-          "difficulty": 2
+          "question": "Wie viele Sinfonien schrieb Ludwig van Beethoven?",
+          "answer": 9,
+          "unit": "Sinfonien",
+          "explanation": "Beethoven komponierte neun Sinfonien.",
+          "difficulty": 1
         },
         {
           "type": "estimate",
@@ -33766,11 +33766,11 @@
         },
         {
           "type": "estimate",
-          "question": "Wie viele Liter Blut hat ein erwachsener Mensch ungefähr?",
-          "answer": 5,
-          "unit": "Liter",
-          "explanation": "Ein Erwachsener hat rund 5 Liter Blut.",
-          "difficulty": 2
+          "question": "Wie viele Kilokalorien hat ein Gramm Kohlenhydrate?",
+          "answer": 4,
+          "unit": "kcal",
+          "explanation": "Kohlenhydrate liefern rund 4 kcal pro Gramm.",
+          "difficulty": 1
         },
         {
           "type": "estimate",
