@@ -174,7 +174,7 @@ class _ModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final muted = AppColors.textMuted;
+    const muted = AppColors.textMuted;
 
     return Card(
       child: InkWell(
