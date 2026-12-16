@@ -106,8 +106,11 @@ class RuleSelectScreen extends StatelessWidget {
             icon: const Icon(Icons.bolt_outlined),
             title: S.modeBlitz,
             subtitle: S.ruleBlitzSub,
-            enabled: !_networked,
-            onTap: () => context.push(_soloRoute(RunRule.blitz)),
+            onTap: () => context.push(
+              _networked
+                  ? '/play/net?mode=$players&rule=blitz'
+                  : _soloRoute(RunRule.blitz),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeCard(
