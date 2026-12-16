@@ -66,18 +66,17 @@ class SetImporter {
   }
 
   static String _entityText(String entity) {
-    final code = switch (entity) {
-      'quot' => 34,
-      'apos' => 39,
-      'lt' => 60,
-      'gt' => 62,
-      'amp' => 38,
-      _ when entity.startsWith('#x') => int.parse(
-        entity.substring(2),
-        radix: 16,
-      ),
-      _ => int.parse(entity.substring(1)),
-    };
+    const named = {'quot': 34, 'apos': 39, 'lt': 60, 'gt': 62, 'amp': 38};
+    final int? code;
+    if (named.containsKey(entity)) {
+      code = named[entity];
+    } else if (entity.startsWith('#x')) {
+      code = int.tryParse(entity.substring(2), radix: 16);
+    } else {
+      code = int.tryParse(entity.substring(1));
+    }
+    // Numbers outside Unicode are left as they are instead of crashing.
+    if (code == null || code > 0x10FFFF) return '&$entity;';
     if (code == 34) return r'\"';
     if (code == 92) return r'\\';
     return String.fromCharCode(code);
