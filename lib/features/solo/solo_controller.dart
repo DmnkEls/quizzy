@@ -37,6 +37,9 @@ class SoloSession {
   /// Name of the player who is about to start (after a handover).
   String get nextName => names[runs.length];
 
+  /// Name of the player whose run is on screen right now.
+  String get currentName => names[runs.length - 1];
+
   SoloSession copyWith({List<SoloState>? runs}) => SoloSession(
     rule: rule,
     names: names,

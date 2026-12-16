@@ -79,3 +79,28 @@ jobs:
         with:
           name: quizzy-arm64-apk
           path: apk-out/
+
+  # Separate job: the APK build above is not affected by this check.
+  coverage:
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Test with coverage
+        run: flutter test --coverage
+      - name: Line coverage must be at least 80 %
+        run: |
+          awk -F: '
+            /^LF:/ { lf += $2 }
+            /^LH:/ { lh += $2 }
+            END {
+              if (lf == 0) { print "Keine Zeilen gemessen"; exit 1 }
+              pct = lh * 100 / lf
+              printf "Zeilenabdeckung: %.1f %% (%d von %d)\n", pct, lh, lf
+              if (pct < 80) { print "Unter 80 %"; exit 1 }
+            }' coverage/lcov.info
