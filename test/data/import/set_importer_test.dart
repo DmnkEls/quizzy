@@ -60,4 +60,23 @@ void main() {
     // Gültiges JSON mit echtem Backslash bleibt unverändert.
     expect(SetImporter.repairPastedJson(r'"a\\nb"'), r'"a\\nb"');
   });
+
+  test('C# und C++ zählen als verschiedene Antworten', () {
+    const json = '''
+{"format":"quizzy-set","version":1,"name":"Code","categories":[
+{"name":"Sprachen","icon":"computer","questions":[
+{"question":"Welche Sprache wurde 1995 veröffentlicht?","correct":"Java","wrong":["C#","Python","C++"]},
+{"question":"Q2?","correct":"A2","wrong":["B2","C2","D2"]},
+{"question":"Q3?","correct":"A3","wrong":["B3","C3","D3"]},
+{"question":"Q4?","correct":"A4","wrong":["B4","C4","D4"]},
+{"question":"Q5?","correct":"A5","wrong":["B5","C5","D5"]}
+]}]}''';
+    final result = const SetImporter().parse(
+      json,
+      id: 'x',
+      createdAt: DateTime(2026),
+    );
+    expect(result.errors, isEmpty);
+    expect(result.set!.categories.single.questions, hasLength(5));
+  });
 }
