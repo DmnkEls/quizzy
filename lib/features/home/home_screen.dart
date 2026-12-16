@@ -49,16 +49,19 @@ class HomeScreen extends StatelessWidget {
               const Spacer(),
               PrimaryButton(
                 label: S.homePlay,
+                icon: Icons.play_arrow,
                 onPressed: () => context.push('/play'),
               ),
               const SizedBox(height: AppSpacing.md - 4),
               SecondaryButton(
                 label: S.homeSets,
+                icon: Icons.layers_outlined,
                 onPressed: () => context.push('/sets'),
               ),
               const SizedBox(height: AppSpacing.md - 4),
               SecondaryButton(
                 label: S.homeHistory,
+                icon: Icons.history,
                 onPressed: () => context.push('/history'),
               ),
             ],
