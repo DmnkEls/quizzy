@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -115,12 +116,21 @@ void main() {
 
     await _answer(host, 2);
     await _answer(guest, 1);
-    // Saving runs in the background.
-    await _waitFor(
-      () => File('${hostDir.path}/net/running_match.json').existsSync(),
-      'Spielstand gespeichert',
-    );
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    // Saving runs in the background: wait until the file shows every answer,
+    // not just that some earlier save exists.
+    final file = File('${hostDir.path}/net/running_match.json');
+    bool savedAllAnswers() {
+      if (!file.existsSync()) return false;
+      final raw = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final answered = (raw['room'] as Map)['answered'] as Map;
+      final counts = {
+        for (final e in answered.entries) e.key: (e.value as List).length,
+      };
+      return counts.values.any((n) => n == 2) &&
+          counts.values.any((n) => n == 1);
+    }
+
+    await _waitFor(savedAllAnswers, 'Spielstand mit allen Antworten');
 
     // The host app is closed without leaving the match.
     host.dispose();
