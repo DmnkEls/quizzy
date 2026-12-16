@@ -2,6 +2,11 @@
 
 Stand: 11.12.2026 · Ziel: spielbarer Prototyp für iOS + Android (noch kein Store-Release)
 
+**Status (14.12.2026):**
+- Schritt 1 (Grundgerüst), Schritt 2 (Lokaler Modus), Schritt 3 (Eigene Sets): umgesetzt in [PR #1](https://github.com/DmnkEls/quizzy/pull/1), noch offen und nicht gemerged.
+- Schritt 4 (Duell & Party offline): offen. Umsetzung über Browser-Beitritt bzw. lokales Netzwerk, siehe Abschnitt 13.
+- Die Planungsaufgabe ist damit abgeschlossen. Dieses Dokument bleibt die Referenz für die Umsetzung.
+
 Dieses Dokument ist die **einzige Quelle der Wahrheit** für die Umsetzung. Jede Aufgabe (Task) in Abschnitt 9 ist so geschnitten, dass sie isoliert umgesetzt werden kann: Wer einen Task bearbeitet, liest Abschnitte 1–8 als Kontext und dann nur den eigenen Task.
 
 ---
