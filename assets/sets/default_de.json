@@ -2,7 +2,7 @@
   "format": "quizzy-set",
   "version": 1,
   "name": "Standard",
-  "description": "20 Kategorien mit 2878 Fragen von leicht bis schwer.",
+  "description": "20 Kategorien mit 3002 Fragen von leicht bis schwer.",
   "language": "de",
   "categories": [
     {
@@ -2439,6 +2439,138 @@
           ],
           "explanation": "Der Bosporus verbindet Schwarzes Meer und Marmarameer.",
           "difficulty": 2
+        },
+        {
+          "question": "Welches Gebirge liegt zwischen Europa und Asien?",
+          "correct": "Ural",
+          "wrong": [
+            "Kaukasus",
+            "Karpaten",
+            "Pamir"
+          ],
+          "explanation": "Der Ural gilt als Grenze zwischen Europa und Asien.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Fluss ist der längste Fluss Südamerikas?",
+          "correct": "Amazonas",
+          "wrong": [
+            "Orinoco",
+            "Paraná",
+            "Magdalena"
+          ],
+          "explanation": "Der Amazonas ist der wasserreichste Fluss der Welt.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Wüste liegt im Norden Afrikas?",
+          "correct": "Sahara",
+          "wrong": [
+            "Kalahari",
+            "Namib",
+            "Gobi"
+          ],
+          "explanation": "Die Sahara ist die größte heiße Wüste der Welt.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Stadt ist die Hauptstadt von Island?",
+          "correct": "Reykjavík",
+          "wrong": [
+            "Oslo",
+            "Helsinki",
+            "Tórshavn"
+          ],
+          "explanation": "Reykjavík ist die Hauptstadt Islands.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Staat liegt zwischen Argentinien und Bolivien?",
+          "correct": "Paraguay",
+          "wrong": [
+            "Uruguay",
+            "Chile",
+            "Peru"
+          ],
+          "explanation": "Paraguay grenzt an Argentinien und Bolivien.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welcher Kontinent hat die meisten Länder?",
+          "correct": "Afrika",
+          "wrong": [
+            "Asien",
+            "Europa",
+            "Südamerika"
+          ],
+          "explanation": "Afrika hat die meisten souveränen Staaten.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Berg ist der höchste Vulkan Europas?",
+          "correct": "Ätna",
+          "wrong": [
+            "Vesuv",
+            "Stromboli",
+            "Hekla"
+          ],
+          "explanation": "Der Ätna auf Sizilien ist der höchste aktive Vulkan Europas.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Land hat die Hauptstadt Dublin?",
+          "correct": "Irland",
+          "wrong": [
+            "Schottland",
+            "Wales",
+            "Island"
+          ],
+          "explanation": "Dublin ist die Hauptstadt der Republik Irland.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Land hat die Hauptstadt Tallinn?",
+          "correct": "Estland",
+          "wrong": [
+            "Lettland",
+            "Litauen",
+            "Finnland"
+          ],
+          "explanation": "Tallinn ist die Hauptstadt Estlands.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Land hat die Hauptstadt Sofia?",
+          "correct": "Bulgarien",
+          "wrong": [
+            "Rumänien",
+            "Serbien",
+            "Mazedonien"
+          ],
+          "explanation": "Sofia ist die Hauptstadt Bulgariens.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Land hat die Hauptstadt Kigali?",
+          "correct": "Ruanda",
+          "wrong": [
+            "Burundi",
+            "Uganda",
+            "Kongo"
+          ],
+          "explanation": "Kigali ist die Hauptstadt Ruandas.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Stadt liegt am Ufer des Bodensees und ist die größte am See?",
+          "correct": "Konstanz",
+          "wrong": [
+            "Friedrichshafen",
+            "Lindau",
+            "Bregenz"
+          ],
+          "explanation": "Konstanz liegt am Ende des Bodensees.",
+          "difficulty": 3
         }
       ]
     },
@@ -4535,6 +4667,83 @@
           ],
           "explanation": "Der Krieg wurde zwischen Frankreich und den Habsburgern geführt.",
           "difficulty": 3
+        },
+        {
+          "question": "Wer gründete die Stadt Konstantinopel als neue Hauptstadt des Römischen Reiches?",
+          "correct": "Konstantin der Große",
+          "wrong": [
+            "Diokletian",
+            "Theodosius",
+            "Justinian"
+          ],
+          "explanation": "Konstantin verlegte 330 die Hauptstadt.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Herrscher ließ die Chinesische Mauer im Wesentlichen bauen?",
+          "correct": "Qin Shi Huangdi",
+          "wrong": [
+            "Dschingis Khan",
+            "Kublai Khan",
+            "Kaiser Wu"
+          ],
+          "explanation": "Qin Shi Huangdi vereinte China und ließ Mauerabschnitte verbinden.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wer war der erste Herrscher des Mongolenreiches, der Großkhan wurde?",
+          "correct": "Dschingis Khan",
+          "wrong": [
+            "Kublai Khan",
+            "Ögedei",
+            "Batu Khan"
+          ],
+          "explanation": "Dschingis Khan vereinte die mongolischen Stämme.",
+          "difficulty": 1
+        },
+        {
+          "question": "In welchem Jahr endete der Westfälische Friede den Dreißigjährigen Krieg?",
+          "correct": "1648",
+          "wrong": [
+            "1618",
+            "1555",
+            "1700"
+          ],
+          "explanation": "Der Westfälische Frieden wurde 1648 geschlossen.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer war der erste König von Frankreich aus der Dynastie der Kapetinger?",
+          "correct": "Hugo Capet",
+          "wrong": [
+            "Karl der Große",
+            "Ludwig der Heilige",
+            "Philipp II."
+          ],
+          "explanation": "Hugo Capet gründete die Dynastie 987.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welcher Vertrag beendete den Krimkrieg 1856?",
+          "correct": "Pariser Frieden",
+          "wrong": [
+            "Westfälischer Frieden",
+            "Frieden von Tilsit",
+            "Frieden von Nystad"
+          ],
+          "explanation": "Der Pariser Frieden beendete 1856 den Krimkrieg.",
+          "difficulty": 3
+        },
+        {
+          "question": "In welchem Jahr endete der Krieg zwischen Preußen und Österreich mit dem Frieden von Prag?",
+          "correct": "1866",
+          "wrong": [
+            "1864",
+            "1871",
+            "1850"
+          ],
+          "explanation": "Der Friede von Prag beendete 1866 den Deutschen Krieg.",
+          "difficulty": 3
         }
       ]
     },
@@ -6587,6 +6796,116 @@
           ],
           "explanation": "Neutronen sind elektrisch neutral.",
           "difficulty": 1
+        },
+        {
+          "question": "Welches Organ bildet im menschlichen Körper die roten Blutkörperchen?",
+          "correct": "Knochenmark",
+          "wrong": [
+            "Leber",
+            "Niere",
+            "Milz"
+          ],
+          "explanation": "Im roten Knochenmark entstehen die roten Blutkörperchen.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Element ist das häufigste Element in der Erdkruste?",
+          "correct": "Sauerstoff",
+          "wrong": [
+            "Silizium",
+            "Eisen",
+            "Aluminium"
+          ],
+          "explanation": "Sauerstoff ist das häufigste Element der Erdkruste.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Einheit misst die Helligkeit einer Lichtquelle?",
+          "correct": "Candela",
+          "wrong": [
+            "Lux",
+            "Lumen",
+            "Watt"
+          ],
+          "explanation": "Die Candela ist die SI-Einheit der Lichtstärke.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Gas macht den größten Teil der Atemluft aus?",
+          "correct": "Stickstoff",
+          "wrong": [
+            "Sauerstoff",
+            "Argon",
+            "Kohlendioxid"
+          ],
+          "explanation": "Stickstoff macht rund 78 Prozent der Luft aus.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Wissenschaft beschäftigt sich mit der Erforschung von Gesteinen?",
+          "correct": "Geologie",
+          "wrong": [
+            "Biologie",
+            "Meteorologie",
+            "Ozeanographie"
+          ],
+          "explanation": "Die Geologie untersucht den Aufbau der Erde.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Wissenschaftler beschrieb die Gesetze des Pendels und der Fallbewegung?",
+          "correct": "Galileo Galilei",
+          "wrong": [
+            "Johannes Kepler",
+            "Tycho Brahe",
+            "Nikolaus Kopernikus"
+          ],
+          "explanation": "Galilei untersuchte die Bewegung von Körpern.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wie heißt die Lehre von den Lebewesen und ihren Bauplänen?",
+          "correct": "Biologie",
+          "wrong": [
+            "Chemie",
+            "Physik",
+            "Geologie"
+          ],
+          "explanation": "Die Biologie erforscht Lebewesen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Organ enthält Nephrone?",
+          "correct": "Niere",
+          "wrong": [
+            "Leber",
+            "Lunge",
+            "Milz"
+          ],
+          "explanation": "Die Nephrone sind die Funktionseinheiten der Niere.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welche Zelle ist die kleinste Einheit des Lebens?",
+          "correct": "Zelle",
+          "wrong": [
+            "Molekül",
+            "Gewebe",
+            "Organ"
+          ],
+          "explanation": "Zellen sind die Grundbausteine der Lebewesen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Stoff bildet die Grundlage der DNA-Doppelhelix?",
+          "correct": "Nukleotide",
+          "wrong": [
+            "Aminosäuren",
+            "Fettsäuren",
+            "Zucker"
+          ],
+          "explanation": "Die DNA besteht aus Nukleotiden.",
+          "difficulty": 3
         }
       ]
     },
@@ -8309,6 +8628,61 @@
           ],
           "explanation": "Die Sommerspiele 2008 fanden in Peking statt.",
           "difficulty": 2
+        },
+        {
+          "question": "Welche Sportart wird mit einem Stock und einem Ball im Freien gespielt, wobei man Tore im Netz erzielt?",
+          "correct": "Lacrosse",
+          "wrong": [
+            "Rugby",
+            "Polo",
+            "Baseball"
+          ],
+          "explanation": "Lacrosse wird mit einem Netzschläger gespielt.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wie viele Spieler stehen im Baseball pro Team auf dem Feld?",
+          "correct": "9",
+          "wrong": [
+            "7",
+            "11",
+            "6"
+          ],
+          "explanation": "Ein Baseballteam hat neun Spieler auf dem Feld.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wie viele Sätze gewinnt man im Tennis, um ein Match im Dreisatz zu gewinnen?",
+          "correct": "2",
+          "wrong": [
+            "3",
+            "4",
+            "1"
+          ],
+          "explanation": "Im Dreisatz-Modus muss man zwei von drei Sätzen gewinnen.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wie heißt der höchste Preis im Motorsport bei der Rallye Dakar?",
+          "correct": "Gesamtsieg",
+          "wrong": [
+            "Dakar-Pokal",
+            "Goldene Flagge",
+            "Wüstenkrone"
+          ],
+          "explanation": "Der Gesamtsieg ist die höchste Wertung.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welche Sportart wird im Wasser mit einem Ball und einem Tor gespielt?",
+          "correct": "Wasserball",
+          "wrong": [
+            "Synchronschwimmen",
+            "Kanupolo",
+            "Rudern"
+          ],
+          "explanation": "Wasserball wird im Becken gespielt.",
+          "difficulty": 1
         }
       ]
     },
@@ -9799,6 +10173,61 @@
             "Jack Ryan"
           ],
           "explanation": "Indiana Jones ist der Archäologe in den Filmen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wer führte Regie beim Film „Casablanca“?",
+          "correct": "Michael Curtiz",
+          "wrong": [
+            "Frank Capra",
+            "Billy Wilder",
+            "Alfred Hitchcock"
+          ],
+          "explanation": "Der Film erschien 1942.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wer spielte in „Der Pate“ die Hauptrolle des Michael Corleone?",
+          "correct": "Al Pacino",
+          "wrong": [
+            "Robert De Niro",
+            "James Caan",
+            "Marlon Brando"
+          ],
+          "explanation": "Al Pacino spielt Michael Corleone.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Film mit Tom Hanks spielt auf einer einsamen Insel und handelt von einem Ball namens Wilson?",
+          "correct": "Cast Away",
+          "wrong": [
+            "Apollo 13",
+            "Philadelphia",
+            "Big"
+          ],
+          "explanation": "Cast Away erschien 2000.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Regisseur drehte „Die Vögel“?",
+          "correct": "Alfred Hitchcock",
+          "wrong": [
+            "Stanley Kubrick",
+            "Orson Welles",
+            "Fritz Lang"
+          ],
+          "explanation": "Hitchcock drehte den Film 1963.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Film zeigt den Aufstieg des Hobbits Bilbo?",
+          "correct": "Der Hobbit",
+          "wrong": [
+            "Eragon",
+            "Narnia",
+            "Die Chroniken von Prydain"
+          ],
+          "explanation": "Bilbo Beutlin ist die Hauptfigur des Hobbits.",
           "difficulty": 1
         }
       ]
@@ -11775,6 +12204,28 @@
           ],
           "explanation": "Thriller erschien 1982.",
           "difficulty": 1
+        },
+        {
+          "question": "Welcher Komponist schrieb die „Ode an die Freude“ als Chorsatz?",
+          "correct": "Ludwig van Beethoven",
+          "wrong": [
+            "Franz Schubert",
+            "Johannes Brahms",
+            "Robert Schumann"
+          ],
+          "explanation": "Die Ode an die Freude ist der Schlusssatz der Neunten Sinfonie.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Komponist schrieb die Oper „Lohengrin“?",
+          "correct": "Richard Wagner",
+          "wrong": [
+            "Giuseppe Verdi",
+            "Carl Maria von Weber",
+            "Richard Strauss"
+          ],
+          "explanation": "Lohengrin wurde 1850 in Weimar uraufgeführt.",
+          "difficulty": 2
         }
       ]
     },
@@ -15483,6 +15934,105 @@
           ],
           "explanation": "Transistoren sind die Grundbausteine elektronischer Schaltungen.",
           "difficulty": 2
+        },
+        {
+          "question": "Welches Unternehmen entwickelte das Betriebssystem Windows?",
+          "correct": "Microsoft",
+          "wrong": [
+            "Apple",
+            "IBM",
+            "Google"
+          ],
+          "explanation": "Microsoft entwickelt Windows.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Unternehmen stellte das iPhone vor?",
+          "correct": "Apple",
+          "wrong": [
+            "Samsung",
+            "Nokia",
+            "Google"
+          ],
+          "explanation": "Das iPhone wurde 2007 von Apple vorgestellt.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Speicherkarte ist im Smartphone üblich?",
+          "correct": "microSD",
+          "wrong": [
+            "CompactFlash",
+            "MemoryStick",
+            "SmartMedia"
+          ],
+          "explanation": "microSD-Karten sind sehr verbreitet.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wofür steht die Abkürzung RFID?",
+          "correct": "Radio Frequency Identification",
+          "wrong": [
+            "Rapid File Index Device",
+            "Remote Function Interface",
+            "Radio Field Integration Data"
+          ],
+          "explanation": "RFID dient zur kontaktlosen Erkennung.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Technik misst Entfernungen mit Laserlicht?",
+          "correct": "Lidar",
+          "wrong": [
+            "Radar",
+            "Sonar",
+            "Infrarot"
+          ],
+          "explanation": "Lidar nutzt Laserlicht zur Abstandsmessung.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Unternehmen entwickelte den Computer Macintosh?",
+          "correct": "Apple",
+          "wrong": [
+            "IBM",
+            "Commodore",
+            "Atari"
+          ],
+          "explanation": "Der Macintosh erschien 1984 bei Apple.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Firma produziert die Spielekonsole PlayStation?",
+          "correct": "Sony",
+          "wrong": [
+            "Nintendo",
+            "Microsoft",
+            "Sega"
+          ],
+          "explanation": "Die PlayStation stammt von Sony.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Hersteller entwickelte die Xbox?",
+          "correct": "Microsoft",
+          "wrong": [
+            "Sony",
+            "Nintendo",
+            "Atari"
+          ],
+          "explanation": "Die Xbox stammt von Microsoft.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Firma entwickelte den Game Boy?",
+          "correct": "Nintendo",
+          "wrong": [
+            "Sega",
+            "Sony",
+            "Atari"
+          ],
+          "explanation": "Der Game Boy stammt von Nintendo.",
+          "difficulty": 1
         }
       ]
     },
@@ -16996,6 +17546,83 @@
           ],
           "explanation": "Der Roman erschien 1877.",
           "difficulty": 1
+        },
+        {
+          "question": "Wer schrieb den Roman „Die Insel der blauen Delphine“?",
+          "correct": "Scott O’Dell",
+          "wrong": [
+            "Jack London",
+            "James Fenimore Cooper",
+            "Herman Melville"
+          ],
+          "explanation": "Der Roman erschien 1960 und basiert auf einer wahren Geschichte.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wer schrieb „Das Märchen von der Eule und der Nachtigall“ im Osten Europas?",
+          "correct": "Iwan Krylow",
+          "wrong": [
+            "Alexander Puschkin",
+            "Nikolai Gogol",
+            "Ivan Turgenev"
+          ],
+          "explanation": "Krylow schrieb Fabeln auf Russisch.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wer schrieb die Erzählung „Der Ruf der Wildnis“?",
+          "correct": "Jack London",
+          "wrong": [
+            "Mark Twain",
+            "Zane Grey",
+            "Bret Harte"
+          ],
+          "explanation": "Jack London veröffentlichte die Erzählung 1903.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer schrieb „Der Schatz im Silbersee“?",
+          "correct": "Karl May",
+          "wrong": [
+            "Jules Verne",
+            "Mark Twain",
+            "Friedrich Gerstäcker"
+          ],
+          "explanation": "Karl May schrieb den Roman 1890.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer schrieb „Winnetou“?",
+          "correct": "Karl May",
+          "wrong": [
+            "Friedrich Gerstäcker",
+            "Jules Verne",
+            "Robert Louis Stevenson"
+          ],
+          "explanation": "Winnetou ist eine Figur aus den Romanen Karl Mays.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wer schrieb „Die Traumdeutung“?",
+          "correct": "Sigmund Freud",
+          "wrong": [
+            "Carl Gustav Jung",
+            "Alfred Adler",
+            "Ernst Kris"
+          ],
+          "explanation": "Freud veröffentlichte das Werk 1899.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer schrieb „Lederstrumpf“?",
+          "correct": "James Fenimore Cooper",
+          "wrong": [
+            "Herman Melville",
+            "Mark Twain",
+            "Nathaniel Hawthorne"
+          ],
+          "explanation": "Der Lederstrumpf ist eine Romanreihe von Cooper.",
+          "difficulty": 2
         }
       ]
     },
@@ -18497,6 +19124,83 @@
             "Honoré Daumier"
           ],
           "explanation": "Millet malte Bauern bei der Arbeit.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welcher Maler malte „Die Ährenleserinnen“?",
+          "correct": "Jean-François Millet",
+          "wrong": [
+            "Gustave Courbet",
+            "Camille Corot",
+            "Honoré Daumier"
+          ],
+          "explanation": "Millet malte Landarbeiterinnen.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welche Epoche folgt auf die Renaissance in Italien?",
+          "correct": "Barock",
+          "wrong": [
+            "Gotik",
+            "Romanik",
+            "Klassizismus"
+          ],
+          "explanation": "Der Barock folgt dem Manierismus und der Renaissance.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Skulptur ist das Hauptwerk von Auguste Rodin?",
+          "correct": "Der Denker",
+          "wrong": [
+            "Die Pietà",
+            "Der Kuss",
+            "Die Rückkehr"
+          ],
+          "explanation": "Der Denker ist eine der bekanntesten Skulpturen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Künstler malte „Der Kuss“ 1907?",
+          "correct": "Gustav Klimt",
+          "wrong": [
+            "Egon Schiele",
+            "Oskar Kokoschka",
+            "Edvard Munch"
+          ],
+          "explanation": "Klimt malte das Bild in seiner goldenen Phase.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer malte „Der Mann mit dem Goldhelm“?",
+          "correct": "Rembrandt van Rijn",
+          "wrong": [
+            "Johannes Vermeer",
+            "Jan Steen",
+            "Frans Hals"
+          ],
+          "explanation": "Das Bild stammt aus dem 17. Jahrhundert.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welcher Maler schuf die Serie der Seerosen?",
+          "correct": "Claude Monet",
+          "wrong": [
+            "Édouard Manet",
+            "Paul Cézanne",
+            "Berthe Morisot"
+          ],
+          "explanation": "Monet malte zahlreiche Seerosenbilder.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Maler schuf das Bild „Die Kartenspieler“?",
+          "correct": "Paul Cézanne",
+          "wrong": [
+            "Edgar Degas",
+            "Vincent van Gogh",
+            "Henri de Toulouse-Lautrec"
+          ],
+          "explanation": "Cézanne malte mehrere Fassungen dieses Motivs.",
           "difficulty": 3
         }
       ]
@@ -20099,6 +20803,61 @@
           ],
           "explanation": "Der Große Panda ernährt sich fast nur von Bambus.",
           "difficulty": 2
+        },
+        {
+          "question": "Welches Tier ist das größte Insekt der Welt nach Flügelspannweite?",
+          "correct": "Atlas-Nachtfalter",
+          "wrong": [
+            "Schillerfalter",
+            "Goliath-Käfer",
+            "Hirschkäfer"
+          ],
+          "explanation": "Der Atlas-Nachtfalter ist einer der größten Falter.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Tier ist das schnellste Wassertier?",
+          "correct": "Schwertfisch",
+          "wrong": [
+            "Delfin",
+            "Hai",
+            "Thunfisch"
+          ],
+          "explanation": "Der Schwertfisch erreicht sehr hohe Geschwindigkeiten im Wasser.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Tier kann sich bei Gefahr regenerieren und ist ein Lurch?",
+          "correct": "Axolotl",
+          "wrong": [
+            "Molch",
+            "Salamander",
+            "Frosch"
+          ],
+          "explanation": "Axolotl können verlorene Gliedmaßen nachbilden.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Tier lebt in Herden und gehört zu den Huftieren der Savanne?",
+          "correct": "Zebra",
+          "wrong": [
+            "Okapi",
+            "Tapir",
+            "Nashorn"
+          ],
+          "explanation": "Zebras leben in Herden in Afrikas Savannen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Vogel ist das Wappentier Mexikos?",
+          "correct": "Kakteen-Adler",
+          "wrong": [
+            "Kondor",
+            "Falke",
+            "Papagei"
+          ],
+          "explanation": "Der Adler auf dem Kaktus ist das Wappen Mexikos.",
+          "difficulty": 3
         }
       ]
     },
@@ -21689,6 +22448,61 @@
           ],
           "explanation": "Der Umfang ist vier mal Seitenlänge.",
           "difficulty": 1
+        },
+        {
+          "question": "Was ergibt 7 mal 7 mal 7?",
+          "correct": "343",
+          "wrong": [
+            "289",
+            "371",
+            "327"
+          ],
+          "explanation": "Sieben hoch drei ergibt 343.",
+          "difficulty": 2
+        },
+        {
+          "question": "Was ist 36 geteilt durch 6 plus 4?",
+          "correct": "10",
+          "wrong": [
+            "9",
+            "8",
+            "12"
+          ],
+          "explanation": "Sechs plus vier ergibt zehn.",
+          "difficulty": 1
+        },
+        {
+          "question": "Was ist 100 mal 0,5?",
+          "correct": "50",
+          "wrong": [
+            "5",
+            "500",
+            "0,05"
+          ],
+          "explanation": "Die Hälfte von 100 ist 50.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Zahl ist ein Quadrat einer natürlichen Zahl?",
+          "correct": "49",
+          "wrong": [
+            "50",
+            "47",
+            "51"
+          ],
+          "explanation": "Sieben mal sieben ergibt 49.",
+          "difficulty": 1
+        },
+        {
+          "question": "Was ergibt die Summe von 15 und 27?",
+          "correct": "42",
+          "wrong": [
+            "41",
+            "43",
+            "40"
+          ],
+          "explanation": "Fünfzehn plus siebenundzwanzig ergibt zweiundvierzig.",
+          "difficulty": 1
         }
       ]
     },
@@ -23091,6 +23905,83 @@
             "Herrschaft der Mächtigen"
           ],
           "explanation": "Demos bedeutet Volk, kratos Herrschaft.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Institution in Deutschland prüft Gesetze auf Vereinbarkeit mit dem Grundgesetz?",
+          "correct": "Bundesverfassungsgericht",
+          "wrong": [
+            "Bundesrat",
+            "Bundestag",
+            "Bundesgerichtshof"
+          ],
+          "explanation": "Das Bundesverfassungsgericht prüft Verfassungsmäßigkeit.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wer wählt in Deutschland die Abgeordneten des Bundestages?",
+          "correct": "Die Wahlberechtigten",
+          "wrong": [
+            "Die Landesregierungen",
+            "Der Bundespräsident",
+            "Der Bundesrat"
+          ],
+          "explanation": "Die Bürger wählen die Abgeordneten direkt.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wie heißt das Gremium, das den Bundeskanzler offiziell ernennt?",
+          "correct": "Bundespräsident",
+          "wrong": [
+            "Bundestagspräsident",
+            "Bundesrat",
+            "Bundesverfassungsgericht"
+          ],
+          "explanation": "Der Bundespräsident ernennt den Bundeskanzler.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Land gehört zu den Gründungsmitgliedern der Europäischen Gemeinschaft für Kohle und Stahl?",
+          "correct": "Frankreich",
+          "wrong": [
+            "Schweden",
+            "Polen",
+            "Spanien"
+          ],
+          "explanation": "Frankreich war Gründungsmitglied der EGKS 1951.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Gremium der Europäischen Union besteht aus den Regierungschefs der Mitgliedstaaten?",
+          "correct": "Europäischer Rat",
+          "wrong": [
+            "Europäisches Parlament",
+            "Europäische Kommission",
+            "Rat der Justizminister"
+          ],
+          "explanation": "Der Europäische Rat setzt die politischen Leitlinien.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Partei gründete 1980 den Bundesverband?",
+          "correct": "Die Grünen",
+          "wrong": [
+            "Die Linke",
+            "FDP",
+            "AfD"
+          ],
+          "explanation": "Die Grünen wurden 1980 als Bundespartei gegründet.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Begriff bezeichnet die Regierungsmehrheit im Parlament?",
+          "correct": "Koalition",
+          "wrong": [
+            "Opposition",
+            "Fraktion",
+            "Ausschuss"
+          ],
+          "explanation": "Eine Koalition ist ein Bündnis mehrerer Parteien.",
           "difficulty": 1
         }
       ]
@@ -25458,6 +26349,94 @@
           ],
           "explanation": "Im Norden Belgiens spricht man Niederländisch.",
           "difficulty": 2
+        },
+        {
+          "question": "Wie viele Ringe hat das Symbol der Olympischen Spiele?",
+          "correct": "5",
+          "wrong": [
+            "4",
+            "6",
+            "3"
+          ],
+          "explanation": "Die fünf Ringe stehen für die Kontinente.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Gewässer trennt Großbritannien vom europäischen Festland?",
+          "correct": "Ärmelkanal",
+          "wrong": [
+            "Nordsee",
+            "Irische See",
+            "Biskaya"
+          ],
+          "explanation": "Der Ärmelkanal trennt Großbritannien von Frankreich.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Farbe entsteht aus Blau und Gelb?",
+          "correct": "Grün",
+          "wrong": [
+            "Violett",
+            "Orange",
+            "Braun"
+          ],
+          "explanation": "Gelb und Blau mischen sich zu Grün.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wie viele Seiten hat ein Quader?",
+          "correct": "6",
+          "wrong": [
+            "4",
+            "8",
+            "12"
+          ],
+          "explanation": "Ein Quader hat sechs Flächen.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Jahreszeit folgt auf den Frühling?",
+          "correct": "Sommer",
+          "wrong": [
+            "Herbst",
+            "Winter",
+            "Regenzeit"
+          ],
+          "explanation": "Die Jahreszeiten folgen im Jahr: Frühling, Sommer, Herbst, Winter.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wie viele Tage hat eine Woche?",
+          "correct": "7",
+          "wrong": [
+            "5",
+            "6",
+            "8"
+          ],
+          "explanation": "Eine Woche hat sieben Tage.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Körperteil ist mit dem Begriff Hallux verbunden?",
+          "correct": "Großer Zeh",
+          "wrong": [
+            "Daumen",
+            "Ellbogen",
+            "Knie"
+          ],
+          "explanation": "Hallux ist der lateinische Name für den großen Zeh.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Getränk wird aus Hopfen und Malz gebraut?",
+          "correct": "Bier",
+          "wrong": [
+            "Wein",
+            "Sekt",
+            "Met"
+          ],
+          "explanation": "Bier entsteht aus Gerste, Hopfen und Wasser.",
+          "difficulty": 1
         }
       ]
     },
@@ -26685,6 +27664,83 @@
           ],
           "explanation": "Der Maskenbildner gestaltet das Aussehen.",
           "difficulty": 2
+        },
+        {
+          "question": "Welches Stück von Bertolt Brecht spielt im Chicago der Zwanzigerjahre?",
+          "correct": "Die Heilige Johanna der Schlachthöfe",
+          "wrong": [
+            "Mutter Courage",
+            "Der aufhaltsame Aufstieg des Arturo Ui",
+            "Leben des Galilei"
+          ],
+          "explanation": "Das Stück erschien 1931.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wer schrieb „Die Schule der Frauen“?",
+          "correct": "Molière",
+          "wrong": [
+            "Racine",
+            "Corneille",
+            "Marivaux"
+          ],
+          "explanation": "Molière schrieb die Komödie 1662.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Komponist schrieb das Musical „Cats“?",
+          "correct": "Andrew Lloyd Webber",
+          "wrong": [
+            "Stephen Sondheim",
+            "Leonard Bernstein",
+            "Richard Rodgers"
+          ],
+          "explanation": "Cats basiert auf Gedichten von T. S. Eliot.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wie nennt man den Wechsel zwischen Bühnenbildern bei offenem Vorhang?",
+          "correct": "Szenenwechsel",
+          "wrong": [
+            "Pause",
+            "Akt",
+            "Einschub"
+          ],
+          "explanation": "Ein Szenenwechsel verändert die Bühne.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welcher Autor schrieb das Drama „Wilhelm Tell“?",
+          "correct": "Friedrich Schiller",
+          "wrong": [
+            "Heinrich von Kleist",
+            "Gotthold Lessing",
+            "Johann Nestroy"
+          ],
+          "explanation": "Schiller schrieb das Drama 1804.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wer schrieb „Faust“ als Trauerspiel?",
+          "correct": "Johann Wolfgang von Goethe",
+          "wrong": [
+            "Christopher Marlowe",
+            "Friedrich Schiller",
+            "Gotthold Lessing"
+          ],
+          "explanation": "Goethes Faust erschien in zwei Teilen.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Stück von Schiller spielt in Schottland und handelt von Maria Stuart?",
+          "correct": "Maria Stuart",
+          "wrong": [
+            "Don Carlos",
+            "Die Jungfrau von Orleans",
+            "Kabale und Liebe"
+          ],
+          "explanation": "Maria Stuart ist ein Drama von Schiller.",
+          "difficulty": 1
         }
       ]
     },
@@ -27823,6 +28879,83 @@
             "Grün"
           ],
           "explanation": "Warnschilder sind dreieckig mit rotem Rand.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Automarke baut den Mustang?",
+          "correct": "Ford",
+          "wrong": [
+            "Dodge",
+            "Chevrolet",
+            "Chrysler"
+          ],
+          "explanation": "Der Mustang ist ein Ford-Modell.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wie nennt man ein Auto mit vier Türen und Heckklappe, das Platz für Gepäck bietet?",
+          "correct": "Kombi",
+          "wrong": [
+            "Cabrio",
+            "Coupé",
+            "Pickup"
+          ],
+          "explanation": "Ein Kombi hat eine Heckklappe und viel Laderaum.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Begriff beschreibt die Höchstgeschwindigkeit eines Autos in Kilometern pro Stunde?",
+          "correct": "Vmax",
+          "wrong": [
+            "Drehzahl",
+            "Hubraum",
+            "Beschleunigung"
+          ],
+          "explanation": "Vmax bezeichnet die maximale Geschwindigkeit.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Automarke hat den Slogan „Vorsprung durch Technik“?",
+          "correct": "Audi",
+          "wrong": [
+            "Opel",
+            "Mercedes",
+            "BMW"
+          ],
+          "explanation": "Der Slogan gehört zu Audi.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Unternehmen baut den Ferrari?",
+          "correct": "Ferrari",
+          "wrong": [
+            "Lamborghini",
+            "Maserati",
+            "Alfa Romeo"
+          ],
+          "explanation": "Ferrari ist ein italienischer Hersteller aus Maranello.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Marke gehört zur Volkswagen-Gruppe und baut den Lamborghini?",
+          "correct": "Audi",
+          "wrong": [
+            "Porsche",
+            "Seat",
+            "Skoda"
+          ],
+          "explanation": "Lamborghini gehört seit 2012 zur Audi-Gruppe.",
+          "difficulty": 1
+        },
+        {
+          "question": "Wie viele Zylinder hat ein klassischer V8-Motor?",
+          "correct": "8",
+          "wrong": [
+            "6",
+            "4",
+            "10"
+          ],
+          "explanation": "V8 bedeutet acht Zylinder in V-Form.",
           "difficulty": 1
         }
       ]
@@ -29293,6 +30426,94 @@
           ],
           "explanation": "Glaube, Liebe und Hoffnung sind die göttlichen Tugenden.",
           "difficulty": 1
+        },
+        {
+          "question": "Welche Religion nutzt das Symbol des Yin und Yang?",
+          "correct": "Taoismus",
+          "wrong": [
+            "Hinduismus",
+            "Buddhismus",
+            "Shintoismus"
+          ],
+          "explanation": "Das Yin-Yang-Symbol stammt aus dem Taoismus.",
+          "difficulty": 2
+        },
+        {
+          "question": "Wie heißt das Fest der Lichter im Judentum?",
+          "correct": "Chanukka",
+          "wrong": [
+            "Purim",
+            "Sukkot",
+            "Schawuot"
+          ],
+          "explanation": "Chanukka erinnert an die Wiedereinweihung des Tempels.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Fest feiert im Islam das Ende des Hadsch-Monats?",
+          "correct": "Opferfest",
+          "wrong": [
+            "Fastenbrechen",
+            "Neujahr",
+            "Geburtstag des Propheten"
+          ],
+          "explanation": "Das Opferfest Eid al-Adha wird am Ende der Pilgerfahrt gefeiert.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Gott des Hinduismus reitet auf einer Ratte?",
+          "correct": "Ganesha",
+          "wrong": [
+            "Shiva",
+            "Vishnu",
+            "Krishna"
+          ],
+          "explanation": "Ganesha reitet auf einer Maus oder Ratte.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Prophet gilt im Islam als letzter Gesandter Gottes?",
+          "correct": "Mohammed",
+          "wrong": [
+            "Abraham",
+            "Mose",
+            "Jesus"
+          ],
+          "explanation": "Mohammed gilt im Islam als letzter Prophet.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Buch der Bibel erzählt von der Geschichte Ruths?",
+          "correct": "Rut",
+          "wrong": [
+            "Esther",
+            "Judit",
+            "Tobit"
+          ],
+          "explanation": "Das Buch Rut ist nach der Moabiterin Rut benannt.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welcher Gott wird in der römischen Mythologie als Gott des Krieges verehrt?",
+          "correct": "Mars",
+          "wrong": [
+            "Jupiter",
+            "Neptun",
+            "Merkur"
+          ],
+          "explanation": "Mars ist der römische Kriegsgott.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Göttin der römischen Mythologie entspricht der griechischen Aphrodite?",
+          "correct": "Venus",
+          "wrong": [
+            "Juno",
+            "Minerva",
+            "Diana"
+          ],
+          "explanation": "Venus ist die römische Göttin der Liebe.",
+          "difficulty": 1
         }
       ]
     },
@@ -30465,6 +31686,72 @@
           ],
           "explanation": "Ambiguität beschreibt ein doppeldeutiges Wort oder einen Satz.",
           "difficulty": 3
+        },
+        {
+          "question": "Welcher Begriff beschreibt eine Wortwiederholung am Satzanfang?",
+          "correct": "Anapher",
+          "wrong": [
+            "Epipher",
+            "Metapher",
+            "Ellipse"
+          ],
+          "explanation": "Die Anapher wiederholt Wörter am Anfang aufeinanderfolgender Sätze.",
+          "difficulty": 3
+        },
+        {
+          "question": "Wie heißt die Wortart, die Mengen oder Anzahl angibt, wie „drei“ oder „viele“?",
+          "correct": "Numerale",
+          "wrong": [
+            "Adverb",
+            "Konjunktion",
+            "Partikel"
+          ],
+          "explanation": "Numeralien geben Anzahlen an.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welche Sprache gehört nicht zur indogermanischen Sprachfamilie?",
+          "correct": "Ungarisch",
+          "wrong": [
+            "Latein",
+            "Griechisch",
+            "Hindi"
+          ],
+          "explanation": "Ungarisch gehört zur finno-ugrischen Familie.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welche Wortart ist das Wort „aber“ im Satz „Ich wollte kommen, aber ich war krank“?",
+          "correct": "Konjunktion",
+          "wrong": [
+            "Adverb",
+            "Präposition",
+            "Partikel"
+          ],
+          "explanation": "Das Wort verbindet zwei Sätze.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Wort ist ein Oxymoron?",
+          "correct": "lebendig tot",
+          "wrong": [
+            "sehr schön",
+            "große Stadt",
+            "kalter Wind"
+          ],
+          "explanation": "Ein Oxymoron verbindet Gegensätze.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Fachbegriff bezeichnet die Bedeutung eines Wortes im Kontext?",
+          "correct": "Semantik",
+          "wrong": [
+            "Syntax",
+            "Phonologie",
+            "Morphologie"
+          ],
+          "explanation": "Die Semantik behandelt Bedeutung.",
+          "difficulty": 1
         }
       ]
     },
@@ -31780,6 +33067,83 @@
           ],
           "explanation": "Der Daumen ist mit einem Mittelhandknochen verbunden.",
           "difficulty": 3
+        },
+        {
+          "question": "Welches Organ filtert Schadstoffe aus dem Blut und produziert Galle?",
+          "correct": "Leber",
+          "wrong": [
+            "Milz",
+            "Niere",
+            "Magen"
+          ],
+          "explanation": "Die Leber entgiftet das Blut und bildet Galle.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welche Blutzellen tragen den roten Farbstoff?",
+          "correct": "rote Blutkörperchen",
+          "wrong": [
+            "weiße Blutkörperchen",
+            "Blutplättchen",
+            "Lymphozyten"
+          ],
+          "explanation": "Die roten Blutkörperchen enthalten Hämoglobin.",
+          "difficulty": 1
+        },
+        {
+          "question": "Welches Organ regelt die Körpertemperatur im Gehirn?",
+          "correct": "Hypothalamus",
+          "wrong": [
+            "Hippocampus",
+            "Kleinhirn",
+            "Thalamus"
+          ],
+          "explanation": "Der Hypothalamus steuert die Körpertemperatur.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Organ enthält die Gehörknöchelchen?",
+          "correct": "Mittelohr",
+          "wrong": [
+            "Innenohr",
+            "Außenohr",
+            "Augenhöhle"
+          ],
+          "explanation": "Im Mittelohr liegen Hammer, Amboss und Steigbügel.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welcher Knochen ist der kleinste im menschlichen Körper?",
+          "correct": "Steigbügel",
+          "wrong": [
+            "Hammer",
+            "Amboss",
+            "Zehenknochen"
+          ],
+          "explanation": "Der Steigbügel im Mittelohr ist der kleinste Knochen.",
+          "difficulty": 3
+        },
+        {
+          "question": "Welches Organ ist für die Verarbeitung des Sehens zuständig?",
+          "correct": "Großhirn",
+          "wrong": [
+            "Kleinhirn",
+            "Hirnstamm",
+            "Rückenmark"
+          ],
+          "explanation": "Die Sehrinde liegt im Großhirn.",
+          "difficulty": 2
+        },
+        {
+          "question": "Welches Organ dient dem Austausch von Sauerstoff im Blut?",
+          "correct": "Lunge",
+          "wrong": [
+            "Leber",
+            "Milz",
+            "Niere"
+          ],
+          "explanation": "Die Lunge nimmt Sauerstoff auf.",
+          "difficulty": 1
         }
       ]
     }
