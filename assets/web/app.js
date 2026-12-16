@@ -460,7 +460,6 @@
     const total = questions.length;
     $('play-count').textContent = `Frage ${index + 1} von ${total}`;
     $('play-category').textContent = q.category || '';
-    $('play-bar').style.width = `${(index / total) * 100}%`;
     $('play-tag').hidden = !q.joker;
     $('play-question').textContent = q.text || '';
     $('play-next').hidden = true;
@@ -622,7 +621,6 @@
         wait('Warte auf die anderen Spieler …', progressText(), 'waitRes');
       }
     };
-    $('play-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
   }
 
   function showVerdict(d) {
