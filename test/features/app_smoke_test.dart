@@ -17,22 +17,24 @@ void main() {
     expect(find.text(S.homeHistory), findsOneWidget);
   });
 
-  testWidgets('Spielen öffnet Modusauswahl mit allen Modi', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: QuizzyApp()));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'Spielen öffnet die Spielerzahl mit Solo, Lokal, Duell und Party',
+    (tester) async {
+      await tester.pumpWidget(const ProviderScope(child: QuizzyApp()));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text(S.homePlay));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text(S.homePlay));
+      await tester.pumpAndSettle();
 
-    expect(find.text(S.modeTitle), findsOneWidget);
-    expect(find.text(S.modeLocal), findsOneWidget);
-    expect(find.text(S.modeDuel), findsOneWidget);
-    expect(find.text(S.modeParty), findsOneWidget);
-    expect(find.text(S.modeSingle), findsOneWidget);
-    expect(find.text(S.modeBlitz), findsOneWidget);
-    expect(find.text(S.modeSurvival), findsOneWidget);
-    expect(find.text(S.comingSoon), findsNothing);
-  });
+      expect(find.text(S.playersTitle), findsOneWidget);
+      expect(find.text(S.modeLocal), findsOneWidget);
+      expect(find.text(S.modeDuel), findsOneWidget);
+      expect(find.text(S.modeParty), findsOneWidget);
+      expect(find.text(S.playersSolo), findsOneWidget);
+      expect(find.text(S.playersLocal), findsOneWidget);
+      expect(find.text(S.comingSoon), findsNothing);
+    },
+  );
 
   testWidgets('Unbekannte Route zeigt Fehlerseite mit Rückweg', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: QuizzyApp()));

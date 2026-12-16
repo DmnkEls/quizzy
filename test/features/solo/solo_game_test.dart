@@ -15,12 +15,12 @@ QuestionPool _pool() => QuestionPool.fromSets([
   questionSet('s', [category('Geo', 12)]),
 ]);
 
-Future<ProviderContainer> _pumpGame(WidgetTester tester, SoloMode mode) async {
+Future<ProviderContainer> _pumpGame(WidgetTester tester, RunRule mode) async {
   final container = ProviderContainer();
   addTearDown(container.dispose);
   container
       .read(soloControllerProvider.notifier)
-      .start(mode: mode, pool: _pool());
+      .start(rule: mode, names: const ['Du'], pool: _pool());
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
@@ -35,8 +35,8 @@ void main() {
   testWidgets('Survival geht nach einer richtigen Antwort weiter', (
     tester,
   ) async {
-    final container = await _pumpGame(tester, SoloMode.survival);
-    final first = container.read(soloControllerProvider)!;
+    final container = await _pumpGame(tester, RunRule.survival);
+    final first = container.read(soloControllerProvider)!.run;
     final firstText = first.current!.question.text;
     expect(find.text(firstText), findsOneWidget);
 
@@ -45,7 +45,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 600));
 
-    final second = container.read(soloControllerProvider)!;
+    final second = container.read(soloControllerProvider)!.run;
     expect(second.index, 1);
     expect(find.text(second.current!.question.text), findsOneWidget);
     expect(find.text(S.soloStreak(1)), findsOneWidget);
@@ -54,14 +54,14 @@ void main() {
   testWidgets(
     'Survival zeigt nach einer falschen Antwort Weiter statt Autoweiter',
     (tester) async {
-      final container = await _pumpGame(tester, SoloMode.survival);
-      final s = container.read(soloControllerProvider)!;
+      final container = await _pumpGame(tester, RunRule.survival);
+      final s = container.read(soloControllerProvider)!.run;
       final wrong = (s.current!.correctIndex + 1) % 4;
 
       await tester.tap(find.byKey(ValueKey('answer-$wrong')));
       await tester.pump(const Duration(milliseconds: 600));
 
-      final after = container.read(soloControllerProvider)!;
+      final after = container.read(soloControllerProvider)!.run;
       expect(after.index, 0, reason: 'Feedback bleibt stehen');
       expect(after.gameOver, isTrue);
       expect(find.text(S.next), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
   );
 
   testWidgets('Blitzrunde zeigt die 60 Sekunden am Anfang', (tester) async {
-    await _pumpGame(tester, SoloMode.blitz);
+    await _pumpGame(tester, RunRule.blitz);
     expect(find.text('60 s'), findsOneWidget);
     expect(find.text(S.soloBlitzPoints(0)), findsOneWidget);
   });

@@ -1,36 +1,28 @@
 import 'dart:math';
 
 import '../../data/models/answered_question.dart';
-import '../../data/models/match_record.dart';
 import '../../data/models/question.dart';
 import '../match/match_state.dart';
 import '../pool/play_memory.dart';
 import '../pool/question_pool.dart';
 
-/// The single-player modes (plan section 4.9 and 10). They run on one device
-/// and need no network.
-enum SoloMode {
-  single,
+/// The rule of a run (plan section 10). The player count is a separate
+/// choice: solo, local for two, duel and party.
+enum RunRule {
+  classic,
   blitz,
   survival;
 
-  static SoloMode parse(String? raw) => switch (raw) {
-    'blitz' => SoloMode.blitz,
-    'survival' => SoloMode.survival,
-    _ => SoloMode.single,
-  };
-
-  /// Mode name stored in the history.
-  String get recordMode => switch (this) {
-    SoloMode.single => MatchRecord.modeSolo,
-    SoloMode.blitz => MatchRecord.modeBlitz,
-    SoloMode.survival => MatchRecord.modeSurvival,
+  static RunRule parse(String? raw) => switch (raw) {
+    'blitz' => RunRule.blitz,
+    'survival' => RunRule.survival,
+    _ => RunRule.classic,
   };
 }
 
 /// Numbers of the solo modes.
 abstract final class SoloRules {
-  /// Questions of one Einzelspieler run.
+  /// Questions of one classic solo run.
   static const int singleQuestionCount = 10;
 
   /// Length of a Blitzrunde.
@@ -42,12 +34,19 @@ abstract final class SoloRules {
   /// Upper limit of questions drawn for the endless modes.
   static const int maxDeck = 300;
 
-  /// Fewest questions a category needs for Einzelspieler.
+  /// Fewest questions a category needs for the classic solo run.
   static const int minQuestions = 5;
 }
 
 /// A running solo run. [deck] holds all questions in order; [answers] has one
 /// entry per answered question, so `answers[i]` belongs to `deck[i]`.
+/// Starts a run over the same deck, so two players get the same questions.
+SoloState sameDeckRun(SoloState previous) => SoloState(
+  mode: previous.mode,
+  deck: previous.deck,
+  category: previous.category,
+);
+
 class SoloState {
   const SoloState({
     required this.mode,
@@ -59,9 +58,9 @@ class SoloState {
     this.finished = false,
   });
 
-  final SoloMode mode;
+  final RunRule mode;
 
-  /// Only set for Einzelspieler.
+  /// Only set for the classic solo run.
   final PoolCategory? category;
   final List<PlayerQuestion> deck;
   final List<AnsweredQuestion> answers;
@@ -95,9 +94,9 @@ class SoloState {
   );
 }
 
-/// Pure rules of the solo modes. Every method returns a new state.
+/// Pure rules of the runs. Every method returns a new state.
 ///
-/// Einzelspieler: 10 questions of one category. Blitzrunde: as many
+/// Classic: 10 questions of one category. Blitzrunde: as many
 /// questions as possible in 60 seconds, a wrong answer costs a point.
 /// Survival: questions until the first wrong answer.
 class SoloEngine {
@@ -109,14 +108,14 @@ class SoloEngine {
   final PlayMemory memory;
 
   SoloState start({
-    required SoloMode mode,
+    required RunRule mode,
     required QuestionPool pool,
     PoolCategory? category,
   }) {
-    if (mode == SoloMode.single && category == null) {
-      throw ArgumentError('Einzelspieler braucht eine Kategorie.');
+    if (mode == RunRule.classic && category == null) {
+      throw ArgumentError('Der klassische Solomodus braucht eine Kategorie.');
     }
-    final candidates = mode == SoloMode.single
+    final candidates = mode == RunRule.classic
         ? [for (final q in category!.questions) (q: q, name: category.name)]
         : [
             for (final c in pool.categories)
@@ -135,7 +134,7 @@ class SoloEngine {
             .compareTo(memory.questionLastUsed(b.q.fingerprint));
         return used != 0 ? used : tie[a.q]!.compareTo(tie[b.q]!);
       });
-    final count = mode == SoloMode.single
+    final count = mode == RunRule.classic
         ? min(SoloRules.singleQuestionCount, sorted.length)
         : min(SoloRules.maxDeck, sorted.length);
     final chosen = sorted.take(count).toList()..shuffle(random);
@@ -174,7 +173,7 @@ class SoloEngine {
     );
     return s.copyWith(
       answers: [...s.answers, answered],
-      gameOver: s.mode == SoloMode.survival && !correct,
+      gameOver: s.mode == RunRule.survival && !correct,
     );
   }
 
@@ -221,13 +220,13 @@ class SoloScore {
 }
 
 abstract final class SoloScoring {
-  /// Einzelspieler and Survival count correct answers. Blitzrunde counts
-  /// correct minus wrong answers.
-  static SoloScore score(SoloMode mode, List<AnsweredQuestion> answers) {
+  /// Classic and Survival count correct answers. Blitzrunde counts correct
+  /// minus wrong answers.
+  static SoloScore score(RunRule mode, List<AnsweredQuestion> answers) {
     final correct = answers.where((a) => a.isCorrect).length;
     final wrong = answers.length - correct;
     return SoloScore(
-      points: mode == SoloMode.blitz
+      points: mode == RunRule.blitz
           ? correct - wrong * SoloRules.blitzWrongPenalty
           : correct,
       correct: correct,

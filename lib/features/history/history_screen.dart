@@ -159,14 +159,21 @@ class _RecordTile extends StatelessWidget {
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
-  static String _modeLabel(String mode) => switch (mode) {
-    MatchRecord.modeDuel => S.modeDuel,
-    MatchRecord.modeParty => S.modeParty,
-    MatchRecord.modeSolo => S.modeSoloShort,
-    MatchRecord.modeBlitz => S.modeBlitzShort,
-    MatchRecord.modeSurvival => S.modeSurvivalShort,
-    _ => S.modeLocalShort,
-  };
+  /// Player count and rule, e.g. „Solo · Blitzrunde“.
+  static String _modeLabel(MatchRecord record) {
+    final players = switch (record.mode) {
+      MatchRecord.modeSolo => S.modeSoloShort,
+      MatchRecord.modeDuel => S.modeDuel,
+      MatchRecord.modeParty => S.modeParty,
+      _ => S.modeLocalShort,
+    };
+    final rule = switch (record.rule) {
+      'blitz' => S.modeBlitz,
+      'survival' => S.modeSurvival,
+      _ => S.ruleClassic,
+    };
+    return '$players · $rule';
+  }
 
   static String formatDate(DateTime d) =>
       '${_two(d.day)}.${_two(d.month)}.${d.year}, '
@@ -178,7 +185,7 @@ class _RecordTile extends StatelessWidget {
     final winner = record.winnerName;
     final score = record.results.map((p) => p.points).join(' : ');
     final names = record.results.map((p) => p.name).join(' vs. ');
-    final solo = MatchRecord.isSolo(record.mode);
+    final solo = record.mode == MatchRecord.modeSolo;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -196,7 +203,7 @@ class _RecordTile extends StatelessWidget {
                 Text(
                   [
                     formatDate(record.playedAt.toLocal()),
-                    _modeLabel(record.mode),
+                    _modeLabel(record),
                     if (record.categoryName != null) record.categoryName!,
                   ].join(' · '),
                   style: textTheme.bodySmall,

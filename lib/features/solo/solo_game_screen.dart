@@ -14,9 +14,8 @@ import '../../domain/solo/solo_engine.dart';
 import 'solo_controller.dart';
 import 'solo_setup_screen.dart';
 
-/// One solo question after another. Blitz runs on a 60 second clock that
-/// pauses while the app is in the background; Survival ends at the first
-/// wrong answer.
+/// One run after another. Blitz runs on a 60 second clock that pauses while
+/// the app is in the background; Survival ends at the first wrong answer.
 class SoloGameScreen extends ConsumerStatefulWidget {
   const SoloGameScreen({super.key});
 
@@ -52,6 +51,8 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
     super.dispose();
   }
 
+  SoloState? get _run => ref.read(soloControllerProvider)?.run;
+
   int get _remainingMs =>
       (SoloRules.blitzSeconds * 1000 - _clock.elapsedMilliseconds).clamp(
         0,
@@ -59,9 +60,9 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
       );
 
   void _tick() {
-    final s = ref.read(soloControllerProvider);
+    final s = _run;
     if (s == null || s.finished) return;
-    if (s.mode == SoloMode.blitz && _remainingMs == 0) {
+    if (s.mode == RunRule.blitz && _remainingMs == 0) {
       ref.read(soloControllerProvider.notifier).timeUp();
       return;
     }
@@ -69,12 +70,11 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
   }
 
   void _choose(int index) {
-    final s = ref.read(soloControllerProvider);
+    final s = _run;
     if (s == null || s.finished || s.currentAnswer != null) return;
     final timeMs = _clock.elapsedMilliseconds - _questionStartMs;
     ref.read(soloControllerProvider.notifier).answer(index, timeMs);
-    final after = ref.read(soloControllerProvider);
-    if (_advancesAutomatically(s.mode, after)) {
+    if (_advancesAutomatically(s.mode, _run)) {
       _autoNext?.cancel();
       _autoNext = Timer(const Duration(milliseconds: 450), () {
         if (mounted) _next();
@@ -83,10 +83,10 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
   }
 
   /// Blitz moves on by itself, Survival after a correct answer.
-  bool _advancesAutomatically(SoloMode mode, SoloState? s) {
+  bool _advancesAutomatically(RunRule mode, SoloState? s) {
     if (s == null) return false;
-    return mode == SoloMode.blitz ||
-        (mode == SoloMode.survival && s.currentAnswer?.isCorrect == true);
+    return mode == RunRule.blitz ||
+        (mode == RunRule.survival && s.currentAnswer?.isCorrect == true);
   }
 
   void _next() {
@@ -97,15 +97,16 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final s = ref.watch(soloControllerProvider);
+    final session = ref.watch(soloControllerProvider);
+    final s = session?.run;
 
-    ref.listen<SoloState?>(soloControllerProvider, (prev, next) {
-      if (next?.finished == true && prev?.finished != true) {
-        context.go('/play/solo/result');
-      }
+    ref.listen<SoloSession?>(soloControllerProvider, (prev, next) {
+      if (next == null || next.runs.isEmpty) return;
+      if (!next.runDone || prev?.runDone == true) return;
+      context.go(next.allDone ? '/play/solo/result' : '/play/solo/handover');
     });
 
-    if (s == null) {
+    if (session == null || s == null) {
       return Scaffold(
         body: Center(
           child: TextButton(
@@ -121,10 +122,14 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
     final answer = s.currentAnswer;
     final answered = answer != null;
     final autoNext = _advancesAutomatically(s.mode, s);
-    final isLast = s.mode == SoloMode.single && s.index == s.deck.length - 1;
+    final isLast = s.mode == RunRule.classic && s.index == s.deck.length - 1;
     final textTheme = Theme.of(context).textTheme;
     final correctCount = s.answers.where((a) => a.isCorrect).length;
     final points = SoloScoring.score(s.mode, s.answers).points;
+    final title = session.isSolo
+        ? ruleTitle(s.mode)
+        : '${session.nextName} · ${ruleTitle(s.mode)}';
+    final explanation = q.question.explanation;
 
     return PopScope(
       canPop: false,
@@ -133,7 +138,7 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(soloModeTitle(s.mode)),
+          title: Text(title),
           leading: IconButton(
             tooltip: S.abortConfirm,
             icon: const Icon(Icons.close),
@@ -183,14 +188,11 @@ class _SoloGameScreenState extends ConsumerState<SoloGameScreen> {
                       const SizedBox(height: AppSpacing.sm + 2),
                     ],
                     if (answered &&
-                        q.question.explanation != null &&
-                        q.question.explanation!.isNotEmpty)
+                        explanation != null &&
+                        explanation.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.sm),
-                        child: Text(
-                          q.question.explanation!,
-                          style: textTheme.bodySmall,
-                        ),
+                        child: Text(explanation, style: textTheme.bodySmall),
                       ),
                   ],
                 ),
@@ -268,7 +270,7 @@ class _StatusRow extends StatelessWidget {
     required this.remainingMs,
   });
 
-  final SoloMode mode;
+  final RunRule mode;
   final int index;
   final int total;
   final int correct;
@@ -279,7 +281,7 @@ class _StatusRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return switch (mode) {
-      SoloMode.single => Row(
+      RunRule.classic => Row(
         children: [
           Text(S.soloCorrectCount(correct), style: textTheme.titleMedium),
           const Spacer(),
@@ -289,10 +291,10 @@ class _StatusRow extends StatelessWidget {
           ),
         ],
       ),
-      SoloMode.survival => Row(
+      RunRule.survival => Row(
         children: [Text(S.soloStreak(correct), style: textTheme.titleMedium)],
       ),
-      SoloMode.blitz => Column(
+      RunRule.blitz => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
@@ -313,7 +315,6 @@ class _StatusRow extends StatelessWidget {
           LinearProgressIndicator(
             value: remainingMs / (SoloRules.blitzSeconds * 1000),
             color: AppColors.gold,
-            backgroundColor: Colors.transparent,
           ),
         ],
       ),

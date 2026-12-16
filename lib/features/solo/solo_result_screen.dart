@@ -15,14 +15,14 @@ import '../../domain/solo/solo_engine.dart';
 import 'solo_controller.dart';
 import 'solo_setup_screen.dart';
 
-/// Points, the best result so far and every answered question of a solo run.
+/// Points, best result so far and the answered questions of every player.
 class SoloResultScreen extends ConsumerWidget {
   const SoloResultScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(soloControllerProvider);
-    if (s == null || !s.finished) {
+    final session = ref.watch(soloControllerProvider);
+    if (session == null || !session.allDone) {
       return Scaffold(
         body: Center(
           child: TextButton(
@@ -32,13 +32,20 @@ class SoloResultScreen extends ConsumerWidget {
         ),
       );
     }
-    final score = SoloScoring.score(s.mode, s.answers);
+    final rule = session.rule;
+    final scores = [
+      for (final r in session.runs) SoloScoring.score(rule, r.answers),
+    ];
     final history = ref.watch(historyProvider).value ?? const <MatchRecord>[];
-    final best = bestSoloScore(
-      history,
-      s.mode,
-      categoryName: s.mode == SoloMode.single ? s.category?.name : null,
-    );
+    final best = session.isSolo
+        ? bestSoloScore(
+            history,
+            rule,
+            categoryName: rule == RunRule.classic
+                ? session.category?.name
+                : null,
+          )
+        : null;
     final textTheme = Theme.of(context).textTheme;
     final controller = ref.read(soloControllerProvider.notifier);
 
@@ -48,10 +55,11 @@ class SoloResultScreen extends ConsumerWidget {
     }
 
     void playAgain() {
-      final mode = s.mode;
       controller.abort();
-      context.go('/play/solo?mode=${mode.name}');
+      context.go('/play/rules?players=${session.isSolo ? 'solo' : 'local'}');
     }
+
+    final winner = _winner(session, scores);
 
     return PopScope(
       canPop: false,
@@ -60,62 +68,110 @@ class SoloResultScreen extends ConsumerWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(soloModeTitle(s.mode)),
+          title: Text(ruleTitle(rule)),
           automaticallyImplyLeading: false,
         ),
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.lg),
             children: [
-              Text(
-                '${score.points}',
-                style: textTheme.displayLarge?.copyWith(color: AppColors.gold),
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                S.soloPoints,
-                style: textTheme.labelLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                switch (s.mode) {
-                  SoloMode.single => S.soloSingleResult(score.correct),
-                  SoloMode.survival => S.soloSurvivalResult(score.correct),
-                  SoloMode.blitz => S.soloCorrectWrong(
-                    score.correct,
-                    score.wrong,
-                  ),
-                },
-                style: textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              if (best != null) ...[
-                const SizedBox(height: AppSpacing.xs),
+              if (session.isSolo) ...[
                 Text(
-                  S.soloBest(best),
-                  style: textTheme.labelMedium?.copyWith(
-                    color: AppColors.textMuted,
+                  '${scores.first.points}',
+                  style: textTheme.displayLarge?.copyWith(
+                    color: AppColors.gold,
                   ),
                   textAlign: TextAlign.center,
                 ),
+                Text(
+                  S.soloPoints,
+                  style: textTheme.labelLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  switch (rule) {
+                    RunRule.classic => S.soloSingleResult(scores.first.correct),
+                    RunRule.survival => S.soloSurvivalResult(
+                      scores.first.correct,
+                    ),
+                    RunRule.blitz => S.soloCorrectWrong(
+                      scores.first.correct,
+                      scores.first.wrong,
+                    ),
+                  },
+                  style: textTheme.titleMedium,
+                  textAlign: TextAlign.center,
+                ),
+                if (best != null) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    S.soloBest(best),
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.textMuted,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ] else ...[
+                Text(
+                  winner == null ? S.drawTitle : S.winnerTitle(winner),
+                  style: textTheme.displaySmall,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                for (var i = 0; i < session.names.length; i++)
+                  AppCard(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            session.names[i],
+                            style: textTheme.titleMedium,
+                          ),
+                        ),
+                        Text(
+                          '${scores[i].points}',
+                          style: textTheme.titleLarge?.copyWith(
+                            color: AppColors.gold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(label: S.soloPlayAgain, onPressed: playAgain),
               const SizedBox(height: AppSpacing.sm + 2),
               SecondaryButton(label: S.backToHome, onPressed: toHome),
-              const SizedBox(height: AppSpacing.lg),
-              Text(S.soloReviewTitle, style: textTheme.titleLarge),
-              const SizedBox(height: AppSpacing.md),
-              for (final a in s.answers) ...[
-                _ReviewTile(answer: a),
-                const SizedBox(height: AppSpacing.sm),
+              for (var i = 0; i < session.names.length; i++) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  session.isSolo
+                      ? S.soloReviewTitle
+                      : '${S.soloReviewTitle}: ${session.names[i]}',
+                  style: textTheme.titleLarge,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                for (final a in session.runs[i].answers) ...[
+                  _ReviewTile(answer: a),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
               ],
             ],
           ),
         ),
       ),
     );
+  }
+
+  /// Name of the winner of two runs; `null` for solo or a draw.
+  String? _winner(SoloSession session, List<SoloScore> scores) {
+    if (session.names.length != 2) return null;
+    if (scores[0].points == scores[1].points) return null;
+    return scores[0].points > scores[1].points
+        ? session.names[0]
+        : session.names[1];
   }
 }
 

@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quizzy/data/models/match_record.dart';
 import 'package:quizzy/domain/pool/play_memory.dart';
 import 'package:quizzy/domain/pool/question_pool.dart';
 import 'package:quizzy/domain/solo/solo_engine.dart';
@@ -29,29 +28,40 @@ QuestionPool _pool(int perCategory, {int categories = 1}) =>
 
 void main() {
   group('Modus', () {
-    test('parse kennt die Modi und fällt auf Einzelspieler zurück', () {
-      expect(SoloMode.parse('blitz'), SoloMode.blitz);
-      expect(SoloMode.parse('survival'), SoloMode.survival);
-      expect(SoloMode.parse('single'), SoloMode.single);
-      expect(SoloMode.parse(null), SoloMode.single);
-      expect(SoloMode.parse('unbekannt'), SoloMode.single);
+    test('parse kennt die Regeln und fällt auf klassisch zurück', () {
+      expect(RunRule.parse('blitz'), RunRule.blitz);
+      expect(RunRule.parse('survival'), RunRule.survival);
+      expect(RunRule.parse('classic'), RunRule.classic);
+
+      expect(RunRule.parse('unbekannt'), RunRule.classic);
     });
 
-    test('jeder Modus schreibt einen eigenen Verlaufstyp', () {
-      expect(SoloMode.single.recordMode, MatchRecord.modeSolo);
-      expect(SoloMode.blitz.recordMode, MatchRecord.modeBlitz);
-      expect(SoloMode.survival.recordMode, MatchRecord.modeSurvival);
-      expect(MatchRecord.isSolo(MatchRecord.modeBlitz), isTrue);
-      expect(MatchRecord.isSolo(MatchRecord.modeDuel), isFalse);
+    test('Regeln heißen klassisch, blitz und survival', () {
+      expect(RunRule.classic.name, 'classic');
+      expect(RunRule.blitz.name, 'blitz');
+      expect(RunRule.survival.name, 'survival');
+    });
+
+    test('eine Wiederholung nutzt dieselben Fragen wie der erste Lauf', () {
+      final pool = _pool(12);
+      final engine = SoloEngine(random: Random(11), memory: PlayMemory());
+      final first = engine.start(mode: RunRule.blitz, pool: pool);
+      final second = sameDeckRun(first);
+      expect(
+        second.deck.map((q) => q.question.id),
+        first.deck.map((q) => q.question.id),
+      );
+      expect(second.answers, isEmpty);
+      expect(second.index, 0);
     });
   });
 
-  group('Einzelspieler', () {
+  group('Klassisch solo', () {
     test('spielt zehn Fragen aus der gewählten Kategorie', () {
       final pool = _pool(12, categories: 2);
       final engine = SoloEngine(random: Random(1), memory: PlayMemory());
       final cat = pool.categories.first;
-      final s = engine.start(mode: SoloMode.single, pool: pool, category: cat);
+      final s = engine.start(mode: RunRule.classic, pool: pool, category: cat);
 
       expect(s.deck, hasLength(SoloRules.singleQuestionCount));
       expect(s.deck.every((q) => q.categoryName == cat.name), isTrue);
@@ -61,7 +71,7 @@ void main() {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(2), memory: PlayMemory());
       var s = engine.start(
-        mode: SoloMode.single,
+        mode: RunRule.classic,
         pool: pool,
         category: pool.categories.first,
       );
@@ -74,11 +84,11 @@ void main() {
       expect(SoloScoring.score(s.mode, s.answers).correct, 6);
     });
 
-    test('falsche Antworten beenden den Einzelspieler nicht', () {
+    test('falsche Antworten beenden den klassischen Lauf nicht', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(3), memory: PlayMemory());
       var s = engine.start(
-        mode: SoloMode.single,
+        mode: RunRule.classic,
         pool: pool,
         category: pool.categories.first,
       );
@@ -92,7 +102,7 @@ void main() {
     test('endet beim ersten Fehler, erst nach dem Weiter', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(4), memory: PlayMemory());
-      var s = engine.start(mode: SoloMode.survival, pool: pool);
+      var s = engine.start(mode: RunRule.survival, pool: pool);
 
       s = engine.next(_answer(engine, s, correct: true));
       s = engine.next(_answer(engine, s, correct: true));
@@ -115,7 +125,7 @@ void main() {
     test('falsche Antwort kostet einen Punkt und endet nicht', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(5), memory: PlayMemory());
-      var s = engine.start(mode: SoloMode.blitz, pool: pool);
+      var s = engine.start(mode: RunRule.blitz, pool: pool);
 
       s = engine.next(_answer(engine, s, correct: true));
       s = engine.next(_answer(engine, s, correct: false));
@@ -132,7 +142,7 @@ void main() {
     test('Zeitende beendet die Runde, die offene Frage zählt nicht', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(6), memory: PlayMemory());
-      var s = engine.start(mode: SoloMode.blitz, pool: pool);
+      var s = engine.start(mode: RunRule.blitz, pool: pool);
       s = engine.next(_answer(engine, s, correct: true));
       s = engine.endByTime(s);
 
@@ -144,7 +154,7 @@ void main() {
     test('endet, sobald der Stapel aufgebraucht ist', () {
       final pool = _pool(5);
       final engine = SoloEngine(random: Random(7), memory: PlayMemory());
-      var s = engine.start(mode: SoloMode.blitz, pool: pool);
+      var s = engine.start(mode: RunRule.blitz, pool: pool);
       expect(s.deck, hasLength(5));
 
       for (var i = 0; i < 5; i++) {
@@ -159,7 +169,7 @@ void main() {
     test('ein zweiter Tipp auf dieselbe Frage zählt nicht', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(8), memory: PlayMemory());
-      var s = engine.start(mode: SoloMode.blitz, pool: pool);
+      var s = engine.start(mode: RunRule.blitz, pool: pool);
       final q = s.current!;
       s = engine.answer(s, chosenIndex: q.correctIndex, timeMs: 500);
       s = engine.answer(s, chosenIndex: (q.correctIndex + 1) % 4, timeMs: 600);
@@ -170,14 +180,14 @@ void main() {
     test('Weiter ohne Antwort tut nichts', () {
       final pool = _pool(12);
       final engine = SoloEngine(random: Random(9), memory: PlayMemory());
-      final s = engine.start(mode: SoloMode.survival, pool: pool);
+      final s = engine.start(mode: RunRule.survival, pool: pool);
       expect(engine.next(s).index, 0);
     });
 
-    test('Einzelspieler ohne Kategorie wird abgelehnt', () {
+    test('Klassisch ohne Kategorie wird abgelehnt', () {
       final engine = SoloEngine(random: Random(10), memory: PlayMemory());
       expect(
-        () => engine.start(mode: SoloMode.single, pool: _pool(12)),
+        () => engine.start(mode: RunRule.classic, pool: _pool(12)),
         throwsArgumentError,
       );
     });
