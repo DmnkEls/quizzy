@@ -3,22 +3,32 @@ import 'dart:math';
 import '../../data/models/answered_question.dart';
 import '../../data/models/player.dart';
 import '../../data/models/question.dart';
+import '../pool/play_memory.dart';
 import '../pool/question_pool.dart';
 import 'match_config.dart';
 import 'match_state.dart';
 
 /// Pure game logic of the classic mode (plan section 5). Every method takes
 /// a state and returns the next one. [random] is injectable for tests.
+///
+/// With a [memory] the engine prefers categories and questions that were
+/// not used for the longest time and records what it used in it.
 class MatchEngine {
-  MatchEngine({this.config = const MatchConfig(), Random? random})
-    : random = random ?? Random();
+  MatchEngine({
+    this.config = const MatchConfig(),
+    Random? random,
+    PlayMemory? memory,
+  }) : random = random ?? Random(),
+       memory = memory ?? PlayMemory();
 
   final MatchConfig config;
   final Random random;
+  final PlayMemory memory;
 
-  /// Starts a match: [starter] picks one of up to 4 random categories.
-  /// Categories with enough questions for distinct joker options are
-  /// preferred.
+  /// Starts a match: [starter] picks one of up to 4 categories. Categories
+  /// that were not played (and then not offered) for the longest time come
+  /// first; among equals, those with enough questions for distinct joker
+  /// options, then chance.
   MatchState start({
     required List<Player> players,
     required QuestionPool pool,
@@ -31,14 +41,23 @@ class MatchEngine {
     if (playable.isEmpty) {
       throw StateError('No playable category in the pool.');
     }
-    final ideal = playable
-        .where((c) => c.questions.length >= config.idealQuestionsPerCategory)
-        .toList();
-    final rest = playable.where((c) => !ideal.contains(c)).toList();
-    final options = [
-      ..._shuffled(ideal),
-      ..._shuffled(rest),
-    ].take(config.categoryOptions).toList();
+    final tie = {for (final c in playable) c: random.nextDouble()};
+    final ranked = [...playable]
+      ..sort((a, b) {
+        final played = memory
+            .categoryLastPlayed(a.id)
+            .compareTo(memory.categoryLastPlayed(b.id));
+        if (played != 0) return played;
+        final offered = memory
+            .categoryLastUsed(a.id)
+            .compareTo(memory.categoryLastUsed(b.id));
+        if (offered != 0) return offered;
+        final ideal = (_isIdeal(a) ? 0 : 1).compareTo(_isIdeal(b) ? 0 : 1);
+        if (ideal != 0) return ideal;
+        return tie[a]!.compareTo(tie[b]!);
+      });
+    final options = ranked.take(config.categoryOptions).toList();
+    memory.markCategoriesOffered(options.map((c) => c.id));
     return MatchState(
       config: config,
       players: players,
@@ -53,7 +72,17 @@ class MatchEngine {
   MatchState chooseCategory(MatchState s, String categoryId) {
     _expect(s, MatchPhase.categoryPick);
     final category = s.categoryOptions.firstWhere((c) => c.id == categoryId);
-    final all = _shuffled(category.questions);
+    // Fresh questions first, then the ones shown longest ago.
+    final lastUsed = {
+      for (final q in category.questions)
+        q: memory.questionLastUsed(q.fingerprint),
+    };
+    final tie = {for (final q in category.questions) q: random.nextDouble()};
+    final all = [...category.questions]
+      ..sort((a, b) {
+        final used = lastUsed[a]!.compareTo(lastUsed[b]!);
+        return used != 0 ? used : tie[a]!.compareTo(tie[b]!);
+      });
     final shared = all.take(config.randomQuestions).toList();
     final rest = all.skip(config.randomQuestions).toList();
     final first = rest.take(config.jokerOptions).toList();
@@ -67,6 +96,11 @@ class MatchEngine {
       second = first;
     }
     final chooser = s.currentPlayer;
+    memory
+      ..markCategoryPlayed(category.id)
+      ..markQuestionsShown(
+        [...shared, ...first, ...second].map((q) => q.fingerprint),
+      );
     return s.copyWith(
       phase: MatchPhase.jokerPick,
       category: category,
@@ -183,6 +217,9 @@ class MatchEngine {
       isJoker: isJoker,
     );
   }
+
+  bool _isIdeal(PoolCategory c) =>
+      c.questions.length >= config.idealQuestionsPerCategory;
 
   List<T> _shuffled<T>(List<T> list) => [...list]..shuffle(random);
 

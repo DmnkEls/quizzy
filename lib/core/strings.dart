@@ -198,7 +198,12 @@ abstract final class S {
   static const String promptTopic = 'Thema';
   static const String promptTopicHint = 'z. B. Filme der 90er';
   static const String promptTopicMissing = 'Bitte ein Thema eingeben.';
-  static String promptCategories(int n) => 'Kategorien: $n';
+  static const String promptCategoriesPick = 'Kategorien';
+  static const String promptNewCategory = 'Neue Kategorie';
+  static const String promptNewCategoryHint = 'z. B. Kino-Klassiker';
+  static const String promptAddCategory = 'Kategorie hinzufügen';
+  static const String promptCategoriesHint =
+      'Wähle bestehende Kategorien oder tippe neue. Ohne Auswahl sucht die KI passende aus.';
   static String promptQuestions(int n) => 'Fragen pro Kategorie: $n';
   static const String promptDifficulty = 'Schwierigkeit';
   static const String promptEasy = 'leicht';

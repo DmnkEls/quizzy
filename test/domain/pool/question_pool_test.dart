@@ -14,6 +14,15 @@ void main() {
     expect(pool.categories.single.questions, hasLength(10));
   });
 
+  test('categories differing only in wording or order are merged', () {
+    final pool = QuestionPool.fromSets([
+      questionSet('a', [category('Wissenschaft & Natur', 5, prefix: 'a')]),
+      questionSet('b', [category('Natur und Wissenschaft', 5, prefix: 'b')]),
+    ]);
+    expect(pool.categories, hasLength(1));
+    expect(pool.categories.single.questions, hasLength(10));
+  });
+
   test('duplicate questions appear once', () {
     final dup = question('x', text: 'Gleiche Frage');
     final pool = QuestionPool.fromSets([

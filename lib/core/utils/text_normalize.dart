@@ -30,3 +30,18 @@ String slugify(String input) {
   final slug = normalizeText(input).replaceAll(' ', '-');
   return slug.isEmpty ? 'kategorie' : slug;
 }
+
+const Set<String> _fillerWords = {'und', 'and', 'der', 'die', 'das'};
+
+/// Key that treats category names as equal when they only differ in case,
+/// punctuation, "&"/"und" or word order, e.g. "Wissenschaft & Natur" and
+/// "Natur und Wissenschaft".
+String categoryKey(String name) {
+  final words =
+      normalizeText(name)
+          .split(' ')
+          .where((w) => w.isNotEmpty && !_fillerWords.contains(w))
+          .toList()
+        ..sort();
+  return words.isEmpty ? slugify(name) : words.join('-');
+}

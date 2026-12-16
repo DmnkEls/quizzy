@@ -10,6 +10,7 @@ import '../../domain/match/match_config.dart';
 import '../../domain/match/match_engine.dart';
 import '../../domain/match/match_state.dart';
 import '../../domain/match/scoring.dart';
+import '../../domain/pool/play_memory.dart';
 import '../../domain/pool/question_pool.dart';
 
 /// The running local match, `null` when no match is active.
@@ -35,11 +36,13 @@ class LocalMatchController extends Notifier<MatchState?> {
     MatchConfig config = const MatchConfig(),
     int starter = 0,
     Random? random,
+    PlayMemory? memory,
   }) {
-    _engine = MatchEngine(config: config, random: random);
+    _engine = MatchEngine(config: config, random: random, memory: memory);
     _pool = pool;
     _saved = false;
     state = _engine!.start(players: players, pool: pool, starter: starter);
+    _saveMemory();
   }
 
   /// New match with the same players and sets; the other player starts.
@@ -54,9 +57,13 @@ class LocalMatchController extends Notifier<MatchState?> {
       pool: pool,
       starter: 1 - s.starter,
     );
+    _saveMemory();
   }
 
-  void chooseCategory(String id) => _apply((e, s) => e.chooseCategory(s, id));
+  void chooseCategory(String id) {
+    _apply((e, s) => e.chooseCategory(s, id));
+    _saveMemory();
+  }
 
   void chooseJoker(String questionId) =>
       _apply((e, s) => e.chooseJoker(s, questionId));
@@ -87,6 +94,17 @@ class LocalMatchController extends Notifier<MatchState?> {
     final engine = _engine;
     if (s == null || engine == null) return;
     state = step(engine, s);
+  }
+
+  Future<void> _saveMemory() async {
+    final memory = _engine?.memory;
+    if (memory == null) return;
+    try {
+      final repo = await ref.read(playMemoryRepositoryProvider.future);
+      await repo.save(memory);
+    } on Object {
+      // Not critical: the next match just has less to go on.
+    }
   }
 
   Future<void> _saveHistory() async {
