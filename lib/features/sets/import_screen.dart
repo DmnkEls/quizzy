@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation.dart';
 import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
@@ -109,7 +110,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(S.setsSaved(name))));
-    context.go('/sets');
+    backToSets(context);
   }
 
   @override
@@ -118,7 +119,14 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final result = _result;
     final set = result?.set;
     return Scaffold(
-      appBar: AppBar(title: const Text(S.titleSetImport)),
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: S.setsBack,
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => backToSets(context),
+        ),
+        title: const Text(S.titleSetImport),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.lg),

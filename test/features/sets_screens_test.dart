@@ -188,4 +188,31 @@ void main() {
     expect(copied, contains('"format": "quizzy-set"'));
     expect(find.text(S.setsCopied), findsOneWidget);
   });
+
+  testWidgets(
+    'Set löschen: Zurück führt zur Set-Liste, die Navigation bleibt erhalten',
+    (tester) async {
+      await _open(tester, '/', [_default(), _own()]);
+      appRouter.push('/sets');
+      appRouter.push('/sets/own');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip(S.setsDelete));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(S.setsDelete).last);
+      await tester.pumpAndSettle();
+
+      expect(appRouter.routeInformationProvider.value.uri.path, '/sets');
+      expect(appRouter.canPop(), isTrue);
+    },
+  );
+
+  testWidgets('Set-Ansicht hat einen Zurück-Pfeil zur Set-Liste', (
+    tester,
+  ) async {
+    await _open(tester, '/sets/own', [_default(), _own()]);
+    await tester.tap(find.byTooltip(S.setsBack));
+    await tester.pumpAndSettle();
+    expect(appRouter.routeInformationProvider.value.uri.path, '/sets');
+  });
 }
