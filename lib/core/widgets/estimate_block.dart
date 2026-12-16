@@ -44,10 +44,7 @@ class _EstimateInputState extends State<EstimateInput> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           textAlign: TextAlign.center,
           style: textTheme.headlineMedium?.copyWith(color: AppColors.gold),
-          decoration: InputDecoration(
-            hintText: S.netEstimateHint,
-            suffixText: widget.unit,
-          ),
+          decoration: InputDecoration(suffixText: widget.unit),
           onSubmitted: (_) => _submit(),
         ),
         const SizedBox(height: AppSpacing.md),

@@ -591,10 +591,7 @@ class _QuestionViewState extends ConsumerState<_QuestionView>
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           textAlign: TextAlign.center,
           style: textTheme.headlineMedium?.copyWith(color: AppColors.gold),
-          decoration: InputDecoration(
-            hintText: S.netEstimateHint,
-            suffixText: question.unit,
-          ),
+          decoration: InputDecoration(suffixText: question.unit),
           onSubmitted: (_) => _submitEstimate(),
         ),
         const SizedBox(height: AppSpacing.md),
