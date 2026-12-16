@@ -488,7 +488,6 @@
     input.type = 'text';
     input.inputMode = 'decimal';
     input.autocomplete = 'off';
-    input.placeholder = 'Deine Schätzung';
     input.id = 'estimate-input';
     const row = el('div', 'estimate-row', '');
     const label = el('span', 'estimate-unit', unit);
