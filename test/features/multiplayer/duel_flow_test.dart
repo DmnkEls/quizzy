@@ -155,12 +155,13 @@ void main() {
         'Revanche-Lobby',
       );
       expect(hs().players.length, 2);
-      for (var i = 0; i < 100 && hs().phase != NetPhase.chooseCategory; i++) {
+      for (var i = 0; i < 100 && cs().phase != NetPhase.chooseCategory; i++) {
         await host.startMatch();
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
-      expect(hs().phase, NetPhase.chooseCategory);
-      await _waitFor(() => cs().phase == NetPhase.waitCategory, 'Revanche');
+      // The choice alternates: in the Revanche the client picks the category.
+      expect(cs().phase, NetPhase.chooseCategory);
+      await _waitFor(() => hs().phase == NetPhase.waitCategory, 'Revanche');
     },
   );
 }

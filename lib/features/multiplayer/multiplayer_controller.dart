@@ -402,15 +402,18 @@ class _Room {
   final String hostId;
   final List<NetPlayer> seats = [];
 
-  /// Current round, counted from 0.
+  /// Current round, counted from 0, and the number of the match in this room
+  /// (each Revanche counts up).
   int round = 0;
+  int matchNo = 0;
 
   /// Category options of every round, and the answers of finished rounds.
   List<List<PoolCategory>> roundOptions = const [];
   final Map<String, List<AnsweredQuestion>> totals = {};
 
-  /// The seat that chooses the category of the current round.
-  int get chooser => seats.isEmpty ? 0 : round % seats.length;
+  /// The seat that chooses the category of the current round. The choice
+  /// alternates between the players, also from match to match.
+  int get chooser => seats.isEmpty ? 0 : (round + matchNo) % seats.length;
 
   /// Category summaries per player (names, fingerprints, no texts).
   final Map<String, List<Map<String, dynamic>>> summaries = {};
@@ -446,6 +449,7 @@ class _Room {
     'mode': mode.name,
     'rule': rule.name,
     'round': round,
+    'matchNo': matchNo,
     'roundOptions': [
       for (final r in roundOptions) [for (final c in r) _categoryToJson(c)],
     ],
@@ -509,6 +513,7 @@ class _Room {
       hostId: json['hostId'] as String,
     )..port = (json['port'] as num?)?.toInt() ?? lanDefaultPort;
     room.round = (json['round'] as num?)?.toInt() ?? 0;
+    room.matchNo = (json['matchNo'] as num?)?.toInt() ?? 0;
     room.roundOptions = [
       for (final r in (json['roundOptions'] as List?) ?? const [])
         [for (final c in r as List) _categoryFromJson(map(c))],
@@ -1743,6 +1748,7 @@ class NetController extends Notifier<NetState> {
     if (!_isHost || room == null || room.phase != _RoomPhase.finished) return;
     room
       ..phase = _RoomPhase.lobby
+      ..matchNo += 1
       ..round = 0
       ..roundOptions = []
       ..options = []

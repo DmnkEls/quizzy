@@ -464,4 +464,5 @@ abstract final class S {
   static const String netRematch = 'Revanche';
   static const String netWaitHostRematch =
       'Der Host startet die Revanche in der Lobby.';
+  static const String netNameMissing = 'Bitte gib deinen Namen ein.';
 }
