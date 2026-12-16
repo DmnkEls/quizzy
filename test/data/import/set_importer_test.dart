@@ -29,8 +29,8 @@ void main() {
     ]);
     expect(set.categories.every((c) => c.questions.length == 10), isTrue);
     final first = set.categories.first.questions.first;
-    expect(first.correct, 'ZA/UM');
-    expect(first.wrong, [
+    expect(first.answers, [
+      'ZA/UM',
       'Larian Studios',
       'Obsidian Entertainment',
       'CD Projekt Red',
