@@ -1,0 +1,146 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/strings.dart';
+import '../../core/theme/colors.dart';
+import '../../core/theme/spacing.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/primary_button.dart';
+import '../../core/widgets/section_header.dart';
+import 'multiplayer_controller.dart';
+import 'transport/lan_transport.dart';
+
+/// Start of a networked match: create a room or join one by its address.
+class NetEntryScreen extends ConsumerStatefulWidget {
+  const NetEntryScreen({super.key, required this.mode});
+
+  final NetMode mode;
+
+  @override
+  ConsumerState<NetEntryScreen> createState() => _NetEntryScreenState();
+}
+
+class _NetEntryScreenState extends ConsumerState<NetEntryScreen> {
+  final TextEditingController _name = TextEditingController();
+  final TextEditingController _address = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _address.dispose();
+    super.dispose();
+  }
+
+  String get _playerName {
+    final name = _name.text.trim();
+    return name.isEmpty ? S.netDefaultName : name;
+  }
+
+  Future<void> _create() async {
+    setState(() => _busy = true);
+    final controller = ref.read(netControllerProvider.notifier);
+    await controller.createRoom(name: _playerName, mode: widget.mode);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _openRoom();
+  }
+
+  Future<void> _join() async {
+    if (_address.text.trim().isEmpty) {
+      _showMessage(S.netAddressMissing);
+      return;
+    }
+    setState(() => _busy = true);
+    final controller = ref.read(netControllerProvider.notifier);
+    await controller.joinRoom(
+      name: _playerName,
+      address: _address.text,
+      port: lanDefaultPort,
+    );
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _openRoom();
+  }
+
+  void _openRoom() {
+    final phase = ref.read(netControllerProvider).phase;
+    if (phase == NetPhase.aborted) {
+      _showMessage(ref.read(netControllerProvider).error);
+      return;
+    }
+    context.push('/play/net/room');
+  }
+
+  void _showMessage(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mode = widget.mode;
+    return Scaffold(
+      appBar: AppBar(title: Text(mode.label)),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          TextField(
+            controller: _name,
+            maxLength: 20,
+            decoration: const InputDecoration(labelText: S.netNameLabel),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netCreateTitle),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  S.netCreateText(mode.minPlayers, mode.maxPlayers),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: AppColors.textMuted),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                PrimaryButton(
+                  label: S.netCreate,
+                  icon: Icons.wifi_tethering,
+                  onPressed: _busy ? null : _create,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(S.netJoinTitle),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: _address,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: S.netAddressLabel,
+                    hintText: S.netAddressExample,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                PrimaryButton(
+                  label: S.netJoin,
+                  icon: Icons.login,
+                  onPressed: _busy ? null : _join,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            S.netNetworkHint,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -8,6 +8,9 @@ import '../features/sets/sets_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/local_match/local_game_screen.dart';
 import '../features/local_match/setup_screen.dart';
+import '../features/multiplayer/multiplayer_controller.dart';
+import '../features/multiplayer/net_entry_screen.dart';
+import '../features/multiplayer/net_room_screen.dart';
 import '../features/mode_select/mode_select_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../features/result/result_screen.dart';
@@ -25,6 +28,16 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/play',
       builder: (context, state) => const ModeSelectScreen(),
+    ),
+    GoRoute(
+      path: '/play/net',
+      builder: (context, state) => NetEntryScreen(
+        mode: NetMode.parse(state.uri.queryParameters['mode']),
+      ),
+    ),
+    GoRoute(
+      path: '/play/net/room',
+      builder: (context, state) => const NetRoomScreen(),
     ),
     GoRoute(
       path: '/play/local/setup',

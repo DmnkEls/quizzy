@@ -238,4 +238,74 @@ abstract final class S {
     3 => difficultyHard,
     _ => difficultyMedium,
   };
+
+  // Mehrspieler (Duell und Party über das lokale Netzwerk)
+  static const String netNameLabel = 'Dein Name';
+  static const String netDefaultName = 'Spieler';
+  static const String netCreateTitle = 'Spiel erstellen';
+  static const String netJoinTitle = 'Beitreten';
+  static const String netCreate = 'Raum öffnen';
+  static const String netJoin = 'Beitreten';
+  static const String netAddressLabel = 'Adresse des Hosts';
+  static const String netAddressExample = 'z. B. 192.168.43.1';
+  static const String netAddressMissing =
+      'Bitte die Adresse des Hosts eingeben.';
+  static const String netNetworkHint =
+      'Alle Geräte müssen im selben WLAN oder im Hotspot eines Handys sein. '
+      'Kein Internet nötig.';
+  static String netCreateText(int min, int max) => min == max
+      ? 'Du öffnest den Raum. Es spielen genau $min Spieler.'
+      : 'Du öffnest den Raum. Es spielen $min bis $max Spieler.';
+  static const String netTitleLobby = 'Lobby';
+  static const String netPlayers = 'Spieler';
+  static const String netHostBadge = 'Host';
+  static const String netYou = '(du)';
+  static const String netAddressesTitle = 'Die anderen verbinden sich mit';
+  static const String netAddressHint =
+      'Gib eine dieser Adressen auf den anderen Geräten ein.';
+  static const String netStart = 'Spiel starten';
+  static const String netWaitHost = 'Warte, bis der Host das Spiel startet …';
+  static const String netNeedDuel = 'Das Duell braucht genau 2 Spieler.';
+  static const String netNeedParty = 'Die Party braucht 3 bis 8 Spieler.';
+  static const String netNotReady = 'Noch nicht alle Spieler sind bereit.';
+  static const String netConnecting = 'Verbinde mit dem Host …';
+  static const String netLoading = 'Fragen werden vorbereitet …';
+  static const String netChooseCategory = 'Wähle eine Kategorie';
+  static String netWaitCategory(String name) => '$name wählt die Kategorie …';
+  static String netQuestionCount(int count) => '$count Fragen';
+  static String netJokerFor(String name) => 'Wähle eine Gegnerfrage für $name';
+  static String netJokerHint(int points) =>
+      'Richtig beantwortet bringt sie $points Punkte.';
+  static const String netWaitJoker =
+      'Warte, bis alle ihre Gegnerfrage gewählt haben …';
+  static const String netWaitOthers = 'Warte auf die anderen Spieler …';
+  static String netProgress(String counts) => 'Beantwortet: $counts';
+  static const String netTimeHint = 'Tippe die Antwort an. Die Zeit läuft.';
+  static String netQuestionProgress(int current, int total) =>
+      'Frage $current von $total';
+  static const String netNext = 'Weiter';
+  static const String netDraw = 'Unentschieden';
+  static String netWinner(String name) => '$name gewinnt';
+  static const String netShowQuestions = 'Fragen ansehen';
+  static const String netBackToHome = 'Zur Startseite';
+  static const String netNoAnswer = 'Keine Antwort (Zeit abgelaufen)';
+  static String netYourAnswer(String answer) => 'Gewählt: $answer';
+  static String netRightAnswer(String answer) => 'Richtig: $answer';
+  static String netScoreDetail(int correct, int wrong) =>
+      '$correct richtig · $wrong falsch';
+  static String netPoints(int points) => '$points Punkte';
+  static const String netLeave = 'Verlassen';
+  static const String netLeaveText =
+      'Das Spiel wird für alle Mitspieler beendet.';
+  static const String netErrorStart =
+      'Der Raum konnte nicht geöffnet werden. Prüfe das WLAN oder den Hotspot.';
+  static const String netErrorConnect =
+      'Keine Verbindung. Prüfe Adresse, WLAN und Hotspot.';
+  static const String netErrorLost = 'Die Verbindung wurde unterbrochen.';
+  static const String netErrorRunning = 'Das Spiel läuft schon.';
+  static const String netErrorFull = 'Der Raum ist voll.';
+  static const String netErrorNoCategory =
+      'Es gibt keine Kategorie mit genug Fragen. Aktiviere ein weiteres Set.';
+  static String netErrorLeft(String name) =>
+      '$name hat die Verbindung verloren. Das Spiel ist beendet.';
 }

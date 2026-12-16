@@ -5,7 +5,7 @@ import '../../core/strings.dart';
 import '../../core/theme/colors.dart';
 import '../../core/theme/spacing.dart';
 
-/// Modusauswahl. Nur „Lokal“ ist in Schritt 1 aktiv, die übrigen zeigen „Bald verfügbar“.
+/// Modusauswahl. Einzelspieler zeigt „Bald verfügbar“, die übrigen Modi sind aktiv.
 class ModeSelectScreen extends StatelessWidget {
   const ModeSelectScreen({super.key});
 
@@ -24,9 +24,17 @@ class ModeSelectScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const _ModeCard(title: S.modeSingle, enabled: false),
           const SizedBox(height: AppSpacing.md),
-          const _ModeCard(title: S.modeDuel, enabled: false),
+          _ModeCard(
+            title: S.modeDuel,
+            enabled: true,
+            onTap: () => context.push('/play/net?mode=duel'),
+          ),
           const SizedBox(height: AppSpacing.md),
-          const _ModeCard(title: S.modeParty, enabled: false),
+          _ModeCard(
+            title: S.modeParty,
+            enabled: true,
+            onTap: () => context.push('/play/net?mode=party'),
+          ),
         ],
       ),
     );
