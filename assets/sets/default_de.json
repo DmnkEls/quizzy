@@ -1018,7 +1018,7 @@
             "Barentssee",
             "Ostsee"
           ],
-          "explanation": "Die Nordsee grenzt an neun Staaten.",
+          "explanation": "Die Nordsee grenzt unter anderem an Großbritannien, Norwegen, Dänemark, Deutschland und die Niederlande.",
           "difficulty": 2
         },
         {
@@ -1770,12 +1770,12 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Stadt liegt auf der Insel Kreta?",
+          "question": "Welche Stadt ist die größte Stadt der Insel Kreta?",
           "correct": "Heraklion",
           "wrong": [
-            "Rhodos",
-            "Patras",
-            "Chania"
+            "Chania",
+            "Rethymno",
+            "Agios Nikolaos"
           ],
           "explanation": "Heraklion ist die größte Stadt Kretas.",
           "difficulty": 2
@@ -1803,14 +1803,14 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Land liegt südlich der USA?",
+          "question": "Welches Land grenzt im Süden direkt an die USA?",
           "correct": "Mexiko",
           "wrong": [
             "Kanada",
             "Kuba",
-            "Guatemala"
+            "Bahamas"
           ],
-          "explanation": "Mexiko grenzt im Süden der USA an.",
+          "explanation": "Mexiko teilt mit den USA eine rund 3.100 Kilometer lange Landgrenze.",
           "difficulty": 1
         },
         {
@@ -1913,14 +1913,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Fluss ist der längste der USA?",
+          "question": "Welcher Fluss ist der längste Nebenfluss des Mississippi?",
           "correct": "Missouri",
           "wrong": [
-            "Mississippi",
             "Ohio",
-            "Colorado"
+            "Arkansas",
+            "Illinois"
           ],
-          "explanation": "Der Missouri gilt als längster Fluss des Landes, mit dem Mississippi zusammen.",
+          "explanation": "Der Missouri ist mit rund 3.700 Kilometern der längste Nebenfluss des Mississippi.",
           "difficulty": 3
         },
         {
@@ -1997,7 +1997,7 @@
             "Serbien",
             "Bosnien und Herzegowina"
           ],
-          "explanation": "Ljubljana liegt in den Julischen Alpen am Fluss Ljubljanica.",
+          "explanation": "Ljubljana liegt im Becken der Ljubljanica am Alpenrand.",
           "difficulty": 2
         },
         {
@@ -2424,7 +2424,7 @@
           "wrong": [
             "Gardasee",
             "Comersee",
-            "Luganersee"
+            "Vierwaldstätter See"
           ],
           "explanation": "Der Lago Maggiore liegt zwischen Schweiz und Italien.",
           "difficulty": 3
@@ -2507,14 +2507,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Berg ist der höchste Vulkan Europas?",
+          "question": "Welcher Vulkan ist der höchste aktive Vulkan Europas?",
           "correct": "Ätna",
           "wrong": [
             "Vesuv",
             "Stromboli",
             "Hekla"
           ],
-          "explanation": "Der Ätna auf Sizilien ist der höchste aktive Vulkan Europas.",
+          "explanation": "Der Ätna auf Sizilien ist mit rund 3.300 Metern der höchste aktive Vulkan Europas.",
           "difficulty": 2
         },
         {
@@ -2569,7 +2569,7 @@
             "Lindau",
             "Bregenz"
           ],
-          "explanation": "Konstanz liegt am Ende des Bodensees.",
+          "explanation": "Konstanz ist mit rund 85.000 Einwohnern die größte Stadt am Bodensee.",
           "difficulty": 3
         }
       ]
@@ -3008,17 +3008,6 @@
           "difficulty": 2
         },
         {
-          "question": "In welchem Jahr trat die DDR der Bundesrepublik bei?",
-          "correct": "1990",
-          "wrong": [
-            "1989",
-            "1991",
-            "1985"
-          ],
-          "explanation": "Am 3. Oktober 1990 wurde die Deutsche Einheit vollzogen.",
-          "difficulty": 1
-        },
-        {
           "question": "In welchem Jahr wurde die Berliner Mauer gebaut?",
           "correct": "1961",
           "wrong": [
@@ -3195,14 +3184,14 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Stadt war Hauptstadt des Osmanischen Reiches?",
+          "question": "Welche Stadt war ab 1453 Hauptstadt des Osmanischen Reiches?",
           "correct": "Istanbul",
           "wrong": [
             "Bursa",
             "Ankara",
             "Edirne"
           ],
-          "explanation": "Konstantinopel wurde 1453 von den Osmanen erobert.",
+          "explanation": "Nach der Eroberung 1453 machten die Osmanen Konstantinopel, heute Istanbul, zu ihrer Hauptstadt.",
           "difficulty": 2
         },
         {
@@ -3360,26 +3349,15 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Stadt war die Hauptstadt des antiken Ägyptens unter Ramses II.?",
+          "question": "Welche Residenzstadt ließ Ramses II. im östlichen Nildelta errichten?",
           "correct": "Pi-Ramesse",
           "wrong": [
             "Theben",
             "Memphis",
             "Amarna"
           ],
-          "explanation": "Pi-Ramesse wurde im Nildelta als Residenzstadt errichtet.",
+          "explanation": "Pi-Ramesse wurde als Residenzstadt im Nildelta errichtet.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Pharaonen-Grab wurde 1922 entdeckt und war ein fast unversehrtes Königsgrab?",
-          "correct": "Grab des Tutanchamun",
-          "wrong": [
-            "Grab des Ramses II.",
-            "Grab der Hatschepsut",
-            "Grab des Echnaton"
-          ],
-          "explanation": "Howard Carter fand das Grab nahezu unberührt.",
-          "difficulty": 2
         },
         {
           "question": "Wer war die letzte Pharaonin Ägyptens?",
@@ -3629,7 +3607,7 @@
           "wrong": [
             "Florian Geyer",
             "Götz von Berlichingen",
-            "Michael Kohlhase"
+            "Michael Kohlhaas"
           ],
           "explanation": "Müntzer wurde nach der Niederlage bei Frankenhausen hingerichtet.",
           "difficulty": 3
@@ -3866,7 +3844,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Politiker führte Indien in die Unabhängigkeit 1947?",
+          "question": "Wer wurde 1947 der erste Premierminister des unabhängigen Indiens?",
           "correct": "Jawaharlal Nehru",
           "wrong": [
             "Mohammed Ali Jinnah",
@@ -3932,7 +3910,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wie hießen die Zeitabschnitte nach dem Kriegsende in Deutschland, die die Besatzung durch die Siegermächte regelten?",
+          "question": "Wie nannte man die Zonen, in die Deutschland nach 1945 durch die Siegermächte aufgeteilt wurde?",
           "correct": "Besatzungszonen",
           "wrong": [
             "Protektorate",
@@ -3991,7 +3969,7 @@
           "correct": "Neues Forum",
           "wrong": [
             "Grüne Partei",
-            "Demokratischer Aufbruch",
+            "Freie Deutsche Jugend",
             "Bündnis 90"
           ],
           "explanation": "Das Neue Forum rief im September 1989 zu Reformen auf.",
@@ -4146,7 +4124,7 @@
           "wrong": [
             "1989",
             "1980",
-            "1990"
+            "1999"
           ],
           "explanation": "Die ersten freien Wahlen fanden 1994 statt.",
           "difficulty": 2
@@ -4174,7 +4152,7 @@
           "difficulty": 1
         },
         {
-          "question": "In welchem Jahr wurde Berlin als Hauptstadt des Deutschen Reiches gegründet?",
+          "question": "In welchem Jahr wurde Berlin Hauptstadt des Deutschen Reiches?",
           "correct": "1871",
           "wrong": [
             "1848",
@@ -4193,17 +4171,6 @@
             "Otto von Bismarck"
           ],
           "explanation": "Wilhelm I. wurde 1871 in Versailles zum Kaiser ausgerufen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Stadt war Hauptsitz der Hanse im Mittelalter?",
-          "correct": "Lübeck",
-          "wrong": [
-            "Bremen",
-            "Hamburg",
-            "Danzig"
-          ],
-          "explanation": "Lübeck war das Haupt der Hanse.",
           "difficulty": 2
         },
         {
@@ -4227,17 +4194,6 @@
           ],
           "explanation": "Der Maastrichter Vertrag trat 1993 in Kraft.",
           "difficulty": 3
-        },
-        {
-          "question": "In welchem Jahr fiel die Mauer in Berlin tatsächlich?",
-          "correct": "1989",
-          "wrong": [
-            "1961",
-            "1990",
-            "1987"
-          ],
-          "explanation": "Am 9. November 1989 wurden die Grenzübergänge geöffnet.",
-          "difficulty": 1
         },
         {
           "question": "Wer war der erste Präsident des Europäischen Parlaments nach der ersten Direktwahl 1979?",
@@ -4482,14 +4438,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Familie stellte die englischen Könige aus dem Haus Hannover im 18. Jahrhundert?",
-          "correct": "Welfen",
+          "question": "Welches Haus stellte ab 1714 die britischen Könige?",
+          "correct": "Haus Hannover",
           "wrong": [
             "Stuart",
             "Tudor",
             "Windsor"
           ],
-          "explanation": "Die Welfen stellten ab 1714 die britischen Könige.",
+          "explanation": "Mit Georg I. stellte das Haus Hannover ab 1714 die britischen Könige; es gehört zu den Welfen.",
           "difficulty": 3
         },
         {
@@ -4513,17 +4469,6 @@
           ],
           "explanation": "In Edgehill begann 1642 der Englische Bürgerkrieg.",
           "difficulty": 3
-        },
-        {
-          "question": "Wer war der Anführer der Puritaner im Englischen Bürgerkrieg?",
-          "correct": "Oliver Cromwell",
-          "wrong": [
-            "Karl I.",
-            "Thomas Fairfax",
-            "John Pym"
-          ],
-          "explanation": "Cromwell wurde später Lord Protector.",
-          "difficulty": 2
         },
         {
           "question": "Wer war Lord Protector im England des 17. Jahrhunderts?",
@@ -4614,18 +4559,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wann wurde das Deutsche Reich nach dem Ersten Weltkrieg zur Republik?",
-          "correct": "1918",
-          "wrong": [
-            "1919",
-            "1923",
-            "1933"
-          ],
-          "explanation": "Die Republik wurde im November 1918 ausgerufen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Herrscher rief den Ersten Kreuzzug aus?",
+          "question": "Wer rief 1095 zum Ersten Kreuzzug auf?",
           "correct": "Papst Urban II.",
           "wrong": [
             "Karl der Große",
@@ -4634,17 +4568,6 @@
           ],
           "explanation": "Papst Urban II. rief 1095 zum Kreuzzug auf.",
           "difficulty": 3
-        },
-        {
-          "question": "Wer führte die Reformation in England an und gründete die anglikanische Kirche?",
-          "correct": "Heinrich VIII.",
-          "wrong": [
-            "Eduard VI.",
-            "Maria I.",
-            "Elisabeth I."
-          ],
-          "explanation": "Heinrich VIII. trennte sich von Rom.",
-          "difficulty": 2
         },
         {
           "question": "Welches Ereignis begann 1914 mit dem Attentat in Sarajevo?",
@@ -4658,17 +4581,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wer war der Gegner Ludwigs XIV. im Spanischen Erbfolgekrieg?",
-          "correct": "Habsburger",
-          "wrong": [
-            "Osmanen",
-            "Russland",
-            "Schweden"
-          ],
-          "explanation": "Der Krieg wurde zwischen Frankreich und den Habsburgern geführt.",
-          "difficulty": 3
-        },
-        {
           "question": "Wer gründete die Stadt Konstantinopel als neue Hauptstadt des Römischen Reiches?",
           "correct": "Konstantin der Große",
           "wrong": [
@@ -4680,17 +4592,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Herrscher ließ die Chinesische Mauer im Wesentlichen bauen?",
-          "correct": "Qin Shi Huangdi",
-          "wrong": [
-            "Dschingis Khan",
-            "Kublai Khan",
-            "Kaiser Wu"
-          ],
-          "explanation": "Qin Shi Huangdi vereinte China und ließ Mauerabschnitte verbinden.",
-          "difficulty": 3
-        },
-        {
           "question": "Wer war der erste Herrscher des Mongolenreiches, der Großkhan wurde?",
           "correct": "Dschingis Khan",
           "wrong": [
@@ -4700,17 +4601,6 @@
           ],
           "explanation": "Dschingis Khan vereinte die mongolischen Stämme.",
           "difficulty": 1
-        },
-        {
-          "question": "In welchem Jahr endete der Westfälische Friede den Dreißigjährigen Krieg?",
-          "correct": "1648",
-          "wrong": [
-            "1618",
-            "1555",
-            "1700"
-          ],
-          "explanation": "Der Westfälische Frieden wurde 1648 geschlossen.",
-          "difficulty": 2
         },
         {
           "question": "Wer war der erste König von Frankreich aus der Dynastie der Kapetinger?",
@@ -6391,14 +6281,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Gesetz beschreibt die Ausdehnung von Gasen bei konstanter Temperatur?",
+          "question": "Welches Gesetz beschreibt den Zusammenhang von Druck und Volumen eines Gases bei konstanter Temperatur?",
           "correct": "Boyle-Mariotte-Gesetz",
           "wrong": [
             "Ohmsches Gesetz",
             "Hookesches Gesetz",
             "Snelliussches Gesetz"
           ],
-          "explanation": "Das Gesetz besagt, dass Druck und Volumen umgekehrt proportional sind.",
+          "explanation": "Das Boyle-Mariotte-Gesetz besagt, dass Druck und Volumen umgekehrt proportional sind.",
           "difficulty": 3
         },
         {
@@ -6479,17 +6369,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Forscher formulierte die Quantenmechanik als Mitbegründer mit Schrödinger?",
-          "correct": "Werner Heisenberg",
-          "wrong": [
-            "Albert Einstein",
-            "Niels Bohr",
-            "Paul Dirac"
-          ],
-          "explanation": "Heisenberg formulierte die Unschärferelation.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Prinzip besagt, dass Ort und Impuls eines Teilchens nicht gleichzeitig beliebig genau bekannt sein können?",
           "correct": "Unschärferelation",
           "wrong": [
@@ -6556,7 +6435,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Zucker ist der einfachste Zucker in der Biologie?",
+          "question": "Welcher Einfachzucker ist der wichtigste Energielieferant der Zelle?",
           "correct": "Glukose",
           "wrong": [
             "Saccharose",
@@ -6721,28 +6600,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Gas entsteht bei der Fotosynthese?",
-          "correct": "Sauerstoff",
-          "wrong": [
-            "Stickstoff",
-            "Kohlendioxid",
-            "Methan"
-          ],
-          "explanation": "Pflanzen geben bei der Fotosynthese Sauerstoff ab.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Wissenschaftler formulierte die Gravitationsgesetze?",
-          "correct": "Isaac Newton",
-          "wrong": [
-            "Albert Einstein",
-            "Galileo Galilei",
-            "Johannes Kepler"
-          ],
-          "explanation": "Newton beschrieb die Gravitation im 17. Jahrhundert.",
-          "difficulty": 1
-        },
-        {
           "question": "Welcher Wissenschaftler entwickelte die Evolutionstheorie mit der natürlichen Auslese?",
           "correct": "Charles Darwin",
           "wrong": [
@@ -6763,28 +6620,6 @@
           ],
           "explanation": "Helium ist das zweitleichteste Element und ein Edelgas.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie nennt man den Übergang eines Stoffes vom festen in den gasförmigen Zustand?",
-          "correct": "Sublimation",
-          "wrong": [
-            "Kondensation",
-            "Erstarrung",
-            "Verdunstung"
-          ],
-          "explanation": "Sublimation ist der direkte Übergang fest zu gasförmig.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welches Teilchen trägt eine negative elektrische Ladung?",
-          "correct": "Elektron",
-          "wrong": [
-            "Proton",
-            "Neutron",
-            "Photon"
-          ],
-          "explanation": "Elektronen tragen eine negative Ladung.",
-          "difficulty": 1
         },
         {
           "question": "Welches Teilchen hat keine elektrische Ladung?",
@@ -6831,28 +6666,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Gas macht den größten Teil der Atemluft aus?",
-          "correct": "Stickstoff",
-          "wrong": [
-            "Sauerstoff",
-            "Argon",
-            "Kohlendioxid"
-          ],
-          "explanation": "Stickstoff macht rund 78 Prozent der Luft aus.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Wissenschaft beschäftigt sich mit der Erforschung von Gesteinen?",
-          "correct": "Geologie",
-          "wrong": [
-            "Biologie",
-            "Meteorologie",
-            "Ozeanographie"
-          ],
-          "explanation": "Die Geologie untersucht den Aufbau der Erde.",
-          "difficulty": 1
-        },
-        {
           "question": "Welcher Wissenschaftler beschrieb die Gesetze des Pendels und der Fallbewegung?",
           "correct": "Galileo Galilei",
           "wrong": [
@@ -6862,17 +6675,6 @@
           ],
           "explanation": "Galilei untersuchte die Bewegung von Körpern.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie heißt die Lehre von den Lebewesen und ihren Bauplänen?",
-          "correct": "Biologie",
-          "wrong": [
-            "Chemie",
-            "Physik",
-            "Geologie"
-          ],
-          "explanation": "Die Biologie erforscht Lebewesen.",
-          "difficulty": 1
         },
         {
           "question": "Welches Organ enthält Nephrone?",
@@ -6886,7 +6688,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Zelle ist die kleinste Einheit des Lebens?",
+          "question": "Was ist die kleinste Einheit des Lebens?",
           "correct": "Zelle",
           "wrong": [
             "Molekül",
@@ -6895,17 +6697,6 @@
           ],
           "explanation": "Zellen sind die Grundbausteine der Lebewesen.",
           "difficulty": 1
-        },
-        {
-          "question": "Welcher Stoff bildet die Grundlage der DNA-Doppelhelix?",
-          "correct": "Nukleotide",
-          "wrong": [
-            "Aminosäuren",
-            "Fettsäuren",
-            "Zucker"
-          ],
-          "explanation": "Die DNA besteht aus Nukleotiden.",
-          "difficulty": 3
         }
       ]
     },
@@ -7317,7 +7108,7 @@
             "20",
             "24"
           ],
-          "explanation": "Die Bundesliga besteht seit 1963 aus 18 Vereinen.",
+          "explanation": "Die Bundesliga spielt derzeit mit 18 Vereinen.",
           "difficulty": 2
         },
         {
@@ -7445,7 +7236,7 @@
           "question": "Welche Sportart verwendet den Begriff „Ace“?",
           "correct": "Tennis",
           "wrong": [
-            "Golf",
+            "Fußball",
             "Badminton",
             "Baseball"
           ],
@@ -7574,17 +7365,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie viele Kilometer misst der Marathon genau?",
-          "correct": "42,195 Kilometer",
-          "wrong": [
-            "40 Kilometer",
-            "45 Kilometer",
-            "50 Kilometer"
-          ],
-          "explanation": "Der Marathon ist 42,195 Kilometer lang.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Sportart kennt die Disziplin Speerwurf?",
           "correct": "Leichtathletik",
           "wrong": [
@@ -7640,17 +7420,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie viele Felder hat die Dame-Spielfläche?",
-          "correct": "64",
-          "wrong": [
-            "100",
-            "81",
-            "36"
-          ],
-          "explanation": "Das Brett hat 64 Felder, auf denen 12 Steine pro Seite stehen.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie viele Figuren hat jeder Spieler zu Beginn beim Schach?",
           "correct": "16",
           "wrong": [
@@ -7695,7 +7464,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt der Sieg, bei dem der König nicht mehr ziehen kann?",
+          "question": "Wie nennt man die Stellung, in der der König bedroht ist und sich keiner Drohung entziehen kann?",
           "correct": "Schachmatt",
           "wrong": [
             "Patt",
@@ -7733,7 +7502,7 @@
           "wrong": [
             "Tennis",
             "Golf",
-            "Eishockey"
+            "Schwimmen"
           ],
           "explanation": "Ein Hattrick bedeutet drei Tore eines Spielers in einem Spiel.",
           "difficulty": 1
@@ -7751,7 +7520,7 @@
         },
         {
           "question": "Welches Sportgerät wird beim Cricket geschlagen?",
-          "correct": "Schläger",
+          "correct": "Schlagholz",
           "wrong": [
             "Hockeyschläger",
             "Ball",
@@ -7838,17 +7607,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Sportart spielt man mit einem Federball über ein Netz?",
-          "correct": "Badminton",
-          "wrong": [
-            "Tischtennis",
-            "Squash",
-            "Volleyball"
-          ],
-          "explanation": "Badminton wird mit einem Federball gespielt.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Ballsportart wird in einem Käfig mit Wänden gespielt?",
           "correct": "Squash",
           "wrong": [
@@ -7860,7 +7618,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wer erfand das Volleyball 1895?",
+          "question": "Wer erfand den Volleyball 1895?",
           "correct": "William G. Morgan",
           "wrong": [
             "James Naismith",
@@ -7937,7 +7695,7 @@
           "difficulty": 3
         },
         {
-          "question": "In welcher Sportart wird der Ball mit dem Kopf über das Netz gespielt, ohne die Hand zu nutzen?",
+          "question": "Bei welcher Sportart dürfen Ball und Körper, also auch Hände und Arme, über das Netz gespielt werden?",
           "correct": "Volleyball",
           "wrong": [
             "Tennis",
@@ -7945,17 +7703,6 @@
             "Tischtennis"
           ],
           "explanation": "Beim Volleyball darf der Ball mit Händen, Armen und Körper gespielt werden.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Tore braucht eine Mannschaft beim Handball zum Sieg, ungefähr?",
-          "correct": "Mehr als der Gegner",
-          "wrong": [
-            "Genau 10",
-            "Genau 5",
-            "Genau 20"
-          ],
-          "explanation": "Beim Handball gewinnt die Mannschaft mit mehr Toren.",
           "difficulty": 1
         },
         {
@@ -7968,17 +7715,6 @@
           ],
           "explanation": "Länderspiele werden auf maximal 120 Metern Länge gespielt.",
           "difficulty": 3
-        },
-        {
-          "question": "Wie viele Tore ergeben beim Fußball einen Hattrick?",
-          "correct": "3",
-          "wrong": [
-            "2",
-            "4",
-            "5"
-          ],
-          "explanation": "Ein Hattrick ist ein Spieler mit drei Toren in einem Spiel.",
-          "difficulty": 1
         },
         {
           "question": "Welches Land gewann die Fußball-WM 2010 in Südafrika?",
@@ -8212,17 +7948,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Sportart nutzt eine Kufe und einen Schlitten?",
-          "correct": "Bobsport",
-          "wrong": [
-            "Skispringen",
-            "Eisstockschießen",
-            "Curling"
-          ],
-          "explanation": "Beim Bobsport fahren Teams in einem Schlitten die Eisbahn hinab.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Sportart wird im Wasser mit Ball und Tor gespielt?",
           "correct": "Wasserball",
           "wrong": [
@@ -8242,28 +7967,6 @@
             "Kajak"
           ],
           "explanation": "Ein Achter besteht aus acht Ruderern und einem Steuermann.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Sportart verwendet Paddel und ein Kajak?",
-          "correct": "Kanu",
-          "wrong": [
-            "Rudern",
-            "Segeln",
-            "Surfen"
-          ],
-          "explanation": "Beim Kajak sitzt der Fahrer und paddelt mit einem Doppelpaddel.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Sportart wird auf dem Rasen mit Schlägern und einem kleinen Ball gespielt?",
-          "correct": "Hockey",
-          "wrong": [
-            "Lacrosse",
-            "Golf",
-            "Polo"
-          ],
-          "explanation": "Beim Feldhockey spielen elf Spieler pro Team.",
           "difficulty": 2
         },
         {
@@ -8498,61 +8201,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Sportart wird mit einem Schläger und einem Federball gespielt?",
-          "correct": "Badminton",
-          "wrong": [
-            "Tennis",
-            "Squash",
-            "Tischtennis"
-          ],
-          "explanation": "Beim Badminton wird ein Federball über ein Netz geschlagen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Sportart wird auf einer Bahn mit Kegeln gespielt?",
-          "correct": "Kegeln",
-          "wrong": [
-            "Curling",
-            "Bowling",
-            "Boule"
-          ],
-          "explanation": "Beim Kegeln werden Kegel mit einer Kugel umgeworfen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Punkte gibt ein Tor im Basketball mit einem Wurf von außerhalb der Dreipunktelinie?",
-          "correct": "3",
-          "wrong": [
-            "2",
-            "1",
-            "4"
-          ],
-          "explanation": "Ein Dreipunktewurf zählt drei Punkte.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie lang ist ein Marathonlauf in Kilometern?",
-          "correct": "42,195",
-          "wrong": [
-            "40",
-            "45",
-            "21,1"
-          ],
-          "explanation": "Ein Marathon ist 42,195 Kilometer lang.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Sekunden dauert eine Halbzeit im Fußball regulär?",
-          "correct": "2700",
-          "wrong": [
-            "1800",
-            "3600",
-            "900"
-          ],
-          "explanation": "Eine Halbzeit dauert 45 Minuten, also 2700 Sekunden.",
-          "difficulty": 3
-        },
-        {
           "question": "Welcher Golfer gewann die meisten Masters-Turniere?",
           "correct": "Jack Nicklaus",
           "wrong": [
@@ -8562,17 +8210,6 @@
           ],
           "explanation": "Jack Nicklaus gewann sechs Masters-Turniere.",
           "difficulty": 3
-        },
-        {
-          "question": "Welche Sportart wird auf dem Rasen mit einem Schläger und einem kleinen Ball gespielt?",
-          "correct": "Golf",
-          "wrong": [
-            "Cricket",
-            "Hockey",
-            "Lacrosse"
-          ],
-          "explanation": "Beim Golf wird ein kleiner Ball mit Schlägern in Löcher gespielt.",
-          "difficulty": 1
         },
         {
           "question": "Welche Sportart wird mit einem Stab und einem Kolben auf einer Bahn im Freien gespielt?",
@@ -8597,17 +8234,6 @@
           "difficulty": 3
         },
         {
-          "question": "In welcher Stadt fanden die Olympischen Sommerspiele 2016 statt?",
-          "correct": "Rio de Janeiro",
-          "wrong": [
-            "London",
-            "Peking",
-            "Tokio"
-          ],
-          "explanation": "Die Spiele 2016 fanden in Rio de Janeiro statt.",
-          "difficulty": 1
-        },
-        {
           "question": "In welcher Stadt fanden die Olympischen Winterspiele 2014 statt?",
           "correct": "Sotschi",
           "wrong": [
@@ -8616,17 +8242,6 @@
             "Turin"
           ],
           "explanation": "Die Winterspiele 2014 fanden in Sotschi statt.",
-          "difficulty": 2
-        },
-        {
-          "question": "In welcher Stadt fanden die Olympischen Sommerspiele 2008 statt?",
-          "correct": "Peking",
-          "wrong": [
-            "Athen",
-            "London",
-            "Sydney"
-          ],
-          "explanation": "Die Sommerspiele 2008 fanden in Peking statt.",
           "difficulty": 2
         },
         {
@@ -8661,28 +8276,6 @@
           ],
           "explanation": "Im Dreisatz-Modus muss man zwei von drei Sätzen gewinnen.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie heißt der höchste Preis im Motorsport bei der Rallye Dakar?",
-          "correct": "Gesamtsieg",
-          "wrong": [
-            "Dakar-Pokal",
-            "Goldene Flagge",
-            "Wüstenkrone"
-          ],
-          "explanation": "Der Gesamtsieg ist die höchste Wertung.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Sportart wird im Wasser mit einem Ball und einem Tor gespielt?",
-          "correct": "Wasserball",
-          "wrong": [
-            "Synchronschwimmen",
-            "Kanupolo",
-            "Rudern"
-          ],
-          "explanation": "Wasserball wird im Becken gespielt.",
-          "difficulty": 1
         }
       ]
     },
@@ -8863,7 +8456,7 @@
             "Matt Damon",
             "Robin Williams"
           ],
-          "explanation": "Tom Hanks gewann für die Rolle seinen ersten Oscar als bester Hauptdarsteller.",
+          "explanation": "Tom Hanks gewann für die Rolle seinen zweiten Oscar als bester Hauptdarsteller, nach „Philadelphia“.",
           "difficulty": 1
         },
         {
@@ -9116,7 +8709,7 @@
             "John Williams",
             "Danny Elfman"
           ],
-          "explanation": "Howard Shore erhielt für die Trilogie drei Oscars.",
+          "explanation": "Howard Shore gewann den Oscar für die Filmmusik zu „Die Rückkehr des Königs“.",
           "difficulty": 3
         },
         {
@@ -9125,9 +8718,9 @@
           "wrong": [
             "John Williams",
             "Alan Menken",
-            "Elton John"
+            "Danny Elfman"
           ],
-          "explanation": "Hans Zimmer schrieb die Musik zusammen mit Elton John für den Film.",
+          "explanation": "Hans Zimmer komponierte den Score, die Songs schrieben Elton John und Tim Rice.",
           "difficulty": 3
         },
         {
@@ -9312,7 +8905,7 @@
           "wrong": [
             "Terminator",
             "Zeitreisende",
-            "Back to the Future II"
+            "Looper"
           ],
           "explanation": "Der DeLorean ist das Zeitreisefahrzeug in der Trilogie.",
           "difficulty": 1
@@ -9457,7 +9050,7 @@
             "Iron Man",
             "Hawkeye"
           ],
-          "explanation": "Steve Rogers trägt den Schild seines Mentors.",
+          "explanation": "Der Schild aus Vibranium ist das Markenzeichen von Captain America.",
           "difficulty": 2
         },
         {
@@ -9519,9 +9112,9 @@
           "question": "Welcher Film zeigt eine Gruppe von Hobbits auf einer Reise zum Schicksalsberg?",
           "correct": "Der Herr der Ringe",
           "wrong": [
-            "Der Hobbit",
             "Narnia",
-            "Eragon"
+            "Eragon",
+            "Die Unendliche Geschichte"
           ],
           "explanation": "Frodo und Sam bringen den Ring zum Schicksalsberg.",
           "difficulty": 2
@@ -9571,7 +9164,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Film von Quentin Tarantino zeigt einen Ausbruch aus einem Kriegsgefangenenlager?",
+          "question": "Welcher Film von Quentin Tarantino spielt im besetzten Frankreich und zeigt eine Gruppe jüdischer US-Soldaten?",
           "correct": "Inglourious Basterds",
           "wrong": [
             "Django Unchained",
@@ -9703,7 +9296,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wer spielte die Hauptrolle in „Der Pate“?",
+          "question": "Wer spielte den Paten Vito Corleone in „Der Pate“?",
           "correct": "Marlon Brando",
           "wrong": [
             "Al Pacino",
@@ -9736,7 +9329,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wer spielte den Hauptcharakter in „Der Herr der Ringe“ namens Gandalf?",
+          "question": "Wer spielte in „Der Herr der Ringe“ den Zauberer Gandalf?",
           "correct": "Ian McKellen",
           "wrong": [
             "Christopher Lee",
@@ -9791,14 +9384,14 @@
           "difficulty": 1
         },
         {
-          "question": "Wer spielte in „Harry Potter“ den Albus Dumbledore?",
+          "question": "Wer übernahm ab dem dritten Harry-Potter-Film die Rolle des Albus Dumbledore?",
           "correct": "Michael Gambon",
           "wrong": [
             "Richard Harris",
             "Jim Broadbent",
             "Brendan Gleeson"
           ],
-          "explanation": "Richard Harris spielte die Rolle im ersten Film.",
+          "explanation": "Richard Harris spielte Dumbledore in den ersten beiden Filmen, danach übernahm Michael Gambon.",
           "difficulty": 3
         },
         {
@@ -9862,7 +9455,7 @@
           "wrong": [
             "Der Marsianer",
             "Armageddon",
-            "Armageddon 2"
+            "Apollo 13"
           ],
           "explanation": "Sandra Bullock spielt eine Ingenieurin im All.",
           "difficulty": 2
@@ -9948,9 +9541,9 @@
           "question": "Welcher Film mit Leonardo DiCaprio gewann ihm 2016 den Oscar?",
           "correct": "The Revenant",
           "wrong": [
-            "Der Wolf von der Wall Street",
             "Titanic",
-            "Inception"
+            "Inception",
+            "Catch Me If You Can"
           ],
           "explanation": "DiCaprio erhielt den Oscar als bester Hauptdarsteller für „The Revenant“.",
           "difficulty": 2
@@ -10187,28 +9780,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wer spielte in „Der Pate“ die Hauptrolle des Michael Corleone?",
-          "correct": "Al Pacino",
-          "wrong": [
-            "Robert De Niro",
-            "James Caan",
-            "Marlon Brando"
-          ],
-          "explanation": "Al Pacino spielt Michael Corleone.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Film mit Tom Hanks spielt auf einer einsamen Insel und handelt von einem Ball namens Wilson?",
-          "correct": "Cast Away",
-          "wrong": [
-            "Apollo 13",
-            "Philadelphia",
-            "Big"
-          ],
-          "explanation": "Cast Away erschien 2000.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Regisseur drehte „Die Vögel“?",
           "correct": "Alfred Hitchcock",
           "wrong": [
@@ -10217,17 +9788,6 @@
             "Fritz Lang"
           ],
           "explanation": "Hitchcock drehte den Film 1963.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Film zeigt den Aufstieg des Hobbits Bilbo?",
-          "correct": "Der Hobbit",
-          "wrong": [
-            "Eragon",
-            "Narnia",
-            "Die Chroniken von Prydain"
-          ],
-          "explanation": "Bilbo Beutlin ist die Hauptfigur des Hobbits.",
           "difficulty": 1
         }
       ]
@@ -10424,14 +9984,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Blasinstrument hat die tiefste Tonlage in einem Sinfonieorchester?",
-          "correct": "Kontrabassklarinette",
+          "question": "Welches Holzblasinstrument hat die tiefste Tonlage im Sinfonieorchester?",
+          "correct": "Kontrafagott",
           "wrong": [
             "Fagott",
-            "Tuba",
-            "Basstrompete"
+            "Oboe",
+            "Englischhorn"
           ],
-          "explanation": "Die Tuba ist das tiefste Blechblasinstrument; die Kontrabassklarinette ist ein Holzblasinstrument.",
+          "explanation": "Das Kontrafagott spielt eine Oktave unter dem Fagott.",
           "difficulty": 3
         },
         {
@@ -10919,7 +10479,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Musiker sang „Hound Dog“ als Erster populär?",
+          "question": "Welcher Musiker machte „Hound Dog“ 1956 weltberühmt?",
           "correct": "Elvis Presley",
           "wrong": [
             "Chuck Berry",
@@ -11095,7 +10655,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Band hat den Song „Imagine“ gesungen?",
+          "question": "Welcher Musiker sang „Imagine“?",
           "correct": "John Lennon",
           "wrong": [
             "Paul McCartney",
@@ -11231,7 +10791,7 @@
           "correct": "Franz Schubert",
           "wrong": [
             "Johann Wolfgang von Goethe",
-            "Carl Loewe",
+            "Felix Mendelssohn",
             "Robert Schumann"
           ],
           "explanation": "Der Erlkönig ist ein Lied, dessen Text von Goethe stammt.",
@@ -12399,17 +11959,6 @@
           "difficulty": 1
         },
         {
-          "question": "Aus welchem Land stammt das Gericht Sauerkraut?",
-          "correct": "Deutschland",
-          "wrong": [
-            "Russland",
-            "Korea",
-            "Polen"
-          ],
-          "explanation": "Sauerkraut ist fermentierter Weißkohl und gehört zur deutschen Küche.",
-          "difficulty": 1
-        },
-        {
           "question": "Was ist die Hauptzutat von Ratatouille?",
           "correct": "Gemüse",
           "wrong": [
@@ -12468,8 +12017,8 @@
           "question": "Aus welchem Land stammt das Gericht Borschtsch?",
           "correct": "Ukraine",
           "wrong": [
-            "Polen",
-            "Litauen",
+            "Italien",
+            "Griechenland",
             "Georgien"
           ],
           "explanation": "Borschtsch ist eine rote Suppe aus Rote Bete, die in der Ukraine besonders verbreitet ist.",
@@ -12540,17 +12089,6 @@
           ],
           "explanation": "Original Mozzarella di Bufala wird aus Büffelmilch hergestellt.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Gewürz wird aus den Blütennarben des Krokus gewonnen?",
-          "correct": "Safran",
-          "wrong": [
-            "Vanille",
-            "Kurkuma",
-            "Zimt"
-          ],
-          "explanation": "Für ein Kilo Safran sind rund 150.000 Blüten nötig.",
-          "difficulty": 2
         },
         {
           "question": "Woraus wird Vanille gewonnen?",
@@ -12711,7 +12249,7 @@
           "correct": "Tequila",
           "wrong": [
             "Rum",
-            "Mezcal",
+            "Pisco",
             "Cachaça"
           ],
           "explanation": "Tequila wird aus der blauen Agave hergestellt.",
@@ -12800,7 +12338,7 @@
           "wrong": [
             "Bechamelsoße",
             "Hollandaise",
-            "Bolognese"
+            "Remoulade"
           ],
           "explanation": "Pomodoro ist die italienische Bezeichnung für Tomate.",
           "difficulty": 2
@@ -12914,17 +12452,6 @@
           ],
           "explanation": "Crêpes werden aus einem dünnflüssigen Teig gebacken.",
           "difficulty": 1
-        },
-        {
-          "question": "Was wird in Frankreich traditionell zu Austern getrunken?",
-          "correct": "Weißwein",
-          "wrong": [
-            "Rotwein",
-            "Bier",
-            "Sake"
-          ],
-          "explanation": "Weißwein passt gut zu Meeresfrüchten wie Austern.",
-          "difficulty": 2
         },
         {
           "question": "Welches Lebensmittel stammt von der Kuh und wird zur Käseherstellung verwendet?",
@@ -13063,21 +12590,21 @@
           "correct": "Barszcz",
           "wrong": [
             "Gulasch",
-            "Borschtsch",
+            "Gazpacho",
             "Bouillon"
           ],
           "explanation": "Barszcz ist eine klare rote Rübensuppe mit Piroggen.",
           "difficulty": 3
         },
         {
-          "question": "Aus welchem Land stammt der Eintopf Chili con Carne?",
-          "correct": "Mexiko",
+          "question": "Aus welchem Land stammt der Eintopf Chili con Carne ursprünglich?",
+          "correct": "USA",
           "wrong": [
             "Spanien",
             "Argentinien",
             "Brasilien"
           ],
-          "explanation": "Chili con Carne stammt aus Texas und ist mexikanisch inspiriert.",
+          "explanation": "Chili con Carne entstand in Texas und ist von der mexikanischen Küche inspiriert.",
           "difficulty": 2
         },
         {
@@ -13110,7 +12637,7 @@
             "Maniok",
             "Topinambur"
           ],
-          "explanation": "Pommes werden aus festkochenden Kartoffeln hergestellt.",
+          "explanation": "Pommes werden meist aus mehligkochenden Kartoffeln hergestellt.",
           "difficulty": 1
         },
         {
@@ -13140,7 +12667,7 @@
           "correct": "Krapfen",
           "wrong": [
             "Berliner",
-            "Strudel",
+            "Churros",
             "Muffin"
           ],
           "explanation": "Krapfen sind frittierte Teigbällchen.",
@@ -13150,7 +12677,7 @@
           "question": "Welcher Kuchen stammt aus Wien und ist mit Marillenmarmelade gefüllt?",
           "correct": "Sachertorte",
           "wrong": [
-            "Esterházy-Torte",
+            "Schwarzwälder Kirschtorte",
             "Linzer Torte",
             "Mohnstriezel"
           ],
@@ -13206,10 +12733,10 @@
           "correct": "Berliner",
           "wrong": [
             "Lebkuchen",
-            "Donut",
+            "Hefezopf",
             "Stollen"
           ],
-          "explanation": "Berliner sind mit Marmelade gefüllte Hefeteigbällchen.",
+          "explanation": "Berliner sind mit Marmelade gefüllte Hefeteigbällchen, die vor allem zur Faschingszeit gegessen werden.",
           "difficulty": 1
         },
         {
@@ -13222,28 +12749,6 @@
           ],
           "explanation": "Fondue wird aus Emmentaler und Greyerzer zubereitet.",
           "difficulty": 2
-        },
-        {
-          "question": "Welches Getränk ist in Japan als Sake bekannt?",
-          "correct": "Reiswein",
-          "wrong": [
-            "Tee",
-            "Bier",
-            "Schnaps"
-          ],
-          "explanation": "Sake ist ein Reiswein, der kalt oder warm getrunken wird.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Gewürz ist die Hauptzutat von Garam Masala?",
-          "correct": "Kreuzkümmel",
-          "wrong": [
-            "Zimt",
-            "Lorbeer",
-            "Nelke"
-          ],
-          "explanation": "Garam Masala ist eine indische Gewürzmischung mit Kreuzkümmel, Kardamom und Nelken.",
-          "difficulty": 3
         },
         {
           "question": "Welche Gewürzpflanze wird zur Pesto-Herstellung verwendet?",
@@ -13287,17 +12792,6 @@
             "Hühnerfleisch"
           ],
           "explanation": "Das Wiener Schnitzel wird traditionell aus Kalbfleisch gemacht.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Hülsenfrucht wird in Indien häufig zu Dal verarbeitet?",
-          "correct": "Linsen",
-          "wrong": [
-            "Erbsen",
-            "Bohnen",
-            "Kichererbsen"
-          ],
-          "explanation": "Dal ist ein Linsengericht aus der indischen Küche.",
           "difficulty": 2
         },
         {
@@ -14418,17 +13912,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wer entwickelte die Programmiersprache C++?",
-          "correct": "Bjarne Stroustrup",
-          "wrong": [
-            "Dennis Ritchie",
-            "Guido van Rossum",
-            "Yukihiro Matsumoto"
-          ],
-          "explanation": "Stroustrup erweiterte C um objektorientierte Konzepte.",
-          "difficulty": 3
-        },
-        {
           "question": "Wer entwickelte die Programmiersprache Ruby?",
           "correct": "Yukihiro Matsumoto",
           "wrong": [
@@ -14467,7 +13950,7 @@
           "wrong": [
             "JPEG",
             "BMP",
-            "GIF-Animation"
+            "RAW"
           ],
           "explanation": "PNG unterstützt einen Alphakanal für transparente Bereiche.",
           "difficulty": 2
@@ -14511,7 +13994,7 @@
           "wrong": [
             "2560",
             "1920",
-            "4096"
+            "2880"
           ],
           "explanation": "Ultra-HD-Displays haben 3840 × 2160 Pixel.",
           "difficulty": 2
@@ -14693,7 +14176,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Protokoll dient dem Abruf von E-Mails vom Server?",
+          "question": "Welches Protokoll erlaubt es, E-Mails direkt auf dem Server zu lesen und zu verwalten?",
           "correct": "IMAP",
           "wrong": [
             "SMTP",
@@ -14773,9 +14256,9 @@
           "question": "Welche Technik ermöglicht drahtlose Kommunikation über kurze Distanzen zwischen Geräten?",
           "correct": "Bluetooth",
           "wrong": [
-            "Infrarot",
-            "NFC",
-            "Glasfaser"
+            "Kupferkabel",
+            "Glasfaser",
+            "Telefonleitung"
           ],
           "explanation": "Bluetooth verbindet etwa Kopfhörer mit dem Smartphone.",
           "difficulty": 1
@@ -14785,7 +14268,7 @@
           "correct": "NFC",
           "wrong": [
             "Bluetooth",
-            "Infrarot",
+            "WLAN",
             "GPS"
           ],
           "explanation": "Near Field Communication funktioniert nur wenige Zentimeter weit.",
@@ -14968,7 +14451,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie nennt man den Vorgang, bei dem ein Computer neu gestartet wird?",
+          "question": "Wie nennt man das Starten des Betriebssystems beim Hochfahren eines Computers?",
           "correct": "Booten",
           "wrong": [
             "Scannen",
@@ -15306,17 +14789,6 @@
             "Code Processing Utility"
           ],
           "explanation": "CPU steht für Central Processing Unit.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wofür steht die Abkürzung GPU?",
-          "correct": "Grafikprozessor",
-          "wrong": [
-            "Gerätepuffer",
-            "Großer Programmspeicher",
-            "Geteilte Parallelschnittstelle"
-          ],
-          "explanation": "GPU steht für Graphics Processing Unit.",
           "difficulty": 1
         },
         {
@@ -15815,17 +15287,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wofür steht die Abkürzung OLED?",
-          "correct": "Organische Leuchtdiode",
-          "wrong": [
-            "Offene Linsen-Elektrode",
-            "Optische Leitdiode",
-            "Oszillierende Lichtdiode"
-          ],
-          "explanation": "OLED-Displays nutzen organische Materialien.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Computerchip ist für die Grafikdarstellung zuständig?",
           "correct": "Grafikkarte",
           "wrong": [
@@ -16206,17 +15667,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wer schrieb „Faust. Der Tragödie erster Teil“?",
-          "correct": "Johann Wolfgang von Goethe",
-          "wrong": [
-            "Friedrich Schiller",
-            "Christoph Martin Wieland",
-            "Heinrich Heine"
-          ],
-          "explanation": "Goethe arbeitete mehrere Jahrzehnte am Faust-Stoff.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer schrieb „Die Leiden des jungen Werthers“?",
           "correct": "Johann Wolfgang von Goethe",
           "wrong": [
@@ -16294,14 +15744,14 @@
           "difficulty": 3
         },
         {
-          "question": "Wer schrieb „Der Turm“ als Roman über Polen?",
+          "question": "Wer schrieb den Roman „Der Turm“, der in Dresden spielt?",
           "correct": "Uwe Tellkamp",
           "wrong": [
             "Christoph Hein",
             "Ingo Schulze",
             "Juli Zeh"
           ],
-          "explanation": "Tellkamp veröffentlichte den Roman 2008.",
+          "explanation": "Tellkamp veröffentlichte den Roman 2008 und beschreibt darin Dresden in der DDR.",
           "difficulty": 3
         },
         {
@@ -16731,17 +16181,6 @@
             "Wilhelm Hauff"
           ],
           "explanation": "Eichendorff veröffentlichte die Novelle 1826.",
-          "difficulty": 3
-        },
-        {
-          "question": "Wer schrieb „Das Märchen von der Gans Mutter“ und „Der kleine Muck“?",
-          "correct": "Wilhelm Hauff",
-          "wrong": [
-            "Ludwig Bechstein",
-            "Gebrüder Grimm",
-            "Clemens Brentano"
-          ],
-          "explanation": "Hauff schrieb die Märchen für seine Kinder.",
           "difficulty": 3
         },
         {
@@ -17537,17 +16976,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wer schrieb „Anna Karenina“?",
-          "correct": "Leo Tolstoi",
-          "wrong": [
-            "Fjodor Dostojewski",
-            "Anton Tschechow",
-            "Iwan Gontscharow"
-          ],
-          "explanation": "Der Roman erschien 1877.",
-          "difficulty": 1
-        },
-        {
           "question": "Wer schrieb den Roman „Die Insel der blauen Delphine“?",
           "correct": "Scott O’Dell",
           "wrong": [
@@ -17851,7 +17279,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wer malte „Das Selbstbildnis im Pelzmantel“ und war Hofmaler in England?",
+          "question": "Wer war Hofmaler von Heinrich VIII. in England?",
           "correct": "Hans Holbein der Jüngere",
           "wrong": [
             "Albrecht Dürer",
@@ -17862,7 +17290,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wer malte „Der Gesandten“?",
+          "question": "Wer malte „Die Gesandten“?",
           "correct": "Hans Holbein der Jüngere",
           "wrong": [
             "Tizian",
@@ -17994,14 +17422,14 @@
           "difficulty": 2
         },
         {
-          "question": "Wer malte „Die Badenden“ in mehreren Versionen und ist Mitbegründer des Kubismus?",
+          "question": "Wer malte „Die Badenden“ in mehreren Versionen und gilt als Wegbereiter des Kubismus?",
           "correct": "Paul Cézanne",
           "wrong": [
             "Paul Gauguin",
             "Vincent van Gogh",
             "Henri Matisse"
           ],
-          "explanation": "Cézanne gilt als Wegbereiter der modernen Kunst.",
+          "explanation": "Cézanne gilt als wichtiger Wegbereiter der modernen Kunst und des Kubismus.",
           "difficulty": 3
         },
         {
@@ -18104,17 +17532,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Maler malte „Die Beständigkeit der Erinnerung“ mit schmelzenden Uhren?",
-          "correct": "Salvador Dalí",
-          "wrong": [
-            "René Magritte",
-            "Max Ernst",
-            "Giorgio de Chirico"
-          ],
-          "explanation": "Dalí malte das Gemälde 1931.",
-          "difficulty": 1
-        },
-        {
           "question": "Wer schuf „Fountain“, ein umgedrehtes Urinal, als Readymade?",
           "correct": "Marcel Duchamp",
           "wrong": [
@@ -18170,7 +17587,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Architekt gilt als Begründer des Bauhaus-Stils und plante das Barcelona-Pavillon?",
+          "question": "Welcher Architekt entwarf den Barcelona-Pavillon von 1929?",
           "correct": "Ludwig Mies van der Rohe",
           "wrong": [
             "Walter Gropius",
@@ -18357,17 +17774,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Stilrichtung ist durch Spitzbögen und Strebepfeiler bekannt?",
-          "correct": "Gotik",
-          "wrong": [
-            "Romanik",
-            "Klassizismus",
-            "Jugendstil"
-          ],
-          "explanation": "Diese Elemente erlauben hohe, lichtdurchflutete Kirchen.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Stilrichtung ist durch Rundbögen und dicke Mauern bekannt?",
           "correct": "Romanik",
           "wrong": [
@@ -18452,7 +17858,7 @@
             "Käthe Kollwitz",
             "Georg Kolbe"
           ],
-          "explanation": "Barlach schuf die Figuren in der Gedächtniskirche Güstrow.",
+          "explanation": "Barlachs Schwebender hängt im Dom zu Güstrow.",
           "difficulty": 3
         },
         {
@@ -18573,7 +17979,7 @@
             "Jacob Jordaens",
             "Frans Hals"
           ],
-          "explanation": "Rubens war Hofmaler mehrerer Herrscher in Antwerpen.",
+          "explanation": "Rubens war Hofmaler mehrerer europäischer Herrscher.",
           "difficulty": 3
         },
         {
@@ -18586,61 +17992,6 @@
           ],
           "explanation": "Rubens malte 1622 bis 1625 einen Zyklus für den Louvre.",
           "difficulty": 3
-        },
-        {
-          "question": "Wer schuf die Deckenfresken der Sixtinischen Kapelle?",
-          "correct": "Michelangelo",
-          "wrong": [
-            "Raffael",
-            "Leonardo da Vinci",
-            "Donatello"
-          ],
-          "explanation": "Michelangelo malte die Decke zwischen 1508 und 1512.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wer malte „Das letzte Abendmahl“ in Mailand?",
-          "correct": "Leonardo da Vinci",
-          "wrong": [
-            "Raffael",
-            "Tintoretto",
-            "Andrea del Sarto"
-          ],
-          "explanation": "Das Wandbild entstand im Refektorium von Santa Maria delle Grazie.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer malte „Impression, soleil levant“, das dem Impressionismus den Namen gab?",
-          "correct": "Claude Monet",
-          "wrong": [
-            "Édouard Manet",
-            "Pierre-Auguste Renoir",
-            "Edgar Degas"
-          ],
-          "explanation": "Monet malte das Bild 1872.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer malte „Der Schrei“?",
-          "correct": "Edvard Munch",
-          "wrong": [
-            "Vincent van Gogh",
-            "Ernst Ludwig Kirchner",
-            "Egon Schiele"
-          ],
-          "explanation": "Munch malte mehrere Versionen des Motivs.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wer malte „Die Persistenz der Erinnerung“ mit den schmelzenden Uhren?",
-          "correct": "Salvador Dalí",
-          "wrong": [
-            "René Magritte",
-            "Max Ernst",
-            "Marc Chagall"
-          ],
-          "explanation": "Dalí malte das Bild 1931.",
-          "difficulty": 2
         },
         {
           "question": "Wer malte „Der Sohn des Menschen“ mit dem Mann mit Melone?",
@@ -18665,67 +18016,12 @@
           "difficulty": 1
         },
         {
-          "question": "Wer malte den „Blauen Reiter“ zusammen mit Wassily Kandinsky?",
-          "correct": "Franz Marc",
-          "wrong": [
-            "August Macke",
-            "Paul Klee",
-            "Alexej von Jawlensky"
-          ],
-          "explanation": "Franz Marc gründete die Gruppe mit Kandinsky 1911.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer war Gründer der Künstlergruppe „Die Brücke“?",
-          "correct": "Ernst Ludwig Kirchner",
-          "wrong": [
-            "Franz Marc",
-            "Max Beckmann",
-            "Otto Dix"
-          ],
-          "explanation": "Die Brücke wurde 1905 in Dresden gegründet.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer malte das Bild „Sonnenblumen“?",
-          "correct": "Vincent van Gogh",
-          "wrong": [
-            "Paul Cézanne",
-            "Claude Monet",
-            "Henri Matisse"
-          ],
-          "explanation": "Van Gogh malte mehrere Fassungen der Sonnenblumen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wer malte „Die Badenden“ mit monumentalen Formen und Farbflächen?",
-          "correct": "Paul Cézanne",
-          "wrong": [
-            "Henri Matisse",
-            "Pierre Bonnard",
-            "Georges Braque"
-          ],
-          "explanation": "Cézanne gilt als Wegbereiter der Moderne.",
-          "difficulty": 3
-        },
-        {
-          "question": "Wer malte „Der Tanz“ mit farbigen Figuren im Kreis?",
-          "correct": "Henri Matisse",
-          "wrong": [
-            "Pablo Picasso",
-            "Fernand Léger",
-            "Robert Delaunay"
-          ],
-          "explanation": "Matisse schuf die Tanzfassung 1910.",
-          "difficulty": 3
-        },
-        {
           "question": "Wer schuf die Statue „David“ in Florenz?",
           "correct": "Michelangelo",
           "wrong": [
             "Donatello",
             "Bernini",
-            "Gian Lorenzo Bernini"
+            "Andrea del Verrocchio"
           ],
           "explanation": "Die Marmorstatue entstand zwischen 1501 und 1504.",
           "difficulty": 2
@@ -18745,23 +18041,12 @@
           "question": "Wer baute die Kuppel des Petersdoms in Rom?",
           "correct": "Michelangelo",
           "wrong": [
-            "Bramante",
             "Raffael",
+            "Carlo Maderno",
             "Bernini"
           ],
           "explanation": "Michelangelo entwarf die Kuppel des Petersdoms.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Architekt entwarf die Sagrada Família in Barcelona?",
-          "correct": "Antoni Gaudí",
-          "wrong": [
-            "Le Corbusier",
-            "Frank Lloyd Wright",
-            "Ludwig Mies van der Rohe"
-          ],
-          "explanation": "Gaudí begann den Bau 1882.",
-          "difficulty": 1
         },
         {
           "question": "Welcher Architekt entwarf das Bauhaus-Gebäude in Dessau?",
@@ -18775,28 +18060,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Architekt schuf den Pavillon von Barcelona?",
-          "correct": "Ludwig Mies van der Rohe",
-          "wrong": [
-            "Walter Gropius",
-            "Le Corbusier",
-            "Alvar Aalto"
-          ],
-          "explanation": "Der Pavillon wurde 1929 für die Weltausstellung gebaut.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Architekt entwarf das Guggenheim-Museum in Bilbao?",
-          "correct": "Frank Gehry",
-          "wrong": [
-            "Frank Lloyd Wright",
-            "Zaha Hadid",
-            "Renzo Piano"
-          ],
-          "explanation": "Das Gebäude aus Titan wurde 1997 eröffnet.",
-          "difficulty": 3
-        },
-        {
           "question": "Welche Architektin entwarf das Kunstmuseum Heydar Aliyev in Baku?",
           "correct": "Zaha Hadid",
           "wrong": [
@@ -18806,28 +18069,6 @@
           ],
           "explanation": "Zaha Hadid gewann den Pritzker-Preis.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Stil kennzeichnet die gotische Baukunst mit Spitzbögen?",
-          "correct": "Gotik",
-          "wrong": [
-            "Romanik",
-            "Barock",
-            "Klassizismus"
-          ],
-          "explanation": "Spitzbögen und Strebepfeiler sind typisch für die Gotik.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Baustil zeichnet sich durch Rundbögen und dicke Mauern aus?",
-          "correct": "Romanik",
-          "wrong": [
-            "Gotik",
-            "Renaissance",
-            "Rokoko"
-          ],
-          "explanation": "Die Romanik nutzt Rundbögen.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Stil ist für üppige Verzierungen und Schwung bekannt und fand in Schloss Versailles Ausdruck?",
@@ -18852,17 +18093,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Maler gilt als Begründer der abstrakten Malerei?",
-          "correct": "Wassily Kandinsky",
-          "wrong": [
-            "Kazimir Malewitsch",
-            "Piet Mondrian",
-            "Paul Klee"
-          ],
-          "explanation": "Kandinsky malte um 1910 eines der ersten abstrakten Bilder.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Maler malte das „Schwarze Quadrat“?",
           "correct": "Kasimir Malewitsch",
           "wrong": [
@@ -18878,110 +18108,11 @@
           "correct": "Piet Mondrian",
           "wrong": [
             "Kasimir Malewitsch",
-            "Josef Albers",
+            "Joan Miró",
             "Paul Klee"
           ],
           "explanation": "Mondrian malte Kompositionen aus Rechtecken und Primärfarben.",
           "difficulty": 1
-        },
-        {
-          "question": "Welcher Künstler nutzte Ready-mades wie das Urinal „Fountain“?",
-          "correct": "Marcel Duchamp",
-          "wrong": [
-            "Man Ray",
-            "Francis Picabia",
-            "Kurt Schwitters"
-          ],
-          "explanation": "Duchamp stellte das Urinal 1917 aus.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Maler malte „Der Wanderer über dem Nebelmeer“?",
-          "correct": "Caspar David Friedrich",
-          "wrong": [
-            "Carl Spitzweg",
-            "Adolph Menzel",
-            "Philipp Otto Runge"
-          ],
-          "explanation": "Das Bild entstand um 1818.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Maler malte „Das Floß der Medusa“?",
-          "correct": "Théodore Géricault",
-          "wrong": [
-            "Eugène Delacroix",
-            "Jacques-Louis David",
-            "Jean-Auguste-Dominique Ingres"
-          ],
-          "explanation": "Das Bild entstand 1818 bis 1819.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Maler malte „Die Freiheit führt das Volk“?",
-          "correct": "Eugène Delacroix",
-          "wrong": [
-            "Jacques-Louis David",
-            "Théodore Géricault",
-            "Francisco de Goya"
-          ],
-          "explanation": "Das Gemälde zeigt die Julirevolution von 1830.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Maler malte „Der Schwur der Horatier“?",
-          "correct": "Jacques-Louis David",
-          "wrong": [
-            "Eugène Delacroix",
-            "Jean-Léon Gérôme",
-            "Antoine-Jean Gros"
-          ],
-          "explanation": "David malte das Bild 1784.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher spanische Maler malte „Die Erschießung der Aufständischen“ am 3. Mai 1808?",
-          "correct": "Francisco de Goya",
-          "wrong": [
-            "Diego Velázquez",
-            "El Greco",
-            "Bartolomé Esteban Murillo"
-          ],
-          "explanation": "Das Bild entstand 1814.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher spanische Maler malte „Las Meninas“?",
-          "correct": "Diego Velázquez",
-          "wrong": [
-            "Francisco de Goya",
-            "El Greco",
-            "Murillo"
-          ],
-          "explanation": "Las Meninas entstand 1656.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Maler ist für seine Darstellungen mit extremen Hell-Dunkel-Kontrasten bekannt?",
-          "correct": "Caravaggio",
-          "wrong": [
-            "Rubens",
-            "Tizian",
-            "Raffael"
-          ],
-          "explanation": "Caravaggio nutzte dramatische Lichtführung.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Maler ist für seine üppigen, fleischigen Frauenakte bekannt?",
-          "correct": "Peter Paul Rubens",
-          "wrong": [
-            "Tizian",
-            "Rembrandt van Rijn",
-            "Anthony van Dyck"
-          ],
-          "explanation": "Rubens' Stil wird als barock-üppig beschrieben.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Maler hat die „Venus von Urbino“ gemalt?",
@@ -19017,39 +18148,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wer schuf den Holzschnitt „Die Apokalypse“ und das Selbstbildnis mit Pelz?",
-          "correct": "Albrecht Dürer",
-          "wrong": [
-            "Lucas Cranach",
-            "Hans Holbein",
-            "Matthias Grünewald"
-          ],
-          "explanation": "Dürer war Maler und Grafiker.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer malte „Die Botschafter“ mit einem verzerrten Totenkopf?",
-          "correct": "Hans Holbein der Jüngere",
-          "wrong": [
-            "Albrecht Dürer",
-            "Matthias Grünewald",
-            "Jan van Eyck"
-          ],
-          "explanation": "Der Totenkopf ist eine Anamorphose.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Maler schuf den Isenheimer Altar?",
-          "correct": "Matthias Grünewald",
-          "wrong": [
-            "Albrecht Dürer",
-            "Lucas Cranach",
-            "Hans Holbein"
-          ],
-          "explanation": "Der Altar entstand um 1512 bis 1516.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Bauwerk entwarf Antoni Gaudí in Barcelona mit bunten Mosaiken?",
           "correct": "Park Güell",
           "wrong": [
@@ -19058,17 +18156,6 @@
             "Kathedrale von Burgos"
           ],
           "explanation": "Der Park Güell ist ein Werk von Gaudí.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Architekt entwarf das Opernhaus in Sydney?",
-          "correct": "Jørn Utzon",
-          "wrong": [
-            "Frank Gehry",
-            "Renzo Piano",
-            "Richard Rogers"
-          ],
-          "explanation": "Utzon gewann dafür den Pritzker-Preis.",
           "difficulty": 2
         },
         {
@@ -19127,50 +18214,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Maler malte „Die Ährenleserinnen“?",
-          "correct": "Jean-François Millet",
-          "wrong": [
-            "Gustave Courbet",
-            "Camille Corot",
-            "Honoré Daumier"
-          ],
-          "explanation": "Millet malte Landarbeiterinnen.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Epoche folgt auf die Renaissance in Italien?",
-          "correct": "Barock",
-          "wrong": [
-            "Gotik",
-            "Romanik",
-            "Klassizismus"
-          ],
-          "explanation": "Der Barock folgt dem Manierismus und der Renaissance.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Skulptur ist das Hauptwerk von Auguste Rodin?",
-          "correct": "Der Denker",
-          "wrong": [
-            "Die Pietà",
-            "Der Kuss",
-            "Die Rückkehr"
-          ],
-          "explanation": "Der Denker ist eine der bekanntesten Skulpturen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Künstler malte „Der Kuss“ 1907?",
-          "correct": "Gustav Klimt",
-          "wrong": [
-            "Egon Schiele",
-            "Oskar Kokoschka",
-            "Edvard Munch"
-          ],
-          "explanation": "Klimt malte das Bild in seiner goldenen Phase.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer malte „Der Mann mit dem Goldhelm“?",
           "correct": "Rembrandt van Rijn",
           "wrong": [
@@ -19182,22 +18225,11 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Maler schuf die Serie der Seerosen?",
-          "correct": "Claude Monet",
-          "wrong": [
-            "Édouard Manet",
-            "Paul Cézanne",
-            "Berthe Morisot"
-          ],
-          "explanation": "Monet malte zahlreiche Seerosenbilder.",
-          "difficulty": 1
-        },
-        {
           "question": "Welcher Maler schuf das Bild „Die Kartenspieler“?",
           "correct": "Paul Cézanne",
           "wrong": [
             "Edgar Degas",
-            "Vincent van Gogh",
+            "Gustave Courbet",
             "Henri de Toulouse-Lautrec"
           ],
           "explanation": "Cézanne malte mehrere Fassungen dieses Motivs.",
@@ -19435,7 +18467,7 @@
           "wrong": [
             "Pinguin",
             "Emu",
-            "Kakapo"
+            "Pfau"
           ],
           "explanation": "Der Kiwi ist ein flugunfähiger Vogel mit Riechorganen an der Schnabelspitze.",
           "difficulty": 2
@@ -19468,7 +18500,7 @@
           "wrong": [
             "Adler",
             "Pferd",
-            "Einhorn"
+            "Hirsch"
           ],
           "explanation": "Das britische Wappen zeigt einen Löwen und ein Einhorn.",
           "difficulty": 2
@@ -19500,10 +18532,10 @@
           "correct": "Känguru",
           "wrong": [
             "Koala",
-            "Emu",
+            "Dingo",
             "Wombat"
           ],
-          "explanation": "Känguru und Emu stehen zusammen im australischen Wappen.",
+          "explanation": "Das Känguru ist das Wappentier Australiens und ist zusammen mit dem Emu auf dem Wappen abgebildet.",
           "difficulty": 2
         },
         {
@@ -19565,9 +18597,9 @@
           "question": "Wie heißt das Junge einer Ziege?",
           "correct": "Zicklein",
           "wrong": [
-            "Kitz",
-            "Lamm",
-            "Kalb"
+            "Welpe",
+            "Kalb",
+            "Fohlen"
           ],
           "explanation": "Zicklein ist die Bezeichnung für junge Ziegen.",
           "difficulty": 2
@@ -19576,7 +18608,7 @@
           "question": "Wie heißt das Junge eines Hirsches?",
           "correct": "Kalb",
           "wrong": [
-            "Kitz",
+            "Welpe",
             "Fohlen",
             "Ferkel"
           ],
@@ -19643,7 +18675,7 @@
           "correct": "Entenküken",
           "wrong": [
             "Gänseküken",
-            "Entchen",
+            "Kalb",
             "Welpe"
           ],
           "explanation": "Entenküken sind die jungen Enten.",
@@ -19705,28 +18737,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie nennt man eine Gruppe von Krähen?",
-          "correct": "Schwarm",
-          "wrong": [
-            "Herde",
-            "Rudel",
-            "Kolonie"
-          ],
-          "explanation": "Krähen fliegen gemeinsam in Schwärmen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie nennt man eine Gruppe von Eseln?",
-          "correct": "Herde",
-          "wrong": [
-            "Rudel",
-            "Schwarm",
-            "Kolonie"
-          ],
-          "explanation": "Esel leben wie Pferde in Herden.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie nennt man eine Gruppe von Schafen?",
           "correct": "Herde",
           "wrong": [
@@ -19760,17 +18770,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Vogel kann seinen Kopf fast vollständig um die eigene Achse drehen?",
-          "correct": "Eule",
-          "wrong": [
-            "Specht",
-            "Kranich",
-            "Pinguin"
-          ],
-          "explanation": "Eulen können den Kopf um rund 270 Grad drehen.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Tier ist das Symbol für Weisheit in der griechischen Mythologie?",
           "correct": "Eule",
           "wrong": [
@@ -19791,17 +18790,6 @@
           ],
           "explanation": "Die Giraffe muss das Blut über einen sehr langen Hals in den Kopf pumpen.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Tier kann seine Körpertemperatur nicht selbst regulieren?",
-          "correct": "Reptilien",
-          "wrong": [
-            "Säugetiere",
-            "Vögel",
-            "Bären"
-          ],
-          "explanation": "Reptilien sind wechselwarm und nutzen die Umgebungswärme.",
-          "difficulty": 2
         },
         {
           "question": "Welche Tiergruppe besitzt Federn?",
@@ -19917,7 +18905,7 @@
           "question": "Welches Tier hat Tentakel mit Saugnäpfen?",
           "correct": "Oktopus",
           "wrong": [
-            "Qualle",
+            "Hai",
             "Schnecke",
             "Seestern"
           ],
@@ -20156,83 +19144,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welches ist das schnellste Landtier?",
-          "correct": "Gepard",
-          "wrong": [
-            "Löwe",
-            "Pferd",
-            "Antilope"
-          ],
-          "explanation": "Der Gepard erreicht über 100 km/h.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier ist das größte lebende Landsäugetier?",
-          "correct": "Afrikanischer Elefant",
-          "wrong": [
-            "Giraffe",
-            "Nashorn",
-            "Flusspferd"
-          ],
-          "explanation": "Der Afrikanische Elefant ist das größte lebende Landsäugetier.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Säugetier legt Eier und hat einen Entenschnabel?",
-          "correct": "Schnabeltier",
-          "wrong": [
-            "Ameisenbär",
-            "Igel",
-            "Maulwurf"
-          ],
-          "explanation": "Das Schnabeltier ist ein eierlegendes Säugetier aus Australien.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier ist der schnellste Vogel im Sturzflug?",
-          "correct": "Wanderfalke",
-          "wrong": [
-            "Adler",
-            "Habicht",
-            "Sperber"
-          ],
-          "explanation": "Der Wanderfalke erreicht im Sturzflug über 300 km/h.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Tier hat drei Herzen?",
-          "correct": "Krake",
-          "wrong": [
-            "Haie",
-            "Frosch",
-            "Schildkröte"
-          ],
-          "explanation": "Kraken haben drei Herzen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Tier kann seine Körperfarbe ändern?",
-          "correct": "Chamäleon",
-          "wrong": [
-            "Gecko",
-            "Leguan",
-            "Krokodil"
-          ],
-          "explanation": "Chamäleons ändern Farbe durch Lichtreflexion in Hautzellen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier kann seinen Kopf um fast 270 Grad drehen?",
-          "correct": "Eule",
-          "wrong": [
-            "Fuchs",
-            "Adler",
-            "Pinguin"
-          ],
-          "explanation": "Eulen können den Kopf sehr weit drehen.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Insekt kann ein Gewicht von über dem eigenen Körpergewicht tragen?",
           "correct": "Ameise",
           "wrong": [
@@ -20266,48 +19177,15 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Vogel ist flugunfähig und lebt in der Antarktis?",
+          "question": "Welcher Pinguin ist der größte der Welt und lebt in der Antarktis?",
           "correct": "Kaiserpinguin",
           "wrong": [
-            "Albatros",
-            "Möwe",
-            "Sturmvogel"
+            "Adeliepinguin",
+            "Königspinguin",
+            "Eselspinguin"
           ],
-          "explanation": "Pinguine können nicht fliegen, sie schwimmen.",
+          "explanation": "Der Kaiserpinguin wird bis zu 1,20 Meter groß und ist der größte lebende Pinguin.",
           "difficulty": 1
-        },
-        {
-          "question": "Welcher Vogel kann rückwärts fliegen?",
-          "correct": "Kolibri",
-          "wrong": [
-            "Schwalbe",
-            "Falke",
-            "Taube"
-          ],
-          "explanation": "Kolibris können auf der Stelle schweben und rückwärts fliegen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Vogel ist das Symbol Neuseelands?",
-          "correct": "Kiwi",
-          "wrong": [
-            "Kakapo",
-            "Takahe",
-            "Weka"
-          ],
-          "explanation": "Der Kiwi ist das Nationaltier Neuseelands.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier ist das Nationaltier Schottlands?",
-          "correct": "Einhorn",
-          "wrong": [
-            "Fuchs",
-            "Hirsch",
-            "Adler"
-          ],
-          "explanation": "Das Einhorn ist das Wappentier Schottlands.",
-          "difficulty": 2
         },
         {
           "question": "Welche Katzenart ist die größte?",
@@ -20332,17 +19210,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Affenart ist die größte?",
-          "correct": "Gorilla",
-          "wrong": [
-            "Schimpanse",
-            "Orang-Utan",
-            "Bonobo"
-          ],
-          "explanation": "Der Gorilla ist der größte lebende Primat.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Affe lebt in Japan in heißen Quellen?",
           "correct": "Japanmakake",
           "wrong": [
@@ -20352,61 +19219,6 @@
           ],
           "explanation": "Japanmakaken baden in heißen Quellen.",
           "difficulty": 2
-        },
-        {
-          "question": "Welches Tier ist ein Beuteltier aus Australien, das sich vom Eukalyptus ernährt?",
-          "correct": "Koala",
-          "wrong": [
-            "Wombat",
-            "Beutelmaus",
-            "Opossum"
-          ],
-          "explanation": "Koalas leben vor allem von Eukalyptusblättern.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Beuteltier trägt sein Junges in einem Beutel auf dem Bauch?",
-          "correct": "Känguru",
-          "wrong": [
-            "Wombat",
-            "Beutelteufel",
-            "Opossum"
-          ],
-          "explanation": "Das Känguru trägt das Junge im Beutel.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Vogel ist das Wappentier der USA?",
-          "correct": "Weißkopfseeadler",
-          "wrong": [
-            "Steinadler",
-            "Falke",
-            "Rabe"
-          ],
-          "explanation": "Der Weißkopfseeadler ist das Nationalwappentier.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier ist Symbol für Weisheit in der Antike?",
-          "correct": "Eule",
-          "wrong": [
-            "Schlange",
-            "Rabe",
-            "Hund"
-          ],
-          "explanation": "In der griechischen Mythologie gilt die Eule als Begleiterin der Athene.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Kreatur gilt als lebende Fossilie und stammt aus Südostasien?",
-          "correct": "Quastenflosser",
-          "wrong": [
-            "Hai",
-            "Krokodil",
-            "Ginkgo"
-          ],
-          "explanation": "Quastenflosser sind seit Millionen Jahren kaum verändert.",
-          "difficulty": 3
         },
         {
           "question": "Welches Reptil hat die größte Bisskraft unter den lebenden Reptilien?",
@@ -20453,17 +19265,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Fisch kann Strom erzeugen?",
-          "correct": "Zitteraal",
-          "wrong": [
-            "Hai",
-            "Lachs",
-            "Stör"
-          ],
-          "explanation": "Zitteraale erzeugen elektrische Entladungen.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Fisch ist ein Raubfisch mit scharfen Zähnen im Amazonas?",
           "correct": "Piranha",
           "wrong": [
@@ -20486,28 +19287,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Fisch ist der größte Fisch überhaupt?",
-          "correct": "Walhai",
-          "wrong": [
-            "Blauwal",
-            "Grönlandhai",
-            "Riesenhai"
-          ],
-          "explanation": "Der Walhai ist der größte lebende Fisch.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Meerestier kann seine Gestalt verändern und sich in Sand eingraben?",
-          "correct": "Plattfisch",
-          "wrong": [
-            "Krake",
-            "Seegurke",
-            "Rochen"
-          ],
-          "explanation": "Plattfische passen ihre Farbe dem Boden an.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Tier wird häufig als lebender Fossil bezeichnet, weil es seit 400 Millionen Jahren kaum verändert ist?",
           "correct": "Pfeilschwanzkrebs",
           "wrong": [
@@ -20517,17 +19296,6 @@
           ],
           "explanation": "Pfeilschwanzkrebse existieren seit dem Erdaltertum.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Tier wird als Haustier am häufigsten gehalten?",
-          "correct": "Katze",
-          "wrong": [
-            "Hund",
-            "Hamster",
-            "Kaninchen"
-          ],
-          "explanation": "Weltweit gibt es mehr Katzen als Hunde als Haustiere.",
-          "difficulty": 1
         },
         {
           "question": "Welches Haustier stammt von der Wildform Wolf ab?",
@@ -20578,7 +19346,7 @@
           "correct": "Hahn",
           "wrong": [
             "Enterich",
-            "Gockel",
+            "Küken",
             "Stier"
           ],
           "explanation": "Der Hahn ist das männliche Huhn.",
@@ -20593,39 +19361,6 @@
             "Fohlen"
           ],
           "explanation": "Die Stute ist das weibliche Pferd.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt das Junge der Katze?",
-          "correct": "Kätzchen",
-          "wrong": [
-            "Welpe",
-            "Fohlen",
-            "Lamm"
-          ],
-          "explanation": "Junge Katzen heißen Kätzchen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt das Junge des Fuchses?",
-          "correct": "Welpe",
-          "wrong": [
-            "Kitz",
-            "Lamm",
-            "Ferkel"
-          ],
-          "explanation": "Junge Füchse nennt man Welpen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie heißt das Junge des Schweins?",
-          "correct": "Ferkel",
-          "wrong": [
-            "Kalb",
-            "Lamm",
-            "Kitz"
-          ],
-          "explanation": "Junge Schweine heißen Ferkel.",
           "difficulty": 1
         },
         {
@@ -20659,17 +19394,6 @@
             "Hase"
           ],
           "explanation": "Fledermäuse orientieren sich mit Ultraschall.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Tier schläft in Winterstarre, um Kälte zu überstehen?",
-          "correct": "Igel",
-          "wrong": [
-            "Storch",
-            "Schwalbe",
-            "Fuchs"
-          ],
-          "explanation": "Igel halten Winterruhe.",
           "difficulty": 1
         },
         {
@@ -20717,17 +19441,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Vogel kann nicht aufrecht fliegen, sondern gleitet nur?",
-          "correct": "Kiwi",
-          "wrong": [
-            "Strauß",
-            "Pinguin",
-            "Taube"
-          ],
-          "explanation": "Kiwis sind flugunfähige Vögel.",
-          "difficulty": 1
-        },
-        {
           "question": "Welches Raubtier lebt in Gruppen im südlichen Afrika und heißt Erdmännchen?",
           "correct": "Erdmännchen",
           "wrong": [
@@ -20737,17 +19450,6 @@
           ],
           "explanation": "Erdmännchen leben in Gruppen.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches Tier ist das größte Landraubtier?",
-          "correct": "Eisbär",
-          "wrong": [
-            "Braunbär",
-            "Löwe",
-            "Tiger"
-          ],
-          "explanation": "Der Eisbär ist das größte Landraubtier.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Vogel imitiert menschliche Sprache sehr gut?",
@@ -20783,21 +19485,10 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Tierart gehört zu den Gliederfüßern und hat acht Beine?",
-          "correct": "Spinne",
-          "wrong": [
-            "Käfer",
-            "Ameise",
-            "Wurm"
-          ],
-          "explanation": "Spinnen haben acht Beine.",
-          "difficulty": 1
-        },
-        {
           "question": "Welches Tier lebt in Bambuswäldern und frisst fast nur Bambus?",
           "correct": "Großer Panda",
           "wrong": [
-            "Kleiner Panda",
+            "Faultier",
             "Koala",
             "Gorilla"
           ],
@@ -20816,22 +19507,11 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Tier ist das schnellste Wassertier?",
-          "correct": "Schwertfisch",
-          "wrong": [
-            "Delfin",
-            "Hai",
-            "Thunfisch"
-          ],
-          "explanation": "Der Schwertfisch erreicht sehr hohe Geschwindigkeiten im Wasser.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Tier kann sich bei Gefahr regenerieren und ist ein Lurch?",
           "correct": "Axolotl",
           "wrong": [
-            "Molch",
-            "Salamander",
+            "Kröte",
+            "Unke",
             "Frosch"
           ],
           "explanation": "Axolotl können verlorene Gliedmaßen nachbilden.",
@@ -21878,39 +20558,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie viele Grad hat die Summe der Innenwinkel in einem Dreieck?",
-          "correct": "180",
-          "wrong": [
-            "90",
-            "360",
-            "270"
-          ],
-          "explanation": "In jedem euklidischen Dreieck beträgt die Summe 180 Grad.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Grad hat die Summe der Innenwinkel in einem Viereck?",
-          "correct": "360",
-          "wrong": [
-            "180",
-            "270",
-            "540"
-          ],
-          "explanation": "Ein Viereck lässt sich in zwei Dreiecke teilen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie lautet die Kreiszahl Pi auf zwei Nachkommastellen?",
-          "correct": "3,14",
-          "wrong": [
-            "3,12",
-            "3,41",
-            "3,16"
-          ],
-          "explanation": "Pi ist ungefähr 3,14159.",
-          "difficulty": 1
-        },
-        {
           "question": "Was ist die kleinste Primzahl?",
           "correct": "2",
           "wrong": [
@@ -21953,50 +20600,6 @@
           ],
           "explanation": "Drei Viertel halbiert ergeben drei Achtel.",
           "difficulty": 2
-        },
-        {
-          "question": "Was ist 25 Prozent von 200?",
-          "correct": "50",
-          "wrong": [
-            "25",
-            "75",
-            "100"
-          ],
-          "explanation": "Ein Viertel von 200 sind 50.",
-          "difficulty": 1
-        },
-        {
-          "question": "Was ist die Fibonacci-Folge nach 1, 1, 2, 3, 5?",
-          "correct": "8",
-          "wrong": [
-            "6",
-            "7",
-            "9"
-          ],
-          "explanation": "Jede Zahl ist die Summe der zwei vorherigen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Zahl folgt in der Reihe 2, 4, 8, 16?",
-          "correct": "32",
-          "wrong": [
-            "24",
-            "20",
-            "18"
-          ],
-          "explanation": "Jede Zahl wird verdoppelt.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Zahl folgt in der Reihe 1, 4, 9, 16, 25?",
-          "correct": "36",
-          "wrong": [
-            "30",
-            "35",
-            "49"
-          ],
-          "explanation": "Es sind die Quadratzahlen.",
-          "difficulty": 1
         },
         {
           "question": "Welche Zahl folgt in der Reihe 3, 6, 12, 24?",
@@ -22096,17 +20699,6 @@
           ],
           "explanation": "Bei rechtwinkligen Dreiecken gilt a² + b² = c².",
           "difficulty": 1
-        },
-        {
-          "question": "Wie groß ist die Summe der Zahlen 1 bis 10?",
-          "correct": "55",
-          "wrong": [
-            "45",
-            "50",
-            "60"
-          ],
-          "explanation": "Die Summe der Zahlen von 1 bis 10 beträgt 55.",
-          "difficulty": 2
         },
         {
           "question": "Was ist eine Zahl, die nur durch 1 und sich selbst teilbar ist?",
@@ -22241,17 +20833,6 @@
           "difficulty": 1
         },
         {
-          "question": "Was ist die Anzahl der Flächen eines Ikosaeders?",
-          "correct": "20",
-          "wrong": [
-            "12",
-            "8",
-            "30"
-          ],
-          "explanation": "Ein Ikosaeder hat zwanzig Dreiecksflächen.",
-          "difficulty": 3
-        },
-        {
           "question": "Was ist 9 mal 9?",
           "correct": "81",
           "wrong": [
@@ -22274,17 +20855,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Zahl ist ein Vielfaches von 7?",
-          "correct": "49",
-          "wrong": [
-            "45",
-            "51",
-            "38"
-          ],
-          "explanation": "Sieben mal sieben ergibt 49.",
-          "difficulty": 1
-        },
-        {
           "question": "Was ergibt 2 hoch 5?",
           "correct": "32",
           "wrong": [
@@ -22294,17 +20864,6 @@
           ],
           "explanation": "Zwei hoch fünf ist 32.",
           "difficulty": 1
-        },
-        {
-          "question": "Was ist 1000 minus 357?",
-          "correct": "643",
-          "wrong": [
-            "653",
-            "633",
-            "743"
-          ],
-          "explanation": "Tausend minus dreihundertsiebenundfünfzig ergibt 643.",
-          "difficulty": 2
         },
         {
           "question": "Was ist das Dreifache von 17?",
@@ -22373,17 +20932,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie groß ist die Summe der Winkel in einem Kreis?",
-          "correct": "360 Grad",
-          "wrong": [
-            "180 Grad",
-            "90 Grad",
-            "720 Grad"
-          ],
-          "explanation": "Ein voller Kreis hat 360 Grad.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie viele Quadratzentimeter hat ein Quadrat mit 10 Zentimeter Seitenlänge?",
           "correct": "100",
           "wrong": [
@@ -22439,28 +20987,6 @@
           "difficulty": 3
         },
         {
-          "question": "Was ist der Umfang eines Quadrats mit 5 cm Seitenlänge?",
-          "correct": "20 cm",
-          "wrong": [
-            "25 cm",
-            "10 cm",
-            "15 cm"
-          ],
-          "explanation": "Der Umfang ist vier mal Seitenlänge.",
-          "difficulty": 1
-        },
-        {
-          "question": "Was ergibt 7 mal 7 mal 7?",
-          "correct": "343",
-          "wrong": [
-            "289",
-            "371",
-            "327"
-          ],
-          "explanation": "Sieben hoch drei ergibt 343.",
-          "difficulty": 2
-        },
-        {
           "question": "Was ist 36 geteilt durch 6 plus 4?",
           "correct": "10",
           "wrong": [
@@ -22480,17 +21006,6 @@
             "0,05"
           ],
           "explanation": "Die Hälfte von 100 ist 50.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Zahl ist ein Quadrat einer natürlichen Zahl?",
-          "correct": "49",
-          "wrong": [
-            "50",
-            "47",
-            "51"
-          ],
-          "explanation": "Sieben mal sieben ergibt 49.",
           "difficulty": 1
         },
         {
@@ -22874,17 +21389,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wofür steht die Abkürzung OECD?",
-          "correct": "Organisation für wirtschaftliche Zusammenarbeit",
-          "wrong": [
-            "Organisation europäischer Kommunen",
-            "Offene Europäische Handelsdeklaration",
-            "Organisation für ökologische Zusammenarbeit"
-          ],
-          "explanation": "Die OECD hat ihren Sitz in Paris.",
-          "difficulty": 3
-        },
-        {
           "question": "Wofür steht die Abkürzung UNESCO?",
           "correct": "UN-Organisation für Bildung, Wissenschaft und Kultur",
           "wrong": [
@@ -22918,17 +21422,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Organisation ist für internationale Gesundheitsfragen zuständig?",
-          "correct": "Weltgesundheitsorganisation",
-          "wrong": [
-            "Weltbank",
-            "Interpol",
-            "Welternährungsorganisation"
-          ],
-          "explanation": "Die WHO hat ihren Sitz in Genf.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Organisation ist für Flüchtlinge der Vereinten Nationen zuständig?",
           "correct": "UNHCR",
           "wrong": [
@@ -22959,17 +21452,6 @@
             "Weltbank"
           ],
           "explanation": "Der Internationale Strafgerichtshof hat seinen Sitz in Den Haag.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Staatsorgan entscheidet in Deutschland über Verfassungsbeschwerden?",
-          "correct": "Bundesverfassungsgericht",
-          "wrong": [
-            "Bundestag",
-            "Bundesrat",
-            "Bundesregierung"
-          ],
-          "explanation": "Jeder Bürger kann eine Verfassungsbeschwerde einreichen.",
           "difficulty": 2
         },
         {
@@ -23072,17 +21554,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wo hat die Europäische Zentralbank ihren Sitz?",
-          "correct": "Frankfurt am Main",
-          "wrong": [
-            "Brüssel",
-            "Luxemburg",
-            "Berlin"
-          ],
-          "explanation": "Die EZB sitzt im Osten der Frankfurter Innenstadt.",
-          "difficulty": 2
-        },
-        {
           "question": "Wo hat die Europäische Kommission ihren Hauptsitz?",
           "correct": "Brüssel",
           "wrong": [
@@ -23114,17 +21585,6 @@
           ],
           "explanation": "Der Europäische Rat besteht aus den Staats- und Regierungschefs.",
           "difficulty": 3
-        },
-        {
-          "question": "Welche Institution der UN entscheidet über Sanktionen?",
-          "correct": "Sicherheitsrat",
-          "wrong": [
-            "Generalversammlung",
-            "Wirtschafts- und Sozialrat",
-            "Menschenrechtsrat"
-          ],
-          "explanation": "Der Sicherheitsrat kann verbindliche Beschlüsse fassen.",
-          "difficulty": 2
         },
         {
           "question": "Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?",
@@ -23347,17 +21807,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt das Parlament Frankreichs?",
-          "correct": "Nationalversammlung",
-          "wrong": [
-            "Senat",
-            "Bundestag",
-            "Kammer"
-          ],
-          "explanation": "Die Nationalversammlung ist das Unterhaus des französischen Parlaments.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt das Staatsoberhaupt Frankreichs?",
           "correct": "Präsident",
           "wrong": [
@@ -23413,28 +21862,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Institution wählt in Deutschland den Bundeskanzler?",
-          "correct": "Bundestag",
-          "wrong": [
-            "Bundesrat",
-            "Bundesverfassungsgericht",
-            "Bundespräsident"
-          ],
-          "explanation": "Der Bundestag wählt die Bundeskanzlerin oder den Bundeskanzler.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Organ vertritt die Länder im Gesetzgebungsprozess?",
-          "correct": "Bundesrat",
-          "wrong": [
-            "Bundestag",
-            "Bundesgerichtshof",
-            "Bundesversammlung"
-          ],
-          "explanation": "Der Bundesrat ist die Vertretung der Länder.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer wählt den Bundespräsidenten in Deutschland?",
           "correct": "Bundesversammlung",
           "wrong": [
@@ -23444,61 +21871,6 @@
           ],
           "explanation": "Die Bundesversammlung wählt den Bundespräsidenten.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie lange dauert eine Legislaturperiode des Bundestages?",
-          "correct": "vier Jahre",
-          "wrong": [
-            "fünf Jahre",
-            "sechs Jahre",
-            "drei Jahre"
-          ],
-          "explanation": "Der Bundestag wird alle vier Jahre gewählt.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Gericht wacht über die Einhaltung des Grundgesetzes?",
-          "correct": "Bundesverfassungsgericht",
-          "wrong": [
-            "Bundesgerichtshof",
-            "Bundesverwaltungsgericht",
-            "Bundessozialgericht"
-          ],
-          "explanation": "Das Bundesverfassungsgericht ist in Karlsruhe.",
-          "difficulty": 1
-        },
-        {
-          "question": "In welcher Stadt hat das Bundesverfassungsgericht seinen Sitz?",
-          "correct": "Karlsruhe",
-          "wrong": [
-            "Berlin",
-            "Frankfurt",
-            "Leipzig"
-          ],
-          "explanation": "Das Gericht sitzt in Karlsruhe.",
-          "difficulty": 2
-        },
-        {
-          "question": "In welcher Stadt hat das Bundesverwaltungsgericht seinen Sitz?",
-          "correct": "Leipzig",
-          "wrong": [
-            "Karlsruhe",
-            "Kassel",
-            "München"
-          ],
-          "explanation": "Das Bundesverwaltungsgericht sitzt in Leipzig.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Artikel des Grundgesetzes garantiert die Würde des Menschen?",
-          "correct": "Artikel 1",
-          "wrong": [
-            "Artikel 2",
-            "Artikel 3",
-            "Artikel 5"
-          ],
-          "explanation": "Artikel 1 Grundgesetz schützt die Menschenwürde.",
-          "difficulty": 1
         },
         {
           "question": "Welcher Artikel des Grundgesetzes garantiert die Meinungsfreiheit?",
@@ -23534,17 +21906,6 @@
           "difficulty": 2
         },
         {
-          "question": "In welcher Stadt hat die Europäische Zentralbank ihren Sitz?",
-          "correct": "Frankfurt am Main",
-          "wrong": [
-            "Brüssel",
-            "Luxemburg",
-            "Berlin"
-          ],
-          "explanation": "Die EZB sitzt in Frankfurt am Main.",
-          "difficulty": 2
-        },
-        {
           "question": "Wo tagt der Europäische Gerichtshof?",
           "correct": "Luxemburg",
           "wrong": [
@@ -23554,17 +21915,6 @@
           ],
           "explanation": "Der EuGH hat seinen Sitz in Luxemburg.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Gremium der EU schlägt neue Gesetze vor?",
-          "correct": "Europäische Kommission",
-          "wrong": [
-            "Europäisches Parlament",
-            "Europäischer Rat",
-            "Ministerrat"
-          ],
-          "explanation": "Die Kommission hat das Initiativrecht.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Vertrag gründete 1992 die Europäische Union?",
@@ -23589,17 +21939,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt das politische Gremium der Vereinten Nationen mit ständigen Mitgliedern mit Vetorecht?",
-          "correct": "Sicherheitsrat",
-          "wrong": [
-            "Generalversammlung",
-            "Wirtschafts- und Sozialrat",
-            "Menschenrechtsrat"
-          ],
-          "explanation": "Im Sicherheitsrat haben fünf Staaten ein Vetorecht.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche politische Ideologie strebt eine klassenlose Gesellschaft an?",
           "correct": "Kommunismus",
           "wrong": [
@@ -23620,17 +21959,6 @@
           ],
           "explanation": "Marx und Engels veröffentlichten das Manifest 1848.",
           "difficulty": 1
-        },
-        {
-          "question": "Wer schrieb „Der Leviathan“?",
-          "correct": "Thomas Hobbes",
-          "wrong": [
-            "John Locke",
-            "Jean-Jacques Rousseau",
-            "Montesquieu"
-          ],
-          "explanation": "Hobbes veröffentlichte den Leviathan 1651.",
-          "difficulty": 3
         },
         {
           "question": "Welcher Begriff beschreibt die Trennung von Legislative, Exekutive und Judikative?",
@@ -23710,17 +22038,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie lange dauert eine Amtszeit des US-Präsidenten?",
-          "correct": "vier Jahre",
-          "wrong": [
-            "sechs Jahre",
-            "fünf Jahre",
-            "zwei Jahre"
-          ],
-          "explanation": "Die Amtszeit beträgt vier Jahre.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie viele Amtszeiten darf ein US-Präsident höchstens absolvieren?",
           "correct": "zwei",
           "wrong": [
@@ -23743,28 +22060,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Institution in Großbritannien entscheidet über Gesetze?",
-          "correct": "Parlament",
-          "wrong": [
-            "Königshaus",
-            "Kronrat",
-            "Privy Council"
-          ],
-          "explanation": "Das britische Parlament erlässt Gesetze.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt das Parlament von Frankreich?",
-          "correct": "Nationalversammlung",
-          "wrong": [
-            "Senat",
-            "Assemblée Générale",
-            "Konvent"
-          ],
-          "explanation": "Die Nationalversammlung ist die Hauptkammer.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt das österreichische Parlament?",
           "correct": "Nationalrat",
           "wrong": [
@@ -23774,28 +22069,6 @@
           ],
           "explanation": "Der Nationalrat ist die Hauptkammer.",
           "difficulty": 2
-        },
-        {
-          "question": "Welches Organ des Bundes kann Gesetze beschließen und besteht aus Abgeordneten?",
-          "correct": "Bundestag",
-          "wrong": [
-            "Bundesrat",
-            "Bundesregierung",
-            "Bundesrechnungshof"
-          ],
-          "explanation": "Der Bundestag ist das Parlament des Bundes.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt die Kammer, in der die Regierungen der Länder vertreten sind?",
-          "correct": "Bundesrat",
-          "wrong": [
-            "Bundestag",
-            "Landtag",
-            "Bundesversammlung"
-          ],
-          "explanation": "Im Bundesrat sitzen Mitglieder der Landesregierungen.",
-          "difficulty": 1
         },
         {
           "question": "Wie heißt das Recht, das Bürgern ermöglicht, bei Wahlen zu wählen?",
@@ -23908,17 +22181,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Institution in Deutschland prüft Gesetze auf Vereinbarkeit mit dem Grundgesetz?",
-          "correct": "Bundesverfassungsgericht",
-          "wrong": [
-            "Bundesrat",
-            "Bundestag",
-            "Bundesgerichtshof"
-          ],
-          "explanation": "Das Bundesverfassungsgericht prüft Verfassungsmäßigkeit.",
-          "difficulty": 1
-        },
-        {
           "question": "Wer wählt in Deutschland die Abgeordneten des Bundestages?",
           "correct": "Die Wahlberechtigten",
           "wrong": [
@@ -23930,17 +22192,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie heißt das Gremium, das den Bundeskanzler offiziell ernennt?",
-          "correct": "Bundespräsident",
-          "wrong": [
-            "Bundestagspräsident",
-            "Bundesrat",
-            "Bundesverfassungsgericht"
-          ],
-          "explanation": "Der Bundespräsident ernennt den Bundeskanzler.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Land gehört zu den Gründungsmitgliedern der Europäischen Gemeinschaft für Kohle und Stahl?",
           "correct": "Frankreich",
           "wrong": [
@@ -23949,28 +22200,6 @@
             "Spanien"
           ],
           "explanation": "Frankreich war Gründungsmitglied der EGKS 1951.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Gremium der Europäischen Union besteht aus den Regierungschefs der Mitgliedstaaten?",
-          "correct": "Europäischer Rat",
-          "wrong": [
-            "Europäisches Parlament",
-            "Europäische Kommission",
-            "Rat der Justizminister"
-          ],
-          "explanation": "Der Europäische Rat setzt die politischen Leitlinien.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Partei gründete 1980 den Bundesverband?",
-          "correct": "Die Grünen",
-          "wrong": [
-            "Die Linke",
-            "FDP",
-            "AfD"
-          ],
-          "explanation": "Die Grünen wurden 1980 als Bundespartei gegründet.",
           "difficulty": 2
         },
         {
@@ -24321,17 +22550,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie lange braucht das Licht von der Sonne zur Erde ungefähr?",
-          "correct": "8 Minuten",
-          "wrong": [
-            "8 Sekunden",
-            "1 Stunde",
-            "1 Tag"
-          ],
-          "explanation": "Die Entfernung beträgt rund 150 Millionen Kilometer.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Sonden startete die NASA 1977 zu den äußeren Planeten?",
           "correct": "Voyager 1",
           "wrong": [
@@ -24396,17 +22614,6 @@
           ],
           "explanation": "Tereschkowa flog 1963 mit der Wostok 6.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Kosmonaut flog 1961 als erster Mensch in den Weltraum?",
-          "correct": "Juri Gagarin",
-          "wrong": [
-            "Alexei Leonow",
-            "Gherman Titow",
-            "Walentina Tereschkowa"
-          ],
-          "explanation": "Gagarin umkreiste die Erde mit dem Raumschiff Wostok 1.",
-          "difficulty": 1
         },
         {
           "question": "Wie hieß das Raumschiff, mit dem Gagarin ins All flog?",
@@ -24491,7 +22698,7 @@
           "wrong": [
             "Io",
             "Kallisto",
-            "Callisto"
+            "Titan"
           ],
           "explanation": "Der Mond Europa besitzt eine vereiste Oberfläche und wahrscheinlich einen Ozean darunter.",
           "difficulty": 2
@@ -24530,17 +22737,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Galaxie gehört zur Lokalen Gruppe und ist unserer Milchstraße am nächsten?",
-          "correct": "Andromedagalaxie",
-          "wrong": [
-            "Triangulum",
-            "Magellansche Wolken",
-            "Sombrero"
-          ],
-          "explanation": "Die Andromedagalaxie ist rund 2,5 Millionen Lichtjahre entfernt.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt unsere Heimatgalaxie?",
           "correct": "Milchstraße",
           "wrong": [
@@ -24567,7 +22763,7 @@
           "correct": "Neutronenstern",
           "wrong": [
             "Weißer Zwerg",
-            "Pulsar",
+            "Roter Riese",
             "Schwarzes Loch"
           ],
           "explanation": "Neutronensterne bestehen aus extrem dichter Materie.",
@@ -24706,17 +22902,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie viele Tage braucht die Erde für eine Umrundung der Sonne ungefähr?",
-          "correct": "365",
-          "wrong": [
-            "360",
-            "400",
-            "300"
-          ],
-          "explanation": "Ein Jahr hat rund 365 Tage.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie lang ist ein Tag auf dem Mars ungefähr?",
           "correct": "24 Stunden 37 Minuten",
           "wrong": [
@@ -24739,72 +22924,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welcher Planet ist der Erde am ähnlichsten in Größe?",
-          "correct": "Venus",
-          "wrong": [
-            "Mars",
-            "Merkur",
-            "Mond"
-          ],
-          "explanation": "Venus hat fast dieselbe Größe wie die Erde.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Planet ist als Roter Planet bekannt?",
-          "correct": "Mars",
-          "wrong": [
-            "Jupiter",
-            "Venus",
-            "Saturn"
-          ],
-          "explanation": "Der Mars erscheint wegen Eisenoxid rötlich.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Planet hat einen markanten Ring aus Eis und Gestein?",
-          "correct": "Saturn",
-          "wrong": [
-            "Jupiter",
-            "Uranus",
-            "Neptun"
-          ],
-          "explanation": "Saturn ist durch seine Ringe bekannt.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Planet dreht sich auf der Seite?",
-          "correct": "Uranus",
-          "wrong": [
-            "Neptun",
-            "Saturn",
-            "Venus"
-          ],
-          "explanation": "Die Achse des Uranus ist stark geneigt.",
-          "difficulty": 3
-        },
-        {
-          "question": "Wie heißt die äußerste bekannte Planetenbahn im Sonnensystem?",
-          "correct": "Neptun",
-          "wrong": [
-            "Uranus",
-            "Pluto",
-            "Eris"
-          ],
-          "explanation": "Neptun ist der äußerste Planet.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Himmelskörper ist der größte Asteroid im Asteroidengürtel?",
-          "correct": "Ceres",
-          "wrong": [
-            "Vesta",
-            "Pallas",
-            "Hygiea"
-          ],
-          "explanation": "Ceres ist der größte Körper im Asteroidengürtel.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie nennt man die Gesamtheit aller Sterne, die zu unserer Milchstraße gehören?",
           "correct": "Galaxis",
           "wrong": [
@@ -24814,50 +22933,6 @@
           ],
           "explanation": "Die Milchstraße ist eine Spiralgalaxie.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie heißt die Galaxie, in der wir leben?",
-          "correct": "Milchstraße",
-          "wrong": [
-            "Andromedagalaxie",
-            "Magellansche Wolke",
-            "Triangulum-Galaxie"
-          ],
-          "explanation": "Die Erde liegt in der Milchstraße.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Galaxie ist unserer Milchstraße am nächsten?",
-          "correct": "Andromedagalaxie",
-          "wrong": [
-            "Triangulum-Galaxie",
-            "Sombrero-Galaxie",
-            "Whirlpool-Galaxie"
-          ],
-          "explanation": "Die Andromedagalaxie ist die nächste große Spiralgalaxie.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Stern ist der Erde am nächsten?",
-          "correct": "Sonne",
-          "wrong": [
-            "Proxima Centauri",
-            "Sirius",
-            "Beteigeuze"
-          ],
-          "explanation": "Die Sonne ist der nächste Stern zur Erde.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie nennt man den nächstgelegenen Stern nach der Sonne?",
-          "correct": "Proxima Centauri",
-          "wrong": [
-            "Sirius",
-            "Alpha Centauri",
-            "Wega"
-          ],
-          "explanation": "Proxima Centauri ist der sonnennächste bekannte Stern.",
-          "difficulty": 3
         },
         {
           "question": "Welche Bewegung beschreibt die Erdumdrehung um die eigene Achse?",
@@ -24915,17 +22990,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wer stellte als Erster ein heliozentrisches Weltbild in Europa auf?",
-          "correct": "Nikolaus Kopernikus",
-          "wrong": [
-            "Ptolemäus",
-            "Aristoteles",
-            "Johannes Kepler"
-          ],
-          "explanation": "Kopernikus veröffentlichte 1543 sein Modell.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer entdeckte die vier größten Jupitermonde mit einem Fernrohr?",
           "correct": "Galileo Galilei",
           "wrong": [
@@ -24959,39 +23023,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie viele Kilometer legt Licht in einer Sekunde zurück (gerundet)?",
-          "correct": "300.000",
-          "wrong": [
-            "30.000",
-            "3.000",
-            "3.000.000"
-          ],
-          "explanation": "Lichtgeschwindigkeit beträgt rund 300.000 km/s.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer war der erste Mensch im Weltall?",
-          "correct": "Juri Gagarin",
-          "wrong": [
-            "Neil Armstrong",
-            "Alan Shepard",
-            "Valentina Tereschkowa"
-          ],
-          "explanation": "Gagarin umkreiste 1961 die Erde.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wer war die erste Frau im Weltall?",
-          "correct": "Valentina Tereschkowa",
-          "wrong": [
-            "Sally Ride",
-            "Svetlana Savitskaya",
-            "Mae Jemison"
-          ],
-          "explanation": "Tereschkowa flog 1963 mit Wostok 6 ins All.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Raumschiff brachte den ersten Deutschen ins Weltall?",
           "correct": "Sojus 31",
           "wrong": [
@@ -25014,17 +23045,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Raumstation kreist seit 1998 um die Erde und wird von vielen Nationen betrieben?",
-          "correct": "ISS",
-          "wrong": [
-            "Mir",
-            "Tiangong",
-            "Skylab"
-          ],
-          "explanation": "Die Internationale Raumstation nimmt seit 1998 Module auf.",
-          "difficulty": 1
-        },
-        {
           "question": "Welcher Planet hat den größten Vulkan im Sonnensystem?",
           "correct": "Mars",
           "wrong": [
@@ -25034,28 +23054,6 @@
           ],
           "explanation": "Olympus Mons auf dem Mars ist der größte bekannte Vulkan.",
           "difficulty": 2
-        },
-        {
-          "question": "Welcher Mond ist der größte im Sonnensystem?",
-          "correct": "Ganymed",
-          "wrong": [
-            "Titan",
-            "Io",
-            "Callisto"
-          ],
-          "explanation": "Ganymed ist größer als der Planet Merkur.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Mond des Saturn besitzt eine dichte Atmosphäre?",
-          "correct": "Titan",
-          "wrong": [
-            "Enceladus",
-            "Mimas",
-            "Rhea"
-          ],
-          "explanation": "Titan hat eine dichte Stickstoffatmosphäre.",
-          "difficulty": 3
         },
         {
           "question": "Wie heißt der Mond der Erde auf Latein?",
@@ -25146,28 +23144,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie lange braucht das Licht von der Sonne bis zur Erde ungefähr?",
-          "correct": "etwa acht Minuten",
-          "wrong": [
-            "etwa eine Sekunde",
-            "etwa einen Tag",
-            "etwa eine Stunde"
-          ],
-          "explanation": "Die Entfernung beträgt rund 150 Millionen Kilometer.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Planet ist der am weitesten von der Sonne entfernte, der noch als Planet gilt?",
-          "correct": "Neptun",
-          "wrong": [
-            "Uranus",
-            "Pluto",
-            "Saturn"
-          ],
-          "explanation": "Neptun ist der äußerste Planet im Sonnensystem.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt der größte Krater auf dem Mond?",
           "correct": "Aitken-Becken",
           "wrong": [
@@ -25177,39 +23153,6 @@
           ],
           "explanation": "Das Aitken-Becken ist eines der größten Einschlagbecken.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Stern ist der hellste am Nachthimmel?",
-          "correct": "Sirius",
-          "wrong": [
-            "Beteigeuze",
-            "Wega",
-            "Polarstern"
-          ],
-          "explanation": "Sirius ist der hellste Fixstern am Nachthimmel.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Sternbild enthält den Gürtel aus drei Sternen?",
-          "correct": "Orion",
-          "wrong": [
-            "Großer Bär",
-            "Kassiopeia",
-            "Schwan"
-          ],
-          "explanation": "Der Orion ist durch seinen Gürtel leicht zu erkennen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Stern dient als Richtungsweiser am Nordhimmel?",
-          "correct": "Polarstern",
-          "wrong": [
-            "Sirius",
-            "Wega",
-            "Beteigeuze"
-          ],
-          "explanation": "Der Polarstern steht nahe am Himmelspol.",
-          "difficulty": 1
         },
         {
           "question": "Welche Himmelserscheinung entsteht, wenn Sternschnuppen in die Atmosphäre eintreten?",
@@ -25243,17 +23186,6 @@
           ],
           "explanation": "Kometen haben bei Sonnennähe einen Schweif.",
           "difficulty": 1
-        },
-        {
-          "question": "Welcher Himmelskörper ist ein Stern, der am Ende seines Lebens explodiert?",
-          "correct": "Supernova",
-          "wrong": [
-            "Nebel",
-            "Pulsar",
-            "Quasar"
-          ],
-          "explanation": "Eine Supernova ist die Explosion eines massereichen Sterns.",
-          "difficulty": 2
         }
       ]
     },
@@ -25526,17 +23458,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Farben ergeben zusammen Grün?",
-          "correct": "Blau und Gelb",
-          "wrong": [
-            "Rot und Blau",
-            "Rot und Grün",
-            "Schwarz und Weiß"
-          ],
-          "explanation": "Gelb und Blau ergeben in der Malfarbenmischung Grün.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Farbe entsteht durch Mischen von Rot und Blau?",
           "correct": "Violett",
           "wrong": [
@@ -25590,17 +23511,6 @@
           ],
           "explanation": "Ein Schachspiel wird von zwei Spielern gespielt.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches Spiel wird mit 52 Karten gespielt?",
-          "correct": "Skat",
-          "wrong": [
-            "Uno",
-            "Mau-Mau",
-            "Doppelkopf"
-          ],
-          "explanation": "Das klassische französische Blatt hat 52 Karten.",
-          "difficulty": 2
         },
         {
           "question": "Welches Brettspiel hat das Ziel, Immobilien zu kaufen und Straßen zu sammeln?",
@@ -25713,17 +23623,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt das größte Ozeanreich der Erde nach Fläche?",
-          "correct": "Pazifik",
-          "wrong": [
-            "Atlantik",
-            "Indischer Ozean",
-            "Arktischer Ozean"
-          ],
-          "explanation": "Der Pazifik bedeckt etwa ein Drittel der Erdoberfläche.",
-          "difficulty": 1
-        },
-        {
           "question": "Welches Gerät misst den Blutdruck?",
           "correct": "Blutdruckmessgerät",
           "wrong": [
@@ -25812,7 +23711,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Sprache wird in Indien am häufigsten gesprochen?",
+          "question": "Welche Sprache wird in Indien von den meisten Menschen als Muttersprache gesprochen?",
           "correct": "Hindi",
           "wrong": [
             "Englisch",
@@ -25831,17 +23730,6 @@
             "Krone"
           ],
           "explanation": "Das Pfund Sterling ist die Währung des Vereinigten Königreichs.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Währung hat Japan?",
-          "correct": "Yen",
-          "wrong": [
-            "Won",
-            "Yuan",
-            "Ringgit"
-          ],
-          "explanation": "Der Yen ist die Währung Japans.",
           "difficulty": 1
         },
         {
@@ -26068,9 +23956,9 @@
           "question": "Welche Abkürzung steht für das Bruttoinlandsprodukt?",
           "correct": "BIP",
           "wrong": [
-            "BSP",
-            "GDP",
-            "BIB"
+            "BWL",
+            "BIB",
+            "BNE"
           ],
           "explanation": "Das BIP misst den Wert aller Waren und Dienstleistungen eines Landes.",
           "difficulty": 2
@@ -26131,17 +24019,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Farbe hat die Sonne vom Weltraum aus betrachtet?",
-          "correct": "Weiß",
-          "wrong": [
-            "Gelb",
-            "Orange",
-            "Rot"
-          ],
-          "explanation": "Die Sonne strahlt vor allem weißes Licht ab.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Element hat das chemische Zeichen O?",
           "correct": "Sauerstoff",
           "wrong": [
@@ -26172,17 +24049,6 @@
             "I"
           ],
           "explanation": "Das E ist im Deutschen der häufigste Buchstabe.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie heißt der längste Fluss Deutschlands?",
-          "correct": "Rhein",
-          "wrong": [
-            "Donau",
-            "Elbe",
-            "Weser"
-          ],
-          "explanation": "Der Rhein ist mit rund 1.230 Kilometern der längste Fluss Deutschlands.",
           "difficulty": 2
         },
         {
@@ -26219,17 +24085,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Baum verliert im Winter seine Nadeln nicht?",
-          "correct": "Fichte",
-          "wrong": [
-            "Lärche",
-            "Eiche",
-            "Birke"
-          ],
-          "explanation": "Fichten sind Nadelbäume mit immergrünen Nadeln.",
-          "difficulty": 3
-        },
-        {
           "question": "Wie heißt der Tag im Jahr mit den meisten Sonnenstunden auf der Nordhalbkugel?",
           "correct": "Sommersonnenwende",
           "wrong": [
@@ -26241,95 +24096,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Währung hat Großbritannien?",
-          "correct": "Pfund Sterling",
-          "wrong": [
-            "Euro",
-            "Dollar",
-            "Franken"
-          ],
-          "explanation": "Das Pfund Sterling ist die britische Währung.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Stadt ist die Hauptstadt von Australien?",
-          "correct": "Canberra",
-          "wrong": [
-            "Sydney",
-            "Melbourne",
-            "Perth"
-          ],
-          "explanation": "Canberra ist die Hauptstadt Australiens.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Vogel kann seinen Kopf nach hinten drehen?",
-          "correct": "Eule",
-          "wrong": [
-            "Krähe",
-            "Taube",
-            "Spatz"
-          ],
-          "explanation": "Eulen haben sehr bewegliche Hälse.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Instrument hat sechs Saiten?",
-          "correct": "Gitarre",
-          "wrong": [
-            "Geige",
-            "Harfe",
-            "Mandoline"
-          ],
-          "explanation": "Die klassische Gitarre hat sechs Saiten.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Saiten hat eine klassische Geige?",
-          "correct": "vier",
-          "wrong": [
-            "drei",
-            "fünf",
-            "sechs"
-          ],
-          "explanation": "Die Violine hat vier Saiten.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Land ist das größte der Welt nach Fläche?",
-          "correct": "Russland",
-          "wrong": [
-            "Kanada",
-            "China",
-            "USA"
-          ],
-          "explanation": "Russland ist das flächenmäßig größte Land.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt die Währung Indiens?",
-          "correct": "Rupie",
-          "wrong": [
-            "Yuan",
-            "Dong",
-            "Baht"
-          ],
-          "explanation": "Die Rupie ist die indische Währung.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Stadt ist die Hauptstadt von Kanada?",
-          "correct": "Ottawa",
-          "wrong": [
-            "Toronto",
-            "Montreal",
-            "Vancouver"
-          ],
-          "explanation": "Ottawa ist die Hauptstadt Kanadas.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Farbe hat das Wappen Österreichs in der Flagge?",
+          "question": "Welche Farben hat die Flagge Österreichs?",
           "correct": "Rot-Weiß-Rot",
           "wrong": [
             "Blau-Gelb-Rot",
@@ -26349,28 +24116,6 @@
           ],
           "explanation": "Im Norden Belgiens spricht man Niederländisch.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie viele Ringe hat das Symbol der Olympischen Spiele?",
-          "correct": "5",
-          "wrong": [
-            "4",
-            "6",
-            "3"
-          ],
-          "explanation": "Die fünf Ringe stehen für die Kontinente.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Gewässer trennt Großbritannien vom europäischen Festland?",
-          "correct": "Ärmelkanal",
-          "wrong": [
-            "Nordsee",
-            "Irische See",
-            "Biskaya"
-          ],
-          "explanation": "Der Ärmelkanal trennt Großbritannien von Frankreich.",
-          "difficulty": 1
         },
         {
           "question": "Welche Farbe entsteht aus Blau und Gelb?",
@@ -26426,17 +24171,6 @@
           ],
           "explanation": "Hallux ist der lateinische Name für den großen Zeh.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Getränk wird aus Hopfen und Malz gebraut?",
-          "correct": "Bier",
-          "wrong": [
-            "Wein",
-            "Sekt",
-            "Met"
-          ],
-          "explanation": "Bier entsteht aus Gerste, Hopfen und Wasser.",
-          "difficulty": 1
         }
       ]
     },
@@ -26610,17 +24344,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wer schrieb das Stück „Der Zerbrochne Krug“?",
-          "correct": "Heinrich von Kleist",
-          "wrong": [
-            "Gotthold Lessing",
-            "Friedrich Schiller",
-            "Georg Büchner"
-          ],
-          "explanation": "Das Lustspiel spielt in einem Dorf in der Nähe von Utrecht.",
-          "difficulty": 3
-        },
-        {
           "question": "Wer schrieb „Biedermann und die Brandstifter“?",
           "correct": "Max Frisch",
           "wrong": [
@@ -26753,7 +24476,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Stück von Bertolt Brecht spielt auf einem Hof in Schwaben?",
+          "question": "Welches Brecht-Stück spielt auf einem finnischen Gutshof?",
           "correct": "Herr Puntila und sein Knecht Matti",
           "wrong": [
             "Der kaukasische Kreidekreis",
@@ -26896,17 +24619,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt der Vorhang im Theater, der die Bühne nach hinten abgrenzt?",
-          "correct": "Vorhang",
-          "wrong": [
-            "Kulisse",
-            "Rampe",
-            "Soffitte"
-          ],
-          "explanation": "Der Vorhang trennt Bühne und Zuschauerraum.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie nennt man die Lichterreihe am vorderen Bühnenrand?",
           "correct": "Rampe",
           "wrong": [
@@ -26937,17 +24649,6 @@
             "Bühnenportal"
           ],
           "explanation": "Der Souffleur hilft den Schauspielern beim Text.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie nennt man die Person, die den Text eines Theaterstücks für die Schauspieler einsagt?",
-          "correct": "Souffleur",
-          "wrong": [
-            "Dramaturg",
-            "Regisseur",
-            "Inspizient"
-          ],
-          "explanation": "Der Souffleur sitzt in einem Kasten im Zuschauerraum.",
           "difficulty": 2
         },
         {
@@ -27083,17 +24784,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Komiker wurde durch seine Rolle als Charlie Chaplin bekannt?",
-          "correct": "Charlie Chaplin",
-          "wrong": [
-            "Buster Keaton",
-            "Harold Lloyd",
-            "Stan Laurel"
-          ],
-          "explanation": "Chaplin ist einer der bekanntesten Stummfilmkomiker.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer ist der Schöpfer der Figur „Der Tramp“ im Stummfilm?",
           "correct": "Charlie Chaplin",
           "wrong": [
@@ -27105,7 +24795,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Komiker war als „Der Stille Mann“ bekannt?",
+          "question": "Welcher Komiker wurde als „The Great Stone Face“ bekannt?",
           "correct": "Buster Keaton",
           "wrong": [
             "Charlie Chaplin",
@@ -27435,17 +25125,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt der Mann, der die Vorstellung leitet und die Schauspieler führt?",
-          "correct": "Regisseur",
-          "wrong": [
-            "Dramaturg",
-            "Intendant",
-            "Kostümbildner"
-          ],
-          "explanation": "Der Regisseur führt die Inszenierung.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie heißt die Person, die die Künstler und den Spielplan eines Theaters leitet?",
           "correct": "Intendant",
           "wrong": [
@@ -27468,28 +25147,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie nennt man die festen Wände aus Holz, die Bühnenbilder darstellen?",
-          "correct": "Kulisse",
-          "wrong": [
-            "Vorhang",
-            "Rampe",
-            "Podest"
-          ],
-          "explanation": "Kulissen sind bemalte Wände für Bühnenbilder.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer schrieb das Drama „Nora oder Ein Puppenheim“?",
-          "correct": "Henrik Ibsen",
-          "wrong": [
-            "August Strindberg",
-            "Anton Tschechow",
-            "George Bernard Shaw"
-          ],
-          "explanation": "Ibsen schrieb das Drama 1879.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer schrieb das Stück „Pygmalion“?",
           "correct": "George Bernard Shaw",
           "wrong": [
@@ -27498,17 +25155,6 @@
             "John Osborne"
           ],
           "explanation": "Shaw verfasste das Stück 1912.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer schrieb „Warten auf Godot“?",
-          "correct": "Samuel Beckett",
-          "wrong": [
-            "Harold Pinter",
-            "Eugène Ionesco",
-            "Jean Genet"
-          ],
-          "explanation": "Das Stück erschien 1952 auf Französisch.",
           "difficulty": 2
         },
         {
@@ -27589,28 +25235,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wer schrieb das Musical „West Side Story“?",
-          "correct": "Leonard Bernstein",
-          "wrong": [
-            "Stephen Sondheim",
-            "Andrew Lloyd Webber",
-            "Richard Rodgers"
-          ],
-          "explanation": "Bernstein komponierte die Musik des Musicals.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welches Musical von Andrew Lloyd Webber handelt von einem Phantom in der Pariser Oper?",
-          "correct": "Das Phantom der Oper",
-          "wrong": [
-            "Cats",
-            "Evita",
-            "Jesus Christ Superstar"
-          ],
-          "explanation": "Das Musical beruht auf einem Roman von Gaston Leroux.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Person ist in Shakespeares „Macbeth“ die Lady, die den König überredet?",
           "correct": "Lady Macbeth",
           "wrong": [
@@ -27622,7 +25246,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt die Hauptfigur in Shakespeares „Othello“, die von Jago verführt wird?",
+          "question": "Welcher venezianische Feldherr wird in Shakespeares gleichnamigem Drama von Jago manipuliert?",
           "correct": "Othello",
           "wrong": [
             "Hamlet",
@@ -27642,17 +25266,6 @@
           ],
           "explanation": "Schiller schrieb das Drama 1783.",
           "difficulty": 3
-        },
-        {
-          "question": "Wie heißt der Berufsname für jemanden, der Kostüme entwirft?",
-          "correct": "Kostümbildner",
-          "wrong": [
-            "Maskenbildner",
-            "Dramaturg",
-            "Souffleur"
-          ],
-          "explanation": "Der Kostümbildner gestaltet die Kleidung auf der Bühne.",
-          "difficulty": 1
         },
         {
           "question": "Wie heißt der Berufsname für jemanden, der die Maske und das Make-up auf der Bühne macht?",
@@ -27732,7 +25345,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Stück von Schiller spielt in Schottland und handelt von Maria Stuart?",
+          "question": "Welches Schiller-Drama handelt von der schottischen Königin Maria Stuart?",
           "correct": "Maria Stuart",
           "wrong": [
             "Don Carlos",
@@ -27785,7 +25398,7 @@
           "question": "Welche Firma baut den Mini?",
           "correct": "BMW",
           "wrong": [
-            "Rover",
+            "Vauxhall",
             "Fiat",
             "Renault"
           ],
@@ -27802,17 +25415,6 @@
           ],
           "explanation": "Der Fiat 500 gilt als Kultauto.",
           "difficulty": 1
-        },
-        {
-          "question": "Welche Marke stammt aus Schweden?",
-          "correct": "Volvo",
-          "wrong": [
-            "Saab",
-            "Koenigsegg",
-            "Polestar"
-          ],
-          "explanation": "Volvo ist eine schwedische Marke mit Sitz in Göteborg.",
-          "difficulty": 2
         },
         {
           "question": "Welche Marke stammt aus Japan und baut den Civic?",
@@ -27881,39 +25483,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Ingenieur baute den ersten Serien-Pkw mit Verbrennungsmotor?",
-          "correct": "Carl Benz",
-          "wrong": [
-            "Gottlieb Daimler",
-            "Wilhelm Maybach",
-            "Ferdinand Porsche"
-          ],
-          "explanation": "Benz erhielt 1886 das Patent für den Motorwagen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Ingenieur baute den ersten Automobil-Entwurf mit Dieselmotor?",
-          "correct": "Rudolf Diesel",
-          "wrong": [
-            "Carl Benz",
-            "Nikolaus Otto",
-            "Wilhelm Maybach"
-          ],
-          "explanation": "Diesel entwickelte den nach ihm benannten Motor.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer entwickelte den Viertakt-Ottomotor?",
-          "correct": "Nikolaus Otto",
-          "wrong": [
-            "Rudolf Diesel",
-            "Carl Benz",
-            "Gottlieb Daimler"
-          ],
-          "explanation": "Otto stellte den Viertaktmotor 1876 vor.",
-          "difficulty": 2
-        },
-        {
           "question": "Wer gründete die Firma Bosch?",
           "correct": "Robert Bosch",
           "wrong": [
@@ -27930,20 +25499,9 @@
           "wrong": [
             "Carl Benz",
             "Wilhelm Maybach",
-            "Hans Ledwinka"
+            "Ettore Bugatti"
           ],
           "explanation": "Porsche entwarf den Käfer im Auftrag der NS-Regierung.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Automarke ist die älteste noch existierende?",
-          "correct": "Peugeot",
-          "wrong": [
-            "Mercedes-Benz",
-            "Renault",
-            "Opel"
-          ],
-          "explanation": "Peugeot wurde 1810 als Unternehmen gegründet.",
           "difficulty": 3
         },
         {
@@ -27991,17 +25549,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Motorsport-Titel wird am häufigsten in der Formel 1 ausgetragen?",
-          "correct": "Weltmeisterschaft",
-          "wrong": [
-            "Deutsche Meisterschaft",
-            "Europameisterschaft",
-            "Pokal"
-          ],
-          "explanation": "Die Formel 1 führt jährlich eine Weltmeisterschaft aus.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie viele Räder hat ein klassischer Formel-1-Wagen?",
           "correct": "4",
           "wrong": [
@@ -28011,17 +25558,6 @@
           ],
           "explanation": "Die Formel-1-Autos haben vier Räder.",
           "difficulty": 1
-        },
-        {
-          "question": "Wie viele Gänge hat ein typisches Schaltgetriebe in einem Pkw?",
-          "correct": "5",
-          "wrong": [
-            "3",
-            "7",
-            "10"
-          ],
-          "explanation": "Häufig sind fünf oder sechs Gänge verbaut.",
-          "difficulty": 2
         },
         {
           "question": "Wie nennt man den Motor, der mit Diesel betrieben wird?",
@@ -28068,17 +25604,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie nennt man die Lichteinheit, die Autos im Dunkeln sichtbar macht?",
-          "correct": "Lumen",
-          "wrong": [
-            "Lux",
-            "Candela",
-            "Watt"
-          ],
-          "explanation": "Das Lumen misst den Lichtstrom.",
-          "difficulty": 3
-        },
-        {
           "question": "Welche Lampe am Auto zeigt Fahrtrichtungsänderungen an?",
           "correct": "Blinker",
           "wrong": [
@@ -28090,7 +25615,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Warnzeichen zeigt im Auto einen Motorproblem an?",
+          "question": "Welches Warnzeichen zeigt im Auto ein Motorproblem an?",
           "correct": "Motorkontrollleuchte",
           "wrong": [
             "Ölstandsanzeige",
@@ -28110,17 +25635,6 @@
           ],
           "explanation": "Die Drehzahl wird in U/min gemessen.",
           "difficulty": 1
-        },
-        {
-          "question": "Welche Einheit misst den Hubraum eines Motors?",
-          "correct": "Kubikzentimeter",
-          "wrong": [
-            "Liter",
-            "Pferdestärke",
-            "Kilowatt"
-          ],
-          "explanation": "Der Hubraum wird meist in ccm oder Liter angegeben.",
-          "difficulty": 2
         },
         {
           "question": "Wie viele Pferdestärken entsprechen ungefähr einem Kilowatt?",
@@ -28244,17 +25758,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Automarke hat das Modell „Golf GTI“ entwickelt?",
-          "correct": "Volkswagen",
-          "wrong": [
-            "Opel",
-            "Ford",
-            "Renault"
-          ],
-          "explanation": "Der GTI gilt als Klassiker der Kompaktklasse.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Automarke hat das Modell „Mustang“ mit Pferdekoppel-Logo?",
           "correct": "Ford",
           "wrong": [
@@ -28263,17 +25766,6 @@
             "Jeep"
           ],
           "explanation": "Das Pony im Logo steht für den Mustang.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche deutsche Marke hat den Beinamen „Sportwagen der Hochleistung“ mit Wagenmodell 911?",
-          "correct": "Porsche",
-          "wrong": [
-            "Audi",
-            "Opel",
-            "Mercedes-Benz"
-          ],
-          "explanation": "Der 911 ist das bekannteste Modell von Porsche.",
           "difficulty": 2
         },
         {
@@ -28299,7 +25791,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Sportwagen wurde 1955 von Mercedes-Benz vorgestellt, mit Flügeltüren?",
+          "question": "Welcher Sportwagen wurde 1954 von Mercedes-Benz vorgestellt und hat Flügeltüren?",
           "correct": "300 SL",
           "wrong": [
             "SLK",
@@ -28308,28 +25800,6 @@
           ],
           "explanation": "Der 300 SL ist ein berühmter Gullwing-Sportwagen.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Modell von BMW ist ein Roadster mit Namen „Z4“?",
-          "correct": "Z4",
-          "wrong": [
-            "M3",
-            "X5",
-            "i3"
-          ],
-          "explanation": "Der Z4 ist ein offener Roadster von BMW.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches SUV aus dem Hause BMW trägt den Namen X5?",
-          "correct": "X5",
-          "wrong": [
-            "Z4",
-            "M5",
-            "i8"
-          ],
-          "explanation": "Der X5 ist ein Geländewagen von BMW.",
-          "difficulty": 2
         },
         {
           "question": "Welches Elektroauto von Tesla ist das erste in Serie produzierte Modell?",
@@ -28374,17 +25844,6 @@
           ],
           "explanation": "Die Ente war ein sehr beliebtes Kleinwagenmodell.",
           "difficulty": 2
-        },
-        {
-          "question": "Welches Auto ist als Gegenstück zum VW Käfer in Frankreich bekannt?",
-          "correct": "Citroën 2 CV",
-          "wrong": [
-            "Renault 4",
-            "Peugeot 204",
-            "Simca 1000"
-          ],
-          "explanation": "Die Ente aus Frankreich galt als Gegenstück zum Käfer.",
-          "difficulty": 3
         },
         {
           "question": "Welche Marke baut den Opel Corsa?",
@@ -28530,7 +25989,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Marke gehört zum Konzern Volkswagen und wurde in Ingolstadt gegründet?",
+          "question": "Welche VW-Konzernmarke hat ihren Hauptsitz in Ingolstadt?",
           "correct": "Audi",
           "wrong": [
             "Seat",
@@ -28541,28 +26000,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Automarke hat ein Wappen mit vier Ringen?",
-          "correct": "Audi",
-          "wrong": [
-            "Opel",
-            "BMW",
-            "Mercedes"
-          ],
-          "explanation": "Die vier Ringe stehen für vier Firmen der Auto Union.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Marke gehört zu Daimler und hat einen Stern als Logo?",
-          "correct": "Mercedes-Benz",
-          "wrong": [
-            "BMW",
-            "Opel",
-            "Porsche"
-          ],
-          "explanation": "Der Stern ist das Markenzeichen von Mercedes-Benz.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Automarke wurde in Rüsselsheim gegründet?",
           "correct": "Opel",
           "wrong": [
@@ -28570,19 +26007,8 @@
             "Audi",
             "Porsche"
           ],
-          "explanation": "Opel ist seit 1899 in Rüsselsheim ansässig.",
+          "explanation": "Adam Opel gründete das Unternehmen 1862 in Rüsselsheim.",
           "difficulty": 2
-        },
-        {
-          "question": "Welcher Ingenieur entwickelte den Porsche 911 mit?",
-          "correct": "Ferdinand Porsche",
-          "wrong": [
-            "Wilhelm Maybach",
-            "Rudolf Diesel",
-            "Gottlieb Daimler"
-          ],
-          "explanation": "Ferdinand Porsche gilt als Gründer des Unternehmens.",
-          "difficulty": 3
         },
         {
           "question": "Welches Land ist der Ursprung der Marke Fiat?",
@@ -28607,17 +26033,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche japanische Marke baut den Civic?",
-          "correct": "Honda",
-          "wrong": [
-            "Toyota",
-            "Mazda",
-            "Subaru"
-          ],
-          "explanation": "Der Honda Civic ist seit 1972 auf dem Markt.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Autokonzern baut den Prius?",
           "correct": "Toyota",
           "wrong": [
@@ -28626,28 +26041,6 @@
             "Mitsubishi"
           ],
           "explanation": "Der Toyota Prius war einer der ersten Hybridwagen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Marke baut den Mustang?",
-          "correct": "Ford",
-          "wrong": [
-            "Chevrolet",
-            "Dodge",
-            "Chrysler"
-          ],
-          "explanation": "Der Mustang ist ein Pony-Car von Ford.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Marke baut die Corvette?",
-          "correct": "Chevrolet",
-          "wrong": [
-            "Ford",
-            "Dodge",
-            "Cadillac"
-          ],
-          "explanation": "Die Corvette wird von Chevrolet gebaut.",
           "difficulty": 2
         },
         {
@@ -28660,17 +26053,6 @@
           ],
           "explanation": "Der Wartburg wurde in Eisenach gebaut.",
           "difficulty": 3
-        },
-        {
-          "question": "Wie heißt die Marke aus der Tschechoslowakei, die heute zum VW-Konzern gehört?",
-          "correct": "Škoda",
-          "wrong": [
-            "Tatra",
-            "Lada",
-            "Dacia"
-          ],
-          "explanation": "Škoda gehört seit 1991 zum VW-Konzern.",
-          "difficulty": 2
         },
         {
           "question": "Welche Marke aus Russland baute den Lada?",
@@ -28692,28 +26074,6 @@
             "Pressluftspeicher"
           ],
           "explanation": "Ein PS entspricht etwa 735 Watt.",
-          "difficulty": 1
-        },
-        {
-          "question": "Was bedeutet die Abkürzung ABS im Auto?",
-          "correct": "Antiblockiersystem",
-          "wrong": [
-            "Automatische Bremsassistenz",
-            "Allgemeines Bremssystem",
-            "Autonome Bremsanlage"
-          ],
-          "explanation": "ABS verhindert das Blockieren der Räder beim Bremsen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Was bedeutet die Abkürzung ESP im Auto?",
-          "correct": "Elektronisches Stabilitätsprogramm",
-          "wrong": [
-            "Elektrische Servo-Pumpe",
-            "Extra Sicherheitsprogramm",
-            "Elektronische Sensorplatine"
-          ],
-          "explanation": "ESP greift bei Schleudergefahr ein.",
           "difficulty": 1
         },
         {
@@ -28794,17 +26154,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welches italienische Rennen gilt als eines der traditionsreichsten Straßenrennen?",
-          "correct": "Mille Miglia",
-          "wrong": [
-            "Targa Florio",
-            "Giro d'Italia",
-            "Tour de Pologne"
-          ],
-          "explanation": "Die Mille Miglia wurde zwischen 1927 und 1957 ausgetragen.",
-          "difficulty": 3
-        },
-        {
           "question": "Welcher Rennfahrer war der erste Deutsche mit dem Formel-1-Weltmeistertitel?",
           "correct": "Michael Schumacher",
           "wrong": [
@@ -28813,17 +26162,6 @@
             "Nico Hülkenberg"
           ],
           "explanation": "Schumacher wurde 1994 erster deutscher Weltmeister.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Firma baute den ersten Pkw mit Ottomotor, den Benz Patent-Motorwagen?",
-          "correct": "Benz & Cie",
-          "wrong": [
-            "Opel",
-            "Audi",
-            "Horch"
-          ],
-          "explanation": "Carl Benz baute den Patent-Motorwagen 1886.",
           "difficulty": 2
         },
         {
@@ -28860,17 +26198,6 @@
           "difficulty": 3
         },
         {
-          "question": "Was bedeutet die Abkürzung TÜV in Deutschland im Auto?",
-          "correct": "Technischer Überwachungsverein",
-          "wrong": [
-            "Testverfahren für Übersetzung",
-            "Technische Umweltverordnung",
-            "Transportüberwachungsverband"
-          ],
-          "explanation": "Der TÜV prüft Fahrzeuge regelmäßig.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Farbe hat das Warnsignal beim Dreieck mit Rand auf dem Verkehrsschild?",
           "correct": "Rot",
           "wrong": [
@@ -28880,28 +26207,6 @@
           ],
           "explanation": "Warnschilder sind dreieckig mit rotem Rand.",
           "difficulty": 1
-        },
-        {
-          "question": "Welche Automarke baut den Mustang?",
-          "correct": "Ford",
-          "wrong": [
-            "Dodge",
-            "Chevrolet",
-            "Chrysler"
-          ],
-          "explanation": "Der Mustang ist ein Ford-Modell.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie nennt man ein Auto mit vier Türen und Heckklappe, das Platz für Gepäck bietet?",
-          "correct": "Kombi",
-          "wrong": [
-            "Cabrio",
-            "Coupé",
-            "Pickup"
-          ],
-          "explanation": "Ein Kombi hat eine Heckklappe und viel Laderaum.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Begriff beschreibt die Höchstgeschwindigkeit eines Autos in Kilometern pro Stunde?",
@@ -28944,7 +26249,7 @@
             "Seat",
             "Skoda"
           ],
-          "explanation": "Lamborghini gehört seit 2012 zur Audi-Gruppe.",
+          "explanation": "Lamborghini gehört seit 1998 zur Audi-Gruppe und damit zum VW-Konzern.",
           "difficulty": 1
         },
         {
@@ -29035,7 +26340,7 @@
           "correct": "Sinai",
           "wrong": [
             "Ararat",
-            "Horeb",
+            "Nebo",
             "Tabor"
           ],
           "explanation": "Auf dem Sinai erhielt Mose die Gesetzestafeln.",
@@ -29377,7 +26682,7 @@
           "wrong": [
             "Koran",
             "Tora",
-            "Bhagavad Gita"
+            "Tripitaka"
           ],
           "explanation": "Die Veden sind die ältesten heiligen Schriften des Hinduismus.",
           "difficulty": 2
@@ -29386,9 +26691,9 @@
           "question": "Wie heißt das heilige Buch des Sikhismus?",
           "correct": "Guru Granth Sahib",
           "wrong": [
-            "Adi Granth",
             "Dhammapada",
-            "Tripitaka"
+            "Tripitaka",
+            "Avesta"
           ],
           "explanation": "Das Guru Granth Sahib ist das heilige Buch der Sikhs.",
           "difficulty": 3
@@ -29867,39 +27172,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Buch ist die heilige Schrift des Islam?",
-          "correct": "Koran",
-          "wrong": [
-            "Bibel",
-            "Tora",
-            "Veden"
-          ],
-          "explanation": "Der Koran gilt Muslimen als Offenbarung Gottes.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Buch ist die heilige Schrift des Judentums mit den fünf Büchern Mose?",
-          "correct": "Tora",
-          "wrong": [
-            "Talmud",
-            "Koran",
-            "Avesta"
-          ],
-          "explanation": "Die Tora umfasst die ersten fünf Bücher der Bibel.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie nennt man den Gründer des Buddhismus?",
-          "correct": "Siddhartha Gautama",
-          "wrong": [
-            "Mahavira",
-            "Zarathustra",
-            "Laotse"
-          ],
-          "explanation": "Siddhartha Gautama wurde als Buddha bekannt.",
-          "difficulty": 1
-        },
-        {
           "question": "Wie heißt der Gründer des Jainismus, der als Mahavira bekannt ist?",
           "correct": "Vardhamana",
           "wrong": [
@@ -29909,39 +27181,6 @@
           ],
           "explanation": "Mahavira ist der letzte der 24 Tirthankaras.",
           "difficulty": 3
-        },
-        {
-          "question": "Welche Religion geht auf Zarathustra zurück?",
-          "correct": "Zoroastrismus",
-          "wrong": [
-            "Hinduismus",
-            "Shintoismus",
-            "Taoismus"
-          ],
-          "explanation": "Zarathustra gilt als Begründer des Zoroastrismus.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Philosoph ist der Begründer des Taoismus?",
-          "correct": "Laotse",
-          "wrong": [
-            "Konfuzius",
-            "Mengzi",
-            "Buddha"
-          ],
-          "explanation": "Laotse gilt als Verfasser des Tao Te King.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Philosoph gilt als Begründer des Konfuzianismus?",
-          "correct": "Konfuzius",
-          "wrong": [
-            "Laotse",
-            "Mengzi",
-            "Xunzi"
-          ],
-          "explanation": "Konfuzius lebte im 6. und 5. Jahrhundert v. Chr.",
-          "difficulty": 1
         },
         {
           "question": "Welcher Gott wird im Hinduismus als Zerstörer und Erneuerer verehrt?",
@@ -29999,50 +27238,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Pflicht gehört zu den fünf Säulen des Islam?",
-          "correct": "Fasten im Ramadan",
-          "wrong": [
-            "Gottesdienst am Sonntag",
-            "Taufe",
-            "Abendmahl"
-          ],
-          "explanation": "Das Fasten im Ramadan ist eine der fünf Säulen.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie heißt die Pilgerfahrt nach Mekka im Islam?",
-          "correct": "Hadsch",
-          "wrong": [
-            "Umra",
-            "Ziyara",
-            "Tawaf"
-          ],
-          "explanation": "Die Hadsch ist eine der fünf Säulen des Islam.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Ort ist der heiligste Ort des Islam?",
-          "correct": "Mekka",
-          "wrong": [
-            "Medina",
-            "Jerusalem",
-            "Kairo"
-          ],
-          "explanation": "In Mekka steht die Kaaba.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Ort ist für Juden die heiligste Stätte in Jerusalem?",
-          "correct": "Tempelberg",
-          "wrong": [
-            "Klagemauer",
-            "Ölberg",
-            "Zionsberg"
-          ],
-          "explanation": "Am Tempelberg stand der Erste und Zweite Tempel.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt die jüdische Feier des Sabbats am Freitagabend?",
           "correct": "Schabbat",
           "wrong": [
@@ -30052,17 +27247,6 @@
           ],
           "explanation": "Der Schabbat beginnt am Freitagabend.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches jüdische Fest ist der höchste Feiertag und ein Tag der Buße?",
-          "correct": "Jom Kippur",
-          "wrong": [
-            "Rosch Haschana",
-            "Purim",
-            "Chanukka"
-          ],
-          "explanation": "Jom Kippur ist der Versöhnungstag.",
-          "difficulty": 2
         },
         {
           "question": "Welcher Papst hat das Zweite Vatikanische Konzil eröffnet?",
@@ -30153,28 +27337,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt die Hauptstadt des Vatikanstaats?",
-          "correct": "Vatikanstadt",
-          "wrong": [
-            "Rom",
-            "Assisi",
-            "Florenz"
-          ],
-          "explanation": "Vatikanstadt ist selbst der Staat.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Gott der nordischen Mythologie ist der Trickster?",
-          "correct": "Loki",
-          "wrong": [
-            "Thor",
-            "Odin",
-            "Heimdall"
-          ],
-          "explanation": "Loki ist bekannt für List und Streiche.",
-          "difficulty": 1
-        },
-        {
           "question": "Welcher Gott der nordischen Mythologie hat ein Auge gegeben, um Weisheit zu erlangen?",
           "correct": "Odin",
           "wrong": [
@@ -30183,83 +27345,6 @@
             "Freyr"
           ],
           "explanation": "Odin opferte sein Auge für einen Trunk aus dem Brunnen der Weisheit.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Göttin der griechischen Mythologie ist die Göttin der Weisheit?",
-          "correct": "Athene",
-          "wrong": [
-            "Hera",
-            "Artemis",
-            "Demeter"
-          ],
-          "explanation": "Athene ist die Schutzgöttin Athens.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Gott der griechischen Mythologie ist der Herrscher des Himmels?",
-          "correct": "Zeus",
-          "wrong": [
-            "Poseidon",
-            "Hades",
-            "Apollon"
-          ],
-          "explanation": "Zeus ist der Göttervater.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Gott der griechischen Mythologie regiert das Meer?",
-          "correct": "Poseidon",
-          "wrong": [
-            "Zeus",
-            "Hades",
-            "Hermes"
-          ],
-          "explanation": "Poseidon trägt einen Dreizack.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Gott der griechischen Mythologie regiert die Unterwelt?",
-          "correct": "Hades",
-          "wrong": [
-            "Poseidon",
-            "Ares",
-            "Dionysos"
-          ],
-          "explanation": "Hades herrscht über das Totenreich.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Göttin der griechischen Mythologie ist die Göttin der Liebe?",
-          "correct": "Aphrodite",
-          "wrong": [
-            "Hera",
-            "Athene",
-            "Demeter"
-          ],
-          "explanation": "Aphrodite entstand aus dem Meeresschaum.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Gott der griechischen Mythologie ist der Gott des Weines?",
-          "correct": "Dionysos",
-          "wrong": [
-            "Hermes",
-            "Apollon",
-            "Pan"
-          ],
-          "explanation": "Dionysos wurde auch Bacchus genannt.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Held der griechischen Mythologie tötete den Minotaurus?",
-          "correct": "Theseus",
-          "wrong": [
-            "Herakles",
-            "Perseus",
-            "Achilles"
-          ],
-          "explanation": "Theseus besiegte den Minotaurus im Labyrinth.",
           "difficulty": 2
         },
         {
@@ -30318,39 +27403,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welches christliche Fest erinnert an die Auferstehung Jesu?",
-          "correct": "Ostern",
-          "wrong": [
-            "Pfingsten",
-            "Himmelfahrt",
-            "Allerheiligen"
-          ],
-          "explanation": "Ostern feiert die Auferstehung Jesu.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches christliche Fest erinnert an die Geburt Jesu?",
-          "correct": "Weihnachten",
-          "wrong": [
-            "Epiphanias",
-            "Mariä Verkündigung",
-            "Karfreitag"
-          ],
-          "explanation": "Weihnachten wird am 24. und 25. Dezember gefeiert.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Fest markiert die Ausgießung des Heiligen Geistes?",
-          "correct": "Pfingsten",
-          "wrong": [
-            "Ostern",
-            "Christi Himmelfahrt",
-            "Epiphanias"
-          ],
-          "explanation": "Pfingsten gilt als Geburtstag der Kirche.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt das Gebet, das Jesus den Jüngern beigebracht haben soll?",
           "correct": "Vaterunser",
           "wrong": [
@@ -30373,17 +27425,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Buch der Bibel erzählt von der Schöpfung der Welt?",
-          "correct": "Genesis",
-          "wrong": [
-            "Exodus",
-            "Levitikus",
-            "Numeri"
-          ],
-          "explanation": "Die Genesis beginnt mit der Erschaffung der Welt.",
-          "difficulty": 1
-        },
-        {
           "question": "Welches biblische Buch erzählt vom Auszug aus Ägypten?",
           "correct": "Exodus",
           "wrong": [
@@ -30403,17 +27444,6 @@
             "Petrus"
           ],
           "explanation": "Zacharias war ein Priester.",
-          "difficulty": 3
-        },
-        {
-          "question": "Wie heißt der Schutzheilige der Sternsinger, der die drei Könige darstellt?",
-          "correct": "Caspar",
-          "wrong": [
-            "Melchior",
-            "Balthasar",
-            "Gabriel"
-          ],
-          "explanation": "Die drei Heiligen Könige heißen Caspar, Melchior und Balthasar.",
           "difficulty": 3
         },
         {
@@ -30439,17 +27469,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt das Fest der Lichter im Judentum?",
-          "correct": "Chanukka",
-          "wrong": [
-            "Purim",
-            "Sukkot",
-            "Schawuot"
-          ],
-          "explanation": "Chanukka erinnert an die Wiedereinweihung des Tempels.",
-          "difficulty": 1
-        },
-        {
           "question": "Welches Fest feiert im Islam das Ende des Hadsch-Monats?",
           "correct": "Opferfest",
           "wrong": [
@@ -30458,17 +27477,6 @@
             "Geburtstag des Propheten"
           ],
           "explanation": "Das Opferfest Eid al-Adha wird am Ende der Pilgerfahrt gefeiert.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welcher Gott des Hinduismus reitet auf einer Ratte?",
-          "correct": "Ganesha",
-          "wrong": [
-            "Shiva",
-            "Vishnu",
-            "Krishna"
-          ],
-          "explanation": "Ganesha reitet auf einer Maus oder Ratte.",
           "difficulty": 2
         },
         {
@@ -30492,28 +27500,6 @@
           ],
           "explanation": "Das Buch Rut ist nach der Moabiterin Rut benannt.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Gott wird in der römischen Mythologie als Gott des Krieges verehrt?",
-          "correct": "Mars",
-          "wrong": [
-            "Jupiter",
-            "Neptun",
-            "Merkur"
-          ],
-          "explanation": "Mars ist der römische Kriegsgott.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Göttin der römischen Mythologie entspricht der griechischen Aphrodite?",
-          "correct": "Venus",
-          "wrong": [
-            "Juno",
-            "Minerva",
-            "Diana"
-          ],
-          "explanation": "Venus ist die römische Göttin der Liebe.",
-          "difficulty": 1
         }
       ]
     },
@@ -30962,14 +27948,14 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Sprache stammt aus dem Lateinischen?",
-          "correct": "Italienisch",
+          "question": "Welche dieser Sprachen stammt nicht aus dem Lateinischen?",
+          "correct": "Griechisch",
           "wrong": [
-            "Ungarisch",
-            "Finnisch",
-            "Griechisch"
+            "Italienisch",
+            "Französisch",
+            "Spanisch"
           ],
-          "explanation": "Italienisch gehört zu den romanischen Sprachen.",
+          "explanation": "Griechisch hat eigene Wurzeln. Italienisch, Französisch und Spanisch sind romanische Sprachen aus dem Lateinischen.",
           "difficulty": 1
         },
         {
@@ -30984,7 +27970,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Sprache ist die Amtssprache in Japan?",
+          "question": "Welche Sprache spricht man in Japan?",
           "correct": "Japanisch",
           "wrong": [
             "Koreanisch",
@@ -31048,17 +28034,6 @@
           ],
           "explanation": "Die gotische Schrift wurde im deutschen Sprachraum lange für Bücher verwendet.",
           "difficulty": 3
-        },
-        {
-          "question": "Wie heißt das Sprichwort, das besagt: Ein Bild sagt mehr als tausend Worte?",
-          "correct": "Ein Bild sagt mehr als tausend Worte",
-          "wrong": [
-            "Viele Köche verderben den Brei",
-            "Der Apfel fällt nicht weit vom Stamm",
-            "Aller Anfang ist schwer"
-          ],
-          "explanation": "Dieses Sprichwort geht auf einen Gedanken zu Bildern zurück.",
-          "difficulty": 1
         },
         {
           "question": "Wie endet das Sprichwort „Viele Köche ...“?",
@@ -31149,17 +28124,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Wort bedeutet das Gegenteil von „alt“ im Sinne von „nicht alt“?",
-          "correct": "neu",
-          "wrong": [
-            "jung",
-            "frisch",
-            "modern"
-          ],
-          "explanation": "Neu ist das Gegenteil von alt.",
-          "difficulty": 1
-        },
-        {
           "question": "Was ist ein Synonym für „schnell“?",
           "correct": "rasch",
           "wrong": [
@@ -31248,28 +28212,6 @@
           "difficulty": 2
         },
         {
-          "question": "Wie viele Fälle gibt es im Deutschen?",
-          "correct": "vier",
-          "wrong": [
-            "drei",
-            "fünf",
-            "sechs"
-          ],
-          "explanation": "Im Deutschen gibt es Nominativ, Genitiv, Dativ und Akkusativ.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie heißt der Fall, der den Besitz ausdrückt, etwa „des Hauses“?",
-          "correct": "Genitiv",
-          "wrong": [
-            "Dativ",
-            "Akkusativ",
-            "Nominativ"
-          ],
-          "explanation": "Der Genitiv zeigt meist Zugehörigkeit an.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Fall ist der Subjektfall im Satz?",
           "correct": "Nominativ",
           "wrong": [
@@ -31290,39 +28232,6 @@
           ],
           "explanation": "Der Dativ kennzeichnet das indirekte Objekt.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie heißt die Pluralform von „Museum“?",
-          "correct": "Museen",
-          "wrong": [
-            "Museums",
-            "Musea",
-            "Museis"
-          ],
-          "explanation": "Die korrekte deutsche Pluralform lautet Museen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie lautet die Pluralform von „Kaktus“?",
-          "correct": "Kakteen",
-          "wrong": [
-            "Kaktusse",
-            "Kakti",
-            "Kaktussen"
-          ],
-          "explanation": "Die Pluralform lautet Kakteen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie heißt das Präteritum von „gehen“?",
-          "correct": "ging",
-          "wrong": [
-            "gegangen",
-            "gehte",
-            "gehen"
-          ],
-          "explanation": "Das Präteritum von gehen ist ging.",
-          "difficulty": 1
         },
         {
           "question": "Welche Form des Verbs drückt einen Befehl aus, etwa „Komm her!“?",
@@ -31380,17 +28289,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Stilfigur übertreibt bewusst, wie in „Ich habe dir tausendmal gesagt“?",
-          "correct": "Hyperbel",
-          "wrong": [
-            "Metapher",
-            "Ironie",
-            "Litotes"
-          ],
-          "explanation": "Eine Hyperbel ist eine bewusste Übertreibung.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Stilfigur verwendet ein Bild, wie „Er ist ein Fels in der Brandung“?",
           "correct": "Metapher",
           "wrong": [
@@ -31402,50 +28300,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Stilfigur verwendet einen Vergleich mit „wie“, etwa „schnell wie der Wind“?",
-          "correct": "Vergleich",
-          "wrong": [
-            "Metapher",
-            "Anapher",
-            "Ellipse"
-          ],
-          "explanation": "Der Vergleich nutzt „wie“ oder „als“.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Stilfigur verneint das Gegenteil, etwa „nicht unbedeutend“?",
-          "correct": "Litotes",
-          "wrong": [
-            "Hyperbel",
-            "Ironie",
-            "Oxymoron"
-          ],
-          "explanation": "Litotes schwächt durch Verneinung des Gegenteils ab.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Stilfigur verbindet Gegensätze wie „beredtes Schweigen“?",
-          "correct": "Oxymoron",
-          "wrong": [
-            "Metapher",
-            "Antithese",
-            "Ellipse"
-          ],
-          "explanation": "Ein Oxymoron vereint widersprüchliche Begriffe.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Sprache ist die Amtssprache in Ägypten?",
-          "correct": "Arabisch",
-          "wrong": [
-            "Französisch",
-            "Englisch",
-            "Türkisch"
-          ],
-          "explanation": "Arabisch ist die Amtssprache Ägyptens.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Schrift ist die Grundlage der kyrillischen Schrift?",
           "correct": "Griechisch",
           "wrong": [
@@ -31454,39 +28308,6 @@
             "Hebräisch"
           ],
           "explanation": "Das kyrillische Alphabet ist vom griechischen Alphabet abgeleitet.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welche Schrift wird in Japan für Silbenzeichen genutzt?",
-          "correct": "Hiragana",
-          "wrong": [
-            "Hangul",
-            "Devanagari",
-            "Thai"
-          ],
-          "explanation": "Hiragana und Katakana sind japanische Silbenschriften.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Schrift wird in Arabien und Persien verwendet?",
-          "correct": "arabische Schrift",
-          "wrong": [
-            "lateinische Schrift",
-            "kyrillische Schrift",
-            "griechische Schrift"
-          ],
-          "explanation": "Die arabische Schrift ist eine Abjadschrift.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wer schuf die Plansprache Esperanto?",
-          "correct": "Ludwig Zamenhof",
-          "wrong": [
-            "Johann Martin Schleyer",
-            "Giuseppe Peano",
-            "Friedrich Engels"
-          ],
-          "explanation": "Zamenhof veröffentlichte Esperanto 1887.",
           "difficulty": 3
         },
         {
@@ -31677,28 +28498,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Begriff bezeichnet die Mehrdeutigkeit eines Wortes?",
-          "correct": "Ambiguität",
-          "wrong": [
-            "Synonymie",
-            "Homonymie",
-            "Polysemie"
-          ],
-          "explanation": "Ambiguität beschreibt ein doppeldeutiges Wort oder einen Satz.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welcher Begriff beschreibt eine Wortwiederholung am Satzanfang?",
-          "correct": "Anapher",
-          "wrong": [
-            "Epipher",
-            "Metapher",
-            "Ellipse"
-          ],
-          "explanation": "Die Anapher wiederholt Wörter am Anfang aufeinanderfolgender Sätze.",
-          "difficulty": 3
-        },
-        {
           "question": "Wie heißt die Wortart, die Mengen oder Anzahl angibt, wie „drei“ oder „viele“?",
           "correct": "Numerale",
           "wrong": [
@@ -31708,17 +28507,6 @@
           ],
           "explanation": "Numeralien geben Anzahlen an.",
           "difficulty": 2
-        },
-        {
-          "question": "Welche Sprache gehört nicht zur indogermanischen Sprachfamilie?",
-          "correct": "Ungarisch",
-          "wrong": [
-            "Latein",
-            "Griechisch",
-            "Hindi"
-          ],
-          "explanation": "Ungarisch gehört zur finno-ugrischen Familie.",
-          "difficulty": 3
         },
         {
           "question": "Welche Wortart ist das Wort „aber“ im Satz „Ich wollte kommen, aber ich war krank“?",
@@ -31741,17 +28529,6 @@
           ],
           "explanation": "Ein Oxymoron verbindet Gegensätze.",
           "difficulty": 2
-        },
-        {
-          "question": "Welcher Fachbegriff bezeichnet die Bedeutung eines Wortes im Kontext?",
-          "correct": "Semantik",
-          "wrong": [
-            "Syntax",
-            "Phonologie",
-            "Morphologie"
-          ],
-          "explanation": "Die Semantik behandelt Bedeutung.",
-          "difficulty": 1
         }
       ]
     },
@@ -31826,17 +28603,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie heißt der stärkste Muskel am Körper, der für das Kauen zuständig ist?",
-          "correct": "Kaumuskel",
-          "wrong": [
-            "Zungenmuskel",
-            "Halsmuskel",
-            "Stirnmuskel"
-          ],
-          "explanation": "Der Kaumuskel bewegt den Unterkiefer.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Organ produziert Galle?",
           "correct": "Leber",
           "wrong": [
@@ -31904,11 +28670,11 @@
         },
         {
           "question": "Wie viele Herzkammern hat das menschliche Herz?",
-          "correct": "4",
+          "correct": "2",
           "wrong": [
-            "2",
+            "1",
             "3",
-            "5"
+            "4"
           ],
           "explanation": "Das Herz hat zwei Vorhöfe und zwei Kammern.",
           "difficulty": 2
@@ -32068,17 +28834,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Organ ist für die Bildung von Galle zuständig?",
-          "correct": "Leber",
-          "wrong": [
-            "Milz",
-            "Niere",
-            "Magen"
-          ],
-          "explanation": "Die Galle wird in der Leber gebildet und in der Gallenblase gespeichert.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt das Organ, in dem Nahrung gespeichert und verdaut wird?",
           "correct": "Magen",
           "wrong": [
@@ -32110,17 +28865,6 @@
           ],
           "explanation": "Der Dickdarm ist kürzer, aber breiter als der Dünndarm.",
           "difficulty": 3
-        },
-        {
-          "question": "Welcher Teil des Verdauungstrakts resorbiert das meiste Wasser?",
-          "correct": "Dickdarm",
-          "wrong": [
-            "Magen",
-            "Speiseröhre",
-            "Dünndarm"
-          ],
-          "explanation": "Im Dickdarm wird dem Speisebrei Wasser entzogen.",
-          "difficulty": 2
         },
         {
           "question": "Wie viele Rippenpaare hat der Mensch?",
@@ -32299,17 +29043,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Krankheit wird durch Hepatitis-B-Viren übertragen?",
-          "correct": "Hepatitis B",
-          "wrong": [
-            "Grippe",
-            "Masern",
-            "Windpocken"
-          ],
-          "explanation": "Hepatitis B wird durch Blut und Körperflüssigkeiten übertragen.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Krankheit wird durch das Varicella-Zoster-Virus ausgelöst?",
           "correct": "Windpocken",
           "wrong": [
@@ -32341,17 +29074,6 @@
           ],
           "explanation": "Mumps betrifft vor allem die Ohrspeicheldrüsen.",
           "difficulty": 1
-        },
-        {
-          "question": "Welche Impfung schützt vor Tetanus?",
-          "correct": "Tetanusimpfung",
-          "wrong": [
-            "Grippeimpfung",
-            "Keuchhustenimpfung",
-            "Masernimpfung"
-          ],
-          "explanation": "Tetanus wird durch Bakterien verursacht, die in Wunden eindringen.",
-          "difficulty": 2
         },
         {
           "question": "Welche Zahl gilt als normale Körpertemperatur des Menschen?",
@@ -32431,29 +29153,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt die Schutzschicht der Hornhaut auf der Haut?",
-          "correct": "Epidermis",
-          "wrong": [
-            "Dermis",
-            "Subkutis",
-            "Hypodermis"
-          ],
-          "explanation": "Die Epidermis ist die oberste Hautschicht.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie heißt die tiefere Hautschicht unter der Epidermis?",
-          "correct": "Dermis",
-          "wrong": [
-            "Hypodermis",
-            "Epithel",
-            "Subkutis"
-          ],
-          "explanation": "Die Dermis enthält Blutgefäße und Nerven.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welche Zellen sorgen für den Hautbräunungsschutz?",
+          "question": "Welche Hautzellen bilden das Pigment Melanin?",
           "correct": "Melanozyten",
           "wrong": [
             "Keratinozyten",
@@ -32662,28 +29362,6 @@
           "difficulty": 1
         },
         {
-          "question": "Wie viele Zähne hat ein erwachsener Mensch in der Regel?",
-          "correct": "32",
-          "wrong": [
-            "28",
-            "24",
-            "36"
-          ],
-          "explanation": "Ein Erwachsener hat in der Regel 32 Zähne inklusive Weisheitszähne.",
-          "difficulty": 2
-        },
-        {
-          "question": "Wie viele Zähne hat ein Milchgebiss beim Kind?",
-          "correct": "20",
-          "wrong": [
-            "32",
-            "24",
-            "28"
-          ],
-          "explanation": "Das Milchgebiss umfasst 20 Zähne.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Organ pumpt das Blut durch den Körper?",
           "correct": "Herz",
           "wrong": [
@@ -32704,61 +29382,6 @@
           ],
           "explanation": "Die Nieren filtern das Blut.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches Organ produziert Gallenflüssigkeit?",
-          "correct": "Leber",
-          "wrong": [
-            "Niere",
-            "Magen",
-            "Milz"
-          ],
-          "explanation": "Die Leber produziert die Gallenflüssigkeit.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Organ liegt hinter dem Magen und produziert Insulin?",
-          "correct": "Bauchspeicheldrüse",
-          "wrong": [
-            "Leber",
-            "Milz",
-            "Niere"
-          ],
-          "explanation": "Die Bauchspeicheldrüse produziert Insulin.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Organ ist für die Atmung zuständig?",
-          "correct": "Lunge",
-          "wrong": [
-            "Herz",
-            "Leber",
-            "Niere"
-          ],
-          "explanation": "Die Lunge tauscht Sauerstoff und Kohlendioxid aus.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Blutzellen sind für die Immunabwehr zuständig?",
-          "correct": "weiße Blutkörperchen",
-          "wrong": [
-            "rote Blutkörperchen",
-            "Blutplättchen",
-            "Plasma"
-          ],
-          "explanation": "Weiße Blutkörperchen wehren Krankheitserreger ab.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Vitamin ist wichtig für die Blutgerinnung?",
-          "correct": "Vitamin K",
-          "wrong": [
-            "Vitamin C",
-            "Vitamin E",
-            "Vitamin B12"
-          ],
-          "explanation": "Vitamin K ist an der Blutgerinnung beteiligt.",
-          "difficulty": 3
         },
         {
           "question": "Welcher Nährstoff liefert dem Körper die meiste Energie pro Gramm?",
@@ -32816,17 +29439,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Muskel ist der größte im menschlichen Körper?",
-          "correct": "Gesäßmuskel",
-          "wrong": [
-            "Wadenmuskel",
-            "Rückenmuskel",
-            "Bizeps"
-          ],
-          "explanation": "Der große Gesäßmuskel ist der größte Muskel.",
-          "difficulty": 3
-        },
-        {
           "question": "Welches Sinnesorgan ist für das Hören zuständig?",
           "correct": "Ohr",
           "wrong": [
@@ -32835,17 +29447,6 @@
             "Zunge"
           ],
           "explanation": "Das Ohr nimmt Schallwellen wahr.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Sinnesorgan ist für das Riechen zuständig?",
-          "correct": "Nase",
-          "wrong": [
-            "Mund",
-            "Ohr",
-            "Haut"
-          ],
-          "explanation": "Die Nase nimmt Geruchsstoffe auf.",
           "difficulty": 1
         },
         {
@@ -32860,17 +29461,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Geschmacksrichtung wird als fünfte nach süß, sauer, salzig und bitter genannt?",
-          "correct": "umami",
-          "wrong": [
-            "scharf",
-            "fettig",
-            "kalt"
-          ],
-          "explanation": "Umami gilt als fünfte Geschmacksrichtung.",
-          "difficulty": 2
-        },
-        {
           "question": "Welcher Teil des Auges sorgt für die Schärfe des Bildes?",
           "correct": "Linse",
           "wrong": [
@@ -32882,17 +29472,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Schicht im Auge enthält die Sinneszellen?",
-          "correct": "Netzhaut",
-          "wrong": [
-            "Lederhaut",
-            "Aderhaut",
-            "Hornhaut"
-          ],
-          "explanation": "Auf der Netzhaut liegen Stäbchen und Zapfen.",
-          "difficulty": 3
-        },
-        {
           "question": "Welcher Teil des Verdauungssystems beginnt direkt nach dem Magen?",
           "correct": "Dünndarm",
           "wrong": [
@@ -32902,17 +29481,6 @@
           ],
           "explanation": "Im Dünndarm werden Nährstoffe aufgenommen.",
           "difficulty": 2
-        },
-        {
-          "question": "Wie lang ist der Dünndarm bei einem erwachsenen Menschen etwa?",
-          "correct": "sechs bis sieben Meter",
-          "wrong": [
-            "zwei Meter",
-            "zwölf Meter",
-            "vier Meter"
-          ],
-          "explanation": "Der Dünndarm ist sehr lang und stark gefaltet.",
-          "difficulty": 3
         },
         {
           "question": "Wie heißt das Organ, das Galle speichert?",
@@ -32937,28 +29505,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Hormon senkt den Blutzuckerspiegel?",
-          "correct": "Insulin",
-          "wrong": [
-            "Adrenalin",
-            "Cortisol",
-            "Melatonin"
-          ],
-          "explanation": "Insulin wird in der Bauchspeicheldrüse gebildet.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Hormon wird bei Stress ausgeschüttet?",
-          "correct": "Adrenalin",
-          "wrong": [
-            "Insulin",
-            "Melatonin",
-            "Serotonin"
-          ],
-          "explanation": "Adrenalin bereitet den Körper auf Flucht oder Kampf vor.",
-          "difficulty": 2
-        },
-        {
           "question": "Welche Drüse steuert viele andere Hormondrüsen?",
           "correct": "Hirnanhangsdrüse",
           "wrong": [
@@ -32970,7 +29516,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Blutgruppe gilt als Universalspender für Blutgruppe O?",
+          "question": "Welche Blutgruppe ist der Universalspender?",
           "correct": "Null negativ",
           "wrong": [
             "A positiv",
@@ -33001,17 +29547,6 @@
           ],
           "explanation": "Der Blutdruck wird in mmHg angegeben.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches Organ ist für die Blutbildung im Knochenmark zuständig?",
-          "correct": "Knochenmark",
-          "wrong": [
-            "Milz",
-            "Leber",
-            "Lunge"
-          ],
-          "explanation": "Im Knochenmark entstehen die Blutzellen.",
-          "difficulty": 2
         },
         {
           "question": "Wie heißt der größte Muskel im Oberschenkel?",
@@ -33047,17 +29582,6 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Schicht des Auges enthält die Pigmente, die die Augenfarbe bestimmen?",
-          "correct": "Iris",
-          "wrong": [
-            "Netzhaut",
-            "Linse",
-            "Glaskörper"
-          ],
-          "explanation": "Die Iris enthält Pigmente und regelt die Lichtmenge.",
-          "difficulty": 2
-        },
-        {
           "question": "Wie heißt der Knochen in der Hand, der mit dem Daumen verbunden ist?",
           "correct": "Mittelhandknochen",
           "wrong": [
@@ -33067,28 +29591,6 @@
           ],
           "explanation": "Der Daumen ist mit einem Mittelhandknochen verbunden.",
           "difficulty": 3
-        },
-        {
-          "question": "Welches Organ filtert Schadstoffe aus dem Blut und produziert Galle?",
-          "correct": "Leber",
-          "wrong": [
-            "Milz",
-            "Niere",
-            "Magen"
-          ],
-          "explanation": "Die Leber entgiftet das Blut und bildet Galle.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Blutzellen tragen den roten Farbstoff?",
-          "correct": "rote Blutkörperchen",
-          "wrong": [
-            "weiße Blutkörperchen",
-            "Blutplättchen",
-            "Lymphozyten"
-          ],
-          "explanation": "Die roten Blutkörperchen enthalten Hämoglobin.",
-          "difficulty": 1
         },
         {
           "question": "Welches Organ regelt die Körpertemperatur im Gehirn?",
@@ -33111,39 +29613,6 @@
           ],
           "explanation": "Im Mittelohr liegen Hammer, Amboss und Steigbügel.",
           "difficulty": 2
-        },
-        {
-          "question": "Welcher Knochen ist der kleinste im menschlichen Körper?",
-          "correct": "Steigbügel",
-          "wrong": [
-            "Hammer",
-            "Amboss",
-            "Zehenknochen"
-          ],
-          "explanation": "Der Steigbügel im Mittelohr ist der kleinste Knochen.",
-          "difficulty": 3
-        },
-        {
-          "question": "Welches Organ ist für die Verarbeitung des Sehens zuständig?",
-          "correct": "Großhirn",
-          "wrong": [
-            "Kleinhirn",
-            "Hirnstamm",
-            "Rückenmark"
-          ],
-          "explanation": "Die Sehrinde liegt im Großhirn.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Organ dient dem Austausch von Sauerstoff im Blut?",
-          "correct": "Lunge",
-          "wrong": [
-            "Leber",
-            "Milz",
-            "Niere"
-          ],
-          "explanation": "Die Lunge nimmt Sauerstoff auf.",
-          "difficulty": 1
         }
       ]
     }
