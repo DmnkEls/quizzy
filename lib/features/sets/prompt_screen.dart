@@ -25,6 +25,8 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
   // Chosen category names, each shown once (compared by categoryKey).
   final List<String> _chosen = [];
   double _questions = 12;
+  // Schätzfragen per category; 0 keeps the plain version 1 format.
+  double _estimates = 0;
   String _difficulty = S.promptMixed;
 
   @override
@@ -81,6 +83,7 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
       categories: _chosen,
       questionsPerCategory: _questions.round(),
       difficulty: _difficulty,
+      estimatesPerCategory: _estimates.round(),
     );
     await Clipboard.setData(ClipboardData(text: text));
     messenger.showSnackBar(const SnackBar(content: Text(S.promptCopied)));
@@ -160,6 +163,19 @@ class _PromptScreenState extends ConsumerState<PromptScreen> {
               divisions: 45,
               activeColor: AppColors.gold,
               onChanged: (v) => setState(() => _questions = v),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              S.promptEstimates(_estimates.round()),
+              style: textTheme.titleSmall,
+            ),
+            Text(S.promptEstimatesHint, style: textTheme.bodySmall),
+            Slider(
+              value: _estimates,
+              max: 10,
+              divisions: 10,
+              activeColor: AppColors.gold,
+              onChanged: (v) => setState(() => _estimates = v),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(S.promptDifficulty, style: textTheme.titleSmall),

@@ -1,8 +1,12 @@
 import '../../core/utils/equality.dart';
 import '../../core/utils/text_normalize.dart';
 
-/// A single quiz question. In storage `answers[0]` is always the correct one;
-/// the UI shuffles them for display.
+/// A single question. In storage `answers[0]` is always the correct one; the
+/// UI shuffles them for display.
+///
+/// A quiz question has four answers to choose from. A Schätzfrage (estimate,
+/// format version 2) has one answer, a number written with a comma, and a
+/// [unit] that is shown next to the guess.
 class Question {
   const Question({
     required this.id,
@@ -10,6 +14,7 @@ class Question {
     required this.answers,
     this.explanation,
     this.difficulty = 2,
+    this.unit,
   });
 
   factory Question.fromJson(Map<String, dynamic> json) => Question(
@@ -18,6 +23,7 @@ class Question {
     answers: List<String>.from(json['answers'] as List),
     explanation: json['explanation'] as String?,
     difficulty: (json['difficulty'] as num?)?.toInt() ?? 2,
+    unit: json['unit'] as String?,
   );
 
   final String id;
@@ -26,7 +32,17 @@ class Question {
   final String? explanation;
   final int difficulty;
 
+  /// Unit of a Schätzfrage, e.g. „Mio. Einwohner“. `null` for quiz questions.
+  final String? unit;
+
   String get correctAnswer => answers.first;
+
+  /// A Schätzfrage: the player types a number instead of choosing.
+  bool get isEstimate => unit != null;
+
+  /// The correct number of a Schätzfrage (comma or dot as decimal mark).
+  double? get estimateValue =>
+      isEstimate ? double.tryParse(correctAnswer.replaceAll(',', '.')) : null;
 
   /// Used to find duplicates across sets (plan section 4.4).
   String get fingerprint => questionFingerprint(text, correctAnswer);
@@ -37,6 +53,7 @@ class Question {
     'answers': answers,
     if (explanation != null) 'explanation': explanation,
     'difficulty': difficulty,
+    if (unit != null) 'unit': unit,
   };
 
   Question copyWith({
@@ -45,12 +62,14 @@ class Question {
     List<String>? answers,
     String? explanation,
     int? difficulty,
+    String? unit,
   }) => Question(
     id: id ?? this.id,
     text: text ?? this.text,
     answers: answers ?? this.answers,
     explanation: explanation ?? this.explanation,
     difficulty: difficulty ?? this.difficulty,
+    unit: unit ?? this.unit,
   );
 
   @override
@@ -60,9 +79,16 @@ class Question {
       other.text == text &&
       listEquals(other.answers, answers) &&
       other.explanation == explanation &&
-      other.difficulty == difficulty;
+      other.difficulty == difficulty &&
+      other.unit == unit;
 
   @override
-  int get hashCode =>
-      Object.hash(id, text, Object.hashAll(answers), explanation, difficulty);
+  int get hashCode => Object.hash(
+    id,
+    text,
+    Object.hashAll(answers),
+    explanation,
+    difficulty,
+    unit,
+  );
 }
