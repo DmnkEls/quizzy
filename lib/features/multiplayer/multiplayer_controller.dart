@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/diagnostics/crash_log.dart';
 import '../../core/strings.dart';
 import '../../core/utils/id.dart';
 import '../../core/utils/text_normalize.dart';
@@ -762,7 +763,7 @@ class NetController extends Notifier<NetState> {
       webUrl: webUrl,
     );
     _announcer = HostAnnouncer();
-    unawaited(_announcer!.start(_announcement()));
+    unawaited(_startAnnouncer());
     _broadcastLobby();
   }
 
@@ -1144,7 +1145,7 @@ class NetController extends Notifier<NetState> {
           : '',
     );
     _announcer = HostAnnouncer();
-    unawaited(_announcer!.start(_announcement()));
+    unawaited(_startAnnouncer());
     // Everyone else is offline until they reconnect.
     for (final seat in room.seats) {
       if (seat.id == room.hostId) continue;
@@ -1194,6 +1195,15 @@ class NetController extends Notifier<NetState> {
   // ------------------------------------------------------------ transport
 
   void _onLanEvent(LanEvent event) {
+    // One malformed or unexpected message must not break the whole match.
+    try {
+      _handleLanEvent(event);
+    } on Object catch (error, stack) {
+      unawaited(CrashLog.record(error, stack));
+    }
+  }
+
+  void _handleLanEvent(LanEvent event) {
     switch (event) {
       case LanJoined():
         break;
@@ -2152,7 +2162,25 @@ class NetController extends Notifier<NetState> {
         }
       }
     });
-    unawaited(scanner.start());
+    unawaited(
+      scanner.start().catchError((Object _) {
+        // No network for the scan: the saved address is still tried.
+        _stopScanner();
+      }),
+    );
+  }
+
+  /// Announces the hosted game. Without a usable network the game still
+  /// runs, only the automatic discovery is missing.
+  Future<void> _startAnnouncer() async {
+    final announcer = _announcer;
+    if (announcer == null) return;
+    try {
+      await announcer.start(_announcement());
+    } on Object {
+      announcer.close();
+      if (identical(_announcer, announcer)) _announcer = null;
+    }
   }
 
   void _stopScanner() {
