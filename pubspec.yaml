@@ -1,7 +1,7 @@
 name: quizzy
 description: "Quizzy – Quiz-App für Android und iOS (Flutter)."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.3
