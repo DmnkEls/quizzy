@@ -56,4 +56,25 @@ void main() {
       expect(saved.map((r) => r.id), ['neu']);
     },
   );
+
+  test('unlesbare history.json wird beiseitegelegt und stört nicht', () async {
+    File('${dir.path}/${HistoryRepository.path}')
+        .writeAsStringSync('[{ kaputt');
+    final history = HistoryRepository(JsonFileStore(dir));
+
+    expect(await history.load(), isEmpty);
+    expect(
+      File('${dir.path}/${HistoryRepository.path}.broken').existsSync(),
+      isTrue,
+    );
+
+    final record = MatchRecord(
+      id: 'neu',
+      playedAt: DateTime.utc(2026, 12, 18),
+      mode: 'local',
+      categoryName: 'Test',
+      results: const [],
+    );
+    expect((await history.add(record)).map((r) => r.id), ['neu']);
+  });
 }

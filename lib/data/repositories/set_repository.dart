@@ -50,9 +50,21 @@ class SetRepository {
       await prefs.setBool(defaultEnabledKey, enabled);
       return;
     }
-    final json = await store.read(_path(id));
+    final Object? json;
+    try {
+      json = await store.read(_path(id));
+    } on FormatException {
+      return; // Damaged set file: nothing to switch.
+    }
     if (json is! Map<String, dynamic>) return;
-    final set = QuestionSet.fromJson(json).copyWith(enabled: enabled);
+    final QuestionSet set;
+    try {
+      set = QuestionSet.fromJson(json).copyWith(enabled: enabled);
+    } on TypeError {
+      return;
+    } on FormatException {
+      return;
+    }
     await store.write(_path(id), set.toJson());
   }
 

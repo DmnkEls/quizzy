@@ -11,7 +11,15 @@ class HistoryRepository {
   final JsonFileStore store;
 
   Future<List<MatchRecord>> load() async {
-    final json = await store.read(path);
+    final Object? json;
+    try {
+      json = await store.read(path);
+    } on FormatException {
+      // A damaged file must not block the app. It is moved aside, so the
+      // next match starts a fresh history and the old data can be looked at.
+      await store.moveAside(path);
+      return const [];
+    }
     if (json is! List) return const [];
     // One damaged entry must not block saving new matches or hide the rest.
     final records = <MatchRecord>[];

@@ -28,6 +28,19 @@ class JsonFileStore {
     await tmp.rename(file.path);
   }
 
+  /// Renames a damaged file to `<name>.broken`, replacing an older copy.
+  /// Best effort: a file that cannot be moved is left alone.
+  Future<void> moveAside(String relativePath) async {
+    try {
+      final file = _file(relativePath);
+      if (await file.exists()) {
+        await file.rename('${file.path}.broken');
+      }
+    } on FileSystemException {
+      // Nothing more to do; the next read reports the same damage again.
+    }
+  }
+
   Future<void> delete(String relativePath) async {
     final file = _file(relativePath);
     if (await file.exists()) await file.delete();

@@ -362,6 +362,8 @@ abstract final class S {
   static const String netErrorConnect =
       'Keine Verbindung. Prüfe Adresse, WLAN und Hotspot.';
   static const String netErrorLost = 'Die Verbindung wurde unterbrochen.';
+  static const String genericError =
+      'Hier ist etwas schiefgegangen. Bitte geh zurück und versuch es erneut.';
   static const String netRejoining = 'Verbindung unterbrochen. Verbinde neu …';
   static const String netWebTitle = 'Browser-Beitritt (z. B. iPhone)';
   static const String netWebHint =
