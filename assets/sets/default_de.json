@@ -2,7 +2,7 @@
   "format": "quizzy-set",
   "version": 2,
   "name": "Standard",
-  "description": "20 Kategorien mit 3083 Fragen von leicht bis schwer, darunter 80 Schätzfragen.",
+  "description": "20 Kategorien mit 3068 Fragen von leicht bis schwer, darunter 80 Schätzfragen.",
   "language": "de",
   "categories": [
     {
@@ -1121,7 +1121,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Stadt liegt am Golf von Neapel?",
+          "question": "Welche Stadt ist die Hauptstadt der Region Kampanien?",
           "correct": "Neapel",
           "wrong": [
             "Palermo",
@@ -1517,7 +1517,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Fluss ist ein Nebenfluss des Rheins und fließt durch das Ruhrgebiet?",
+          "question": "Welcher Nebenfluss des Rheins fließt durch Essen und mündet bei Duisburg?",
           "correct": "Ruhr",
           "wrong": [
             "Lahn",
@@ -1968,17 +1968,6 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Land hat die Hauptstadt Andorra la Vella?",
-          "correct": "Andorra",
-          "wrong": [
-            "Monaco",
-            "San Marino",
-            "Liechtenstein"
-          ],
-          "explanation": "Andorra liegt in den Pyrenäen zwischen Frankreich und Spanien.",
-          "difficulty": 2
-        },
-        {
           "question": "Welches Land hat die Hauptstadt Valletta?",
           "correct": "Malta",
           "wrong": [
@@ -2274,17 +2263,6 @@
           ],
           "explanation": "Lima ist die Hauptstadt Perus an der Pazifikküste.",
           "difficulty": 1
-        },
-        {
-          "question": "Welches Land hat die Hauptstadt Santiago de Chile?",
-          "correct": "Chile",
-          "wrong": [
-            "Peru",
-            "Argentinien",
-            "Bolivien"
-          ],
-          "explanation": "Santiago liegt in einem Tal der Anden.",
-          "difficulty": 2
         },
         {
           "question": "Welches Land hat die Hauptstadt Caracas?",
@@ -2672,7 +2650,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welcher Fluss fließt durch Frankfurt am Main?",
+          "question": "Welcher Fluss fließt durch Frankfurt?",
           "correct": "Main",
           "wrong": [
             "Rhein",
@@ -2856,17 +2834,6 @@
             "Bolivien"
           ],
           "explanation": "Montevideo ist die Hauptstadt Uruguays.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welches Land hat die Hauptstadt Mexiko-Stadt?",
-          "correct": "Mexiko",
-          "wrong": [
-            "Guatemala",
-            "Kuba",
-            "Honduras"
-          ],
-          "explanation": "Mexiko-Stadt ist die Hauptstadt Mexikos.",
           "difficulty": 1
         },
         {
@@ -3986,7 +3953,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Erklärung wurde 1789 in Frankreich als Grundlage der Menschenrechte verkündet?",
+          "question": "Welche Erklärung wurde 1789 in Frankreich verkündet und gilt als Grundlage moderner Freiheitsrechte?",
           "correct": "Erklärung der Menschen- und Bürgerrechte",
           "wrong": [
             "Bill of Rights",
@@ -4217,7 +4184,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie hieß das Propagandaministerium der NS-Zeit?",
+          "question": "Wie hieß das Ministerium im NS-Staat, das Presse, Rundfunk und Kunst kontrollierte?",
           "correct": "Reichsministerium für Volksaufklärung und Propaganda",
           "wrong": [
             "Reichsministerium für Rüstung",
@@ -4657,7 +4624,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Kaiser ließ den Hadrianswall in Britannien errichten?",
+          "question": "Welcher römische Kaiser ließ im Norden Britanniens eine Grenzmauer errichten?",
           "correct": "Hadrian",
           "wrong": [
             "Trajan",
@@ -4910,7 +4877,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wer gründete die Stadt Konstantinopel als neue Hauptstadt des Römischen Reiches?",
+          "question": "Wer machte Byzanz im Jahr 330 zur neuen Hauptstadt des Römischen Reiches?",
           "correct": "Konstantin der Große",
           "wrong": [
             "Diokletian",
@@ -5938,7 +5905,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Wellen nutzt ein Mikrowellenherd?",
+          "question": "Welche elektromagnetische Strahlung erhitzt Speisen im Gerät besonders schnell?",
           "correct": "Mikrowellen",
           "wrong": [
             "Radiowellen",
@@ -6411,7 +6378,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Forscher erfand die Pasteurisierung?",
+          "question": "Welcher französische Chemiker entwickelte das Verfahren, Milch durch Erhitzen haltbar zu machen?",
           "correct": "Louis Pasteur",
           "wrong": [
             "Robert Koch",
@@ -8143,7 +8110,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wie heißt das Rennen im Biathlon, bei dem Skilanglauf und Schießen kombiniert werden?",
+          "question": "Wie nennt man den Wintersport, bei dem Skilanglauf und Schießen kombiniert werden?",
           "correct": "Biathlon",
           "wrong": [
             "Triathlon",
@@ -8704,18 +8671,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Turngerät ist ein Sprungpferd ohne Griffe?",
-          "correct": "Pferd",
-          "wrong": [
-            "Barren",
-            "Balken",
-            "Reck"
-          ],
-          "explanation": "Das Sprungpferd ist ein klassisches Gerät im Turnen.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Gerät wird beim Turnen mit Ringen verwendet?",
+          "question": "Welches Turngerät hängt an zwei Gurten und dient für Kraftübungen?",
           "correct": "Ringe",
           "wrong": [
             "Reck",
@@ -8979,7 +8935,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Länge hat eine 400-Meter-Laufbahn auf der Innenbahn?",
+          "question": "Welche Länge hat eine Runde auf der Innenbahn einer Standard-Laufbahn?",
           "correct": "400 Meter",
           "wrong": [
             "200 Meter",
@@ -9133,7 +9089,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Sportart wird im Freien mit Schlägern und einem Ball auf einem Golfplatz gespielt?",
+          "question": "Welche Sportart spielt man mit Schlägern über 18 Löcher auf einer weitläufigen Anlage?",
           "correct": "Golf",
           "wrong": [
             "Hockey",
@@ -9512,17 +9468,6 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt die Hauptfigur in „Indiana Jones“?",
-          "correct": "Indiana Jones",
-          "wrong": [
-            "Jack Ryan",
-            "James Bond",
-            "Ethan Hunt"
-          ],
-          "explanation": "Harrison Ford spielte die Figur des Archäologen.",
-          "difficulty": 1
-        },
-        {
           "question": "Wer spielte James Bond im Film „Goldfinger“?",
           "correct": "Sean Connery",
           "wrong": [
@@ -9765,7 +9710,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Serie spielt in einer Anwaltskanzlei in New York und trägt den Titel „Suits“?",
+          "question": "Welche Anwaltsserie spielt in einer New Yorker Kanzlei, in der ein Angestellter kein Jurastudium abgeschlossen hat?",
           "correct": "Suits",
           "wrong": [
             "Ally McBeal",
@@ -9787,7 +9732,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Serie zeigt Dr. Gregory House als Diagnostiker?",
+          "question": "Welche Arztserie zeigt einen sarkastischen Diagnostiker in einer Klinik in New Jersey?",
           "correct": "Dr. House",
           "wrong": [
             "Scrubs",
@@ -10249,7 +10194,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Animationsfigur ist ein Clownfisch im Film „Findet Nemo“?",
+          "question": "Welcher Clownfisch wird im Film von 2003 aus dem Meer gefangen und in einem Aquarium eingesperrt?",
           "correct": "Nemo",
           "wrong": [
             "Dory",
@@ -10920,7 +10865,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welcher Film mit Tom Cruise spielt in der Welt der Mission Impossible?",
+          "question": "Welche Spionagereihe mit Tom Cruise als Agent Ethan Hunt basiert auf einer alten TV-Serie?",
           "correct": "Mission: Impossible",
           "wrong": [
             "Top Gun",
@@ -10961,17 +10906,6 @@
             "Die Ausgrabung"
           ],
           "explanation": "Jurassic Park handelt von einem Dinosaurierpark.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Film zeigt den Künstler Jack Dawson auf der Titanic?",
-          "correct": "Titanic",
-          "wrong": [
-            "Ein Hauch von Nerz",
-            "Der Gigant",
-            "Oceans Eleven"
-          ],
-          "explanation": "Titanic erzählt von Jack und Rose.",
           "difficulty": 1
         },
         {
@@ -12069,11 +12003,11 @@
           "difficulty": 2
         },
         {
-          "question": "Wie nennt man den Abstand zwischen einer Note und ihrer Oktave?",
-          "correct": "Oktave",
+          "question": "Wie nennt man das Intervall von C bis zum nächsten G?",
+          "correct": "Quinte",
           "wrong": [
             "Terz",
-            "Quinte",
+            "Quarte",
             "Sekunde"
           ],
           "explanation": "Die Oktave ist das Intervall mit dem Frequenzverhältnis 1:2.",
@@ -12234,7 +12168,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Festival in Großbritannien ist für Glastonbury bekannt?",
+          "question": "Welches große Musikevent findet jährlich auf einer Farm in Somerset statt?",
           "correct": "Glastonbury Festival",
           "wrong": [
             "Reading Festival",
@@ -12322,7 +12256,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Musical handelt von einem Waisenmädchen namens Annie?",
+          "question": "Welches Musical handelt von einem Waisenmädchen in New York, das vom Milliardär Daddy Warbucks adoptiert wird?",
           "correct": "Annie",
           "wrong": [
             "Oliver!",
@@ -12344,7 +12278,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Blasinstrument wird mit einer Zunge aus Metall gespielt, etwa bei der Mundharmonika?",
+          "question": "Welches kleine Blasinstrument mit Metallzungen wird vor den Mund gehalten und ist im Blues beliebt?",
           "correct": "Mundharmonika",
           "wrong": [
             "Oboe",
@@ -12718,7 +12652,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Musik komponierte Ennio Morricone für „Spiel mir das Lied vom Tod“?",
+          "question": "Wer komponierte die Filmmusik zu „Spiel mir das Lied vom Tod“?",
           "correct": "Ennio Morricone",
           "wrong": [
             "Nino Rota",
@@ -12806,7 +12740,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Oper von Richard Wagner handelt vom fliegenden Holländer?",
+          "question": "Welche Wagner-Oper handelt von einem verfluchten Seemann, der nur alle sieben Jahre an Land darf?",
           "correct": "Der fliegende Holländer",
           "wrong": [
             "Tannhäuser",
@@ -12817,7 +12751,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Oper von Richard Wagner handelt vom Ritter Lohengrin?",
+          "question": "Welche Oper von Richard Wagner handelt vom Schwanenritter, der Elsa von Brabant rettet?",
           "correct": "Lohengrin",
           "wrong": [
             "Tristan und Isolde",
@@ -12839,7 +12773,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Oper von Rossini hat die Figur Wilhelm Tell?",
+          "question": "Welche Oper von Rossini behandelt den Schweizer Freiheitskampf gegen die Habsburger?",
           "correct": "Wilhelm Tell",
           "wrong": [
             "Der Barbier von Sevilla",
@@ -12947,17 +12881,6 @@
           ],
           "explanation": "Die Mondscheinsonate ist eine Klaviersonate von Beethoven.",
           "difficulty": 1
-        },
-        {
-          "question": "Wie heißt der bekannte Walzer von Johann Strauß (Sohn) mit dem Titel „Wein, Weib und Gesang“?",
-          "correct": "Wein, Weib und Gesang",
-          "wrong": [
-            "Kaiserwalzer",
-            "Frühlingsstimmen",
-            "Rosen aus dem Süden"
-          ],
-          "explanation": "Der Walzer entstand 1869.",
-          "difficulty": 3
         },
         {
           "question": "Wer war der Komponist des Balletts „Der Nussknacker“?",
@@ -13567,17 +13490,6 @@
             "Ingwer"
           ],
           "explanation": "Kurkuma gibt Curry seine gelbe Farbe.",
-          "difficulty": 2
-        },
-        {
-          "question": "Welches Gewürz verleiht Paprikapulver seine Farbe?",
-          "correct": "Paprika",
-          "wrong": [
-            "Chili",
-            "Kurkuma",
-            "Safran"
-          ],
-          "explanation": "Paprikapulver wird aus getrockneten Paprikaschoten gewonnen.",
           "difficulty": 2
         },
         {
@@ -14208,7 +14120,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Pilzsorte ist die teuerste Trüffelsorte?",
+          "question": "Welcher Pilz gehört zu den teuersten Speisepilzen der Welt?",
           "correct": "Weißer Trüffel",
           "wrong": [
             "Schwarzer Trüffel",
@@ -14274,7 +14186,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Fisch wird für Lachs-Gravad verwendet?",
+          "question": "Welcher Fisch wird für das skandinavische Gericht „Gravad“ mit Dill, Zucker und Salz verwendet?",
           "correct": "Lachs",
           "wrong": [
             "Thunfisch",
@@ -14329,7 +14241,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Gericht stammt aus Italien und besteht aus Lasagneblättern mit Hackfleisch und Béchamel?",
+          "question": "Welches italienische Auflauf-Gericht besteht aus Teigplatten, Hackfleischsoße und Béchamel?",
           "correct": "Lasagne",
           "wrong": [
             "Gnocchi",
@@ -14549,7 +14461,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Pflanze liefert den Grundstoff für Olivenöl?",
+          "question": "Welche Frucht liefert das wichtigste Speiseöl des Mittelmeerraums?",
           "correct": "Olive",
           "wrong": [
             "Raps",
@@ -14780,7 +14692,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Hülsenfrucht ist die Basis für Linsensuppe?",
+          "question": "Welche kleine Hülsenfrucht wird vor allem als Suppeneinlage verwendet?",
           "correct": "Linse",
           "wrong": [
             "Erbse",
@@ -14802,7 +14714,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Gemüse wird in Deutschland als Spargel bezeichnet?",
+          "question": "Welches Gemüse nennt man im Frühling gern das „weiße Gold“?",
           "correct": "Spargel",
           "wrong": [
             "Chicorée",
@@ -14835,7 +14747,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Getreide wird für Haferflocken verwendet?",
+          "question": "Welches Getreide wird zu Porridge gekocht?",
           "correct": "Hafer",
           "wrong": [
             "Roggen",
@@ -14857,7 +14769,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Gericht ist ein Nationalgericht Indiens mit Currypaste?",
+          "question": "Welches Gericht mit Soße aus Gewürzen gilt als typisches Gericht Indiens?",
           "correct": "Curry",
           "wrong": [
             "Pho",
@@ -14978,7 +14890,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welcher Pilz wird in der Pilzsuppe Champignon genannt und ist sehr verbreitet?",
+          "question": "Welcher Speisepilz ist in Supermärkten am häufigsten zu finden?",
           "correct": "Champignon",
           "wrong": [
             "Trüffel",
@@ -16215,7 +16127,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wofür steht die Abkürzung IP im Internetprotokoll?",
+          "question": "Wofür steht die Abkürzung IP in der Netzwerktechnik?",
           "correct": "Internet Protocol",
           "wrong": [
             "Internal Port",
@@ -16787,7 +16699,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welcher Mathematiker gilt als Wegbereiter der Informatik und entwarf die Turingmaschine?",
+          "question": "Welcher britische Mathematiker entschlüsselte im Zweiten Weltkrieg die Enigma?",
           "correct": "Alan Turing",
           "wrong": [
             "Konrad Zuse",
@@ -16820,7 +16732,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Unternehmen brachte den Commodore 64 auf den Markt?",
+          "question": "Welches Unternehmen brachte den C64 auf den Markt, einen der meistverkauften Heimcomputer?",
           "correct": "Commodore",
           "wrong": [
             "Atari",
@@ -16875,7 +16787,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Technik übertragt Daten per Lichtimpuls durch dünne Glasfasern?",
+          "question": "Welche Übertragungstechnik nutzt Lichtimpulse in dünnen Fäden aus Quarzglas?",
           "correct": "Glasfaser",
           "wrong": [
             "Kupferkabel",
@@ -17161,7 +17073,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Computer war der erste Heimcomputer von Apple?",
+          "question": "Welcher Computer von 1977 machte den Garagenbastler Steve Wozniak berühmt?",
           "correct": "Apple II",
           "wrong": [
             "Macintosh",
@@ -20163,7 +20075,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Architekt entwarf den Eiffelturm?",
+          "question": "Welcher Ingenieur baute 1889 den Turm in Paris, der seinen Namen trägt?",
           "correct": "Gustave Eiffel",
           "wrong": [
             "Charles Garnier",
@@ -21719,7 +21631,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welches Raubtier lebt in Gruppen im südlichen Afrika und heißt Erdmännchen?",
+          "question": "Welches Raubtier lebt in Gruppen im südlichen Afrika und stellt sich oft aufrecht auf, um Ausschau zu halten?",
           "correct": "Erdmännchen",
           "wrong": [
             "Schakal",
@@ -22230,12 +22142,12 @@
           "difficulty": 1
         },
         {
-          "question": "Was ist 144 geteilt durch 12?",
-          "correct": "12",
+          "question": "Was ist 168 geteilt durch 12?",
+          "correct": "14",
           "wrong": [
             "11",
-            "14",
-            "10"
+            "12",
+            "16"
           ],
           "explanation": "Die Probe: 12 × 12 = 144.",
           "difficulty": 1
@@ -22648,12 +22560,12 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Zahl ist größer: 3/5 oder 5/8?",
-          "correct": "5/8",
+          "question": "Welcher Bruch hat den größten Wert?",
+          "correct": "7/8",
           "wrong": [
+            "1/2",
             "3/5",
-            "Beide sind gleich",
-            "Keine Angabe"
+            "2/3"
           ],
           "explanation": "3/5 = 0,6 und 5/8 = 0,625, also ist 5/8 größer.",
           "difficulty": 3
@@ -22747,12 +22659,12 @@
           "difficulty": 1
         },
         {
-          "question": "Was ist 1 Million mal 0?",
-          "correct": "0",
+          "question": "Was ist 1 Million geteilt durch 100?",
+          "correct": "10000",
           "wrong": [
-            "1",
-            "1000000",
-            "Keine Zahl"
+            "1000",
+            "100000",
+            "1000000"
           ],
           "explanation": "Jede Zahl mal null ergibt null.",
           "difficulty": 1
@@ -23462,12 +23374,12 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Zahl ist das Doppelte von 2,5?",
-          "correct": "5",
+          "question": "Welche Zahl ist das Doppelte von 3,5?",
+          "correct": "7",
           "wrong": [
             "4",
             "2,25",
-            "7,5"
+            "6"
           ],
           "explanation": "Das Doppelte von 2,5 ist 5.",
           "difficulty": 1
@@ -23748,12 +23660,12 @@
           "difficulty": 1
         },
         {
-          "question": "Was ist 81 geteilt durch 9?",
-          "correct": "9",
+          "question": "Was ist 81 geteilt durch 3?",
+          "correct": "27",
           "wrong": [
-            "8",
-            "10",
-            "7"
+            "18",
+            "24",
+            "30"
           ],
           "explanation": "Neun mal neun ist 81.",
           "difficulty": 1
@@ -23891,12 +23803,12 @@
           "difficulty": 1
         },
         {
-          "question": "Was ist 64 geteilt durch 8?",
-          "correct": "8",
+          "question": "Was ist 64 geteilt durch 4?",
+          "correct": "16",
           "wrong": [
-            "6",
-            "9",
-            "7"
+            "8",
+            "12",
+            "20"
           ],
           "explanation": "Acht mal acht ergibt 64.",
           "difficulty": 1
@@ -24048,17 +23960,6 @@
           ],
           "explanation": "Das Land ist nicht Mitglied der Eurozone.",
           "difficulty": 1
-        },
-        {
-          "question": "Wie viele Länder gehören zur G7?",
-          "correct": "7",
-          "wrong": [
-            "5",
-            "8",
-            "20"
-          ],
-          "explanation": "Mitglieder sind Deutschland, Frankreich, Italien, Japan, Kanada, Großbritannien und die USA.",
-          "difficulty": 2
         },
         {
           "question": "Wer war der erste Präsident der Europäischen Kommission?",
@@ -24226,7 +24127,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wie heißt die Verwaltungsbehörde der Europäischen Union, die Gesetze vorschlägt?",
+          "question": "Welche EU-Institution in Brüssel schlägt neue Gesetze vor?",
           "correct": "Europäische Kommission",
           "wrong": [
             "Europäisches Parlament",
@@ -25496,7 +25397,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welcher Stern steht im Zentrum unseres Sonnensystems?",
+          "question": "Welcher Himmelskörper steht im Zentrum unseres Planetensystems?",
           "correct": "Sonne",
           "wrong": [
             "Sirius",
@@ -25529,7 +25430,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Sternbild ist für den Jäger Orion bekannt?",
+          "question": "Welches Sternbild ist durch seinen markanten Gürtel aus drei Sternen bekannt?",
           "correct": "Orion",
           "wrong": [
             "Löwe",
@@ -25793,7 +25694,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wie heißt der Vorgang, bei dem ein Stern als Supernova explodiert?",
+          "question": "Wie nennt man die gewaltige Explosion am Lebensende eines massereichen Sterns?",
           "correct": "Supernova",
           "wrong": [
             "Nova",
@@ -26057,11 +25958,11 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt die Einheit für Entfernungen im Weltall, die einer Lichtsekunde entspricht?",
-          "correct": "Lichtsekunde",
+          "question": "Welche Entfernungseinheit im Weltall entspricht rund 9,46 Billionen Kilometern?",
+          "correct": "Lichtjahr",
           "wrong": [
             "Parsec",
-            "Lichtjahr",
+            "Lichtsekunde",
             "Astronomische Einheit"
           ],
           "explanation": "Eine Lichtsekunde ist eine Zeiteinheit für die Strecke des Lichts.",
@@ -27250,7 +27151,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Fluss ist der Grenzfluss zwischen Deutschland und Frankreich am Oberrhein?",
+          "question": "Welcher Fluss bildet über weite Strecken die Grenze zwischen Deutschland und Frankreich?",
           "correct": "Rhein",
           "wrong": [
             "Mosel",
@@ -27303,28 +27204,6 @@
           ],
           "explanation": "Tulpen sind das bekannteste Symbol der Niederlande.",
           "difficulty": 1
-        },
-        {
-          "question": "Welcher Baum trägt Eicheln?",
-          "correct": "Eiche",
-          "wrong": [
-            "Buche",
-            "Birke",
-            "Linde"
-          ],
-          "explanation": "Eicheln sind die Früchte der Eiche.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welcher Baum trägt Bucheckern?",
-          "correct": "Buche",
-          "wrong": [
-            "Eiche",
-            "Esche",
-            "Ahorn"
-          ],
-          "explanation": "Bucheckern sind die Früchte der Buche.",
-          "difficulty": 2
         },
         {
           "question": "Wie heißt der Tag im Jahr mit den meisten Sonnenstunden auf der Nordhalbkugel?",
@@ -27695,7 +27574,7 @@
           "difficulty": 3
         },
         {
-          "question": "Aus welchem Land stammt das japanische Theater Kabuki?",
+          "question": "Aus welchem Land stammt das traditionelle Theater Kabuki?",
           "correct": "Japan",
           "wrong": [
             "China",
@@ -27915,7 +27794,7 @@
           "difficulty": 2
         },
         {
-          "question": "In welcher Stadt steht die Wiener Staatsoper?",
+          "question": "In welcher Hauptstadt steht die Staatsoper, die 1869 eröffnet wurde?",
           "correct": "Wien",
           "wrong": [
             "Graz",
@@ -27926,7 +27805,7 @@
           "difficulty": 1
         },
         {
-          "question": "In welcher Stadt steht das Londoner Royal Opera House?",
+          "question": "In welcher Stadt steht das Royal Opera House, die Heimat des Royal Ballet?",
           "correct": "London",
           "wrong": [
             "Edinburgh",
@@ -28465,7 +28344,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt der Vorhang, der die Bühne vom Zuschauerraum trennt?",
+          "question": "Wie nennt man den großen Stoff, der die Bühne vom Zuschauerraum trennt?",
           "correct": "Vorhang",
           "wrong": [
             "Kulisse",
@@ -28597,7 +28476,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Person ist in Shakespeares „Macbeth“ die Lady, die den König überredet?",
+          "question": "Welche Figur überredet in Shakespeares schottischem Königsdrama ihren Mann zum Mord?",
           "correct": "Lady Macbeth",
           "wrong": [
             "Ophelia",
@@ -28707,7 +28586,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Schiller-Drama handelt von der schottischen Königin Maria Stuart?",
+          "question": "Welches Schiller-Drama handelt von der schottischen Königin, die 1587 hingerichtet wurde?",
           "correct": "Maria Stuart",
           "wrong": [
             "Don Carlos",
@@ -28729,7 +28608,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Stück von Tschechow spielt auf einem Landgut und handelt vom Verkauf des Kirschgartens?",
+          "question": "Welches Stück von Tschechow spielt auf einem Landgut und handelt vom drohenden Verlust des Familiensitzes?",
           "correct": "Der Kirschgarten",
           "wrong": [
             "Onkel Wanja",
@@ -28943,7 +28822,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Firma wurde 1926 aus Daimler und Benz gegründet?",
+          "question": "Welcher Autohersteller entstand 1926 aus der Fusion zweier Pioniere der Motorisierung?",
           "correct": "Daimler-Benz",
           "wrong": [
             "Opel",
@@ -29119,7 +28998,7 @@
           "difficulty": 3
         },
         {
-          "question": "Wie heißt der Kraftstoff für Dieselmotoren in Deutschland?",
+          "question": "Wie heißt der Kraftstoff für Selbstzünder in Deutschland?",
           "correct": "Diesel",
           "wrong": [
             "Benzin",
@@ -29240,7 +29119,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Marke baut den Sportwagen „Ferrari F40“?",
+          "question": "Welcher Hersteller baut den Sportwagen F40?",
           "correct": "Ferrari",
           "wrong": [
             "Lamborghini",
@@ -29295,7 +29174,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welcher Kleinwagen von Fiat trägt die Bezeichnung „Panda“?",
+          "question": "Wie heißt das kleine Stadtauto von Fiat, das 1980 vorgestellt wurde?",
           "correct": "Panda",
           "wrong": [
             "Punto",
@@ -29317,29 +29196,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Marke baut den Opel Corsa?",
-          "correct": "Opel",
-          "wrong": [
-            "Vauxhall",
-            "Ford",
-            "Peugeot"
-          ],
-          "explanation": "Der Corsa ist ein Kleinwagen von Opel.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Marke baut den Renault Clio?",
-          "correct": "Renault",
-          "wrong": [
-            "Peugeot",
-            "Citroën",
-            "Dacia"
-          ],
-          "explanation": "Der Clio ist ein Kleinwagen von Renault.",
-          "difficulty": 1
-        },
-        {
-          "question": "Welche Marke baut den Peugeot 205?",
+          "question": "Welche Marke baut das Modell 205, einen beliebten Kleinwagen der 1980er?",
           "correct": "Peugeot",
           "wrong": [
             "Renault",
@@ -29361,7 +29218,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Marke baut den Hyundai i30?",
+          "question": "Welche südkoreanische Marke baut den i30?",
           "correct": "Hyundai",
           "wrong": [
             "Kia",
@@ -29372,7 +29229,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Marke baut den Kia Sportage?",
+          "question": "Welche südkoreanische Marke baut den Sportage?",
           "correct": "Kia",
           "wrong": [
             "Hyundai",
@@ -29405,7 +29262,7 @@
           "difficulty": 3
         },
         {
-          "question": "Welche Automarke hat den Rolls-Royce Phantom gebaut?",
+          "question": "Welche britische Luxusmarke baut den Phantom?",
           "correct": "Rolls-Royce",
           "wrong": [
             "Bentley",
@@ -29416,7 +29273,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Automarke ist für den Bentley bekannt und gehört zum VW-Konzern?",
+          "question": "Welche britische Luxusmarke gehört zum VW-Konzern und baut Limousinen?",
           "correct": "Bentley",
           "wrong": [
             "Rolls-Royce",
@@ -29438,7 +29295,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wer erfand den Dieselmotor?",
+          "question": "Welcher Ingenieur entwickelte um 1893 den Selbstzünder-Verbrennungsmotor?",
           "correct": "Rudolf Diesel",
           "wrong": [
             "Nikolaus Otto",
@@ -29614,7 +29471,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Automobilrennen findet jährlich in Frankreich statt und dauert 24 Stunden?",
+          "question": "Welches Langstreckenrennen in Frankreich gehört zu den bekanntesten der Welt?",
           "correct": "24 Stunden von Le Mans",
           "wrong": [
             "Monaco Grand Prix",
@@ -29702,17 +29559,6 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Unternehmen baut den Ferrari?",
-          "correct": "Ferrari",
-          "wrong": [
-            "Lamborghini",
-            "Maserati",
-            "Alfa Romeo"
-          ],
-          "explanation": "Ferrari ist ein italienischer Hersteller aus Maranello.",
-          "difficulty": 1
-        },
-        {
           "question": "Welche Marke gehört zur Volkswagen-Gruppe und baut den Lamborghini?",
           "correct": "Audi",
           "wrong": [
@@ -29721,17 +29567,6 @@
             "Skoda"
           ],
           "explanation": "Lamborghini gehört seit 1998 zur Audi-Gruppe und damit zum VW-Konzern.",
-          "difficulty": 1
-        },
-        {
-          "question": "Wie viele Zylinder hat ein klassischer V8-Motor?",
-          "correct": "8",
-          "wrong": [
-            "6",
-            "4",
-            "10"
-          ],
-          "explanation": "V8 bedeutet acht Zylinder in V-Form.",
           "difficulty": 1
         },
         {
@@ -30961,7 +30796,7 @@
           "difficulty": 1
         },
         {
-          "question": "Wer gründete den Benediktinerorden?",
+          "question": "Wer verfasste im 6. Jahrhundert die bekannte Ordensregel für Mönche im Westen?",
           "correct": "Benedikt von Nursia",
           "wrong": [
             "Franz von Assisi",
@@ -31225,7 +31060,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welches Buch der Bibel enthält die Psalmen?",
+          "question": "Welches Buch der Bibel ist eine Sammlung von Liedern und Gebeten?",
           "correct": "Psalmen",
           "wrong": [
             "Sprüche",
@@ -31384,7 +31219,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie nennt man einen Vergleich mit den Wörtern „wie“ oder „als ob“?",
+          "question": "Welche Stilfigur verknüpft zwei Dinge mit „wie“ oder „als ob“?",
           "correct": "Vergleich",
           "wrong": [
             "Metapher",
@@ -31813,7 +31648,7 @@
           "difficulty": 1
         },
         {
-          "question": "Welche Schrift verwendet die arabische Sprache?",
+          "question": "Welches Alphabet wird unter anderem für Persisch und Urdu verwendet?",
           "correct": "Arabische Schrift",
           "wrong": [
             "Kyrillisch",
@@ -31835,7 +31670,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Schriftart wurde in Europa im Mittelalter für Bücher verwendet?",
+          "question": "Welche Buchstabenform prägte im Mittelalter die Handschriften in Europa?",
           "correct": "Gotische Schrift",
           "wrong": [
             "Antiqua",
@@ -32055,7 +31890,7 @@
           "difficulty": 2
         },
         {
-          "question": "Wie heißt die Konjunktivform, die Wünsche oder Möglichkeiten ausdrückt?",
+          "question": "Wie heißt die Verbform, die Wünsche und Möglichkeiten ausdrückt?",
           "correct": "Konjunktiv",
           "wrong": [
             "Imperativ",
@@ -32632,7 +32467,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welches Organ produziert Blutzellen im Erwachsenenalter im Knochenmark?",
+          "question": "Wo werden die meisten Blutzellen im Erwachsenenalter gebildet?",
           "correct": "Knochenmark",
           "wrong": [
             "Milz",
@@ -33061,7 +32896,7 @@
           "difficulty": 2
         },
         {
-          "question": "Welche Krankheit wird durch das Masernvirus verursacht?",
+          "question": "Welche Kinderkrankheit wird durch das Morbillivirus verursacht?",
           "correct": "Masern",
           "wrong": [
             "Mumps",

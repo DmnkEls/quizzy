@@ -14,11 +14,11 @@ void main() {
     for (final category in set.categories) {
       expect(category.questions.length, greaterThanOrEqualTo(15));
     }
-    expect(set.questionCount, 3083);
+    expect(set.questionCount, 3068);
     final fingerprints = {
       for (final c in set.categories)
         for (final q in c.questions) q.fingerprint,
     };
-    expect(fingerprints, hasLength(3083));
+    expect(fingerprints, hasLength(3068));
   });
 }
