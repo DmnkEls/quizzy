@@ -249,11 +249,6 @@ class _LobbyView extends ConsumerWidget {
                   padding: const EdgeInsets.all(AppSpacing.sm),
                   child: QrImageView(data: state.webUrl, size: 200),
                 ),
-                const SizedBox(height: AppSpacing.md),
-                SelectableText(
-                  state.webUrl,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   S.netWebHint,
@@ -261,6 +256,8 @@ class _LobbyView extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: AppColors.textMuted),
                 ),
+                const SizedBox(height: AppSpacing.md),
+                _RevealAddress(lines: [state.webUrl]),
               ],
             ),
           ),
@@ -268,18 +265,9 @@ class _LobbyView extends ConsumerWidget {
         if (state.isHost && state.addresses.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(S.netAddressesTitle),
-          for (final address in state.addresses)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: SelectableText(
-                '$address:${state.port}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-          Text(
-            S.netAddressHint,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: AppColors.textMuted),
+          _RevealAddress(
+            lines: [for (final a in state.addresses) '$a:${state.port}'],
+            hint: S.netAddressHint,
           ),
         ],
         const SizedBox(height: AppSpacing.lg),
@@ -310,6 +298,58 @@ class _LobbyView extends ConsumerWidget {
             style: const TextStyle(color: AppColors.coral),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Hides IP addresses behind a button, so they are not shown on screen by default.
+class _RevealAddress extends StatefulWidget {
+  const _RevealAddress({required this.lines, this.hint});
+
+  final List<String> lines;
+  final String? hint;
+
+  @override
+  State<_RevealAddress> createState() => _RevealAddressState();
+}
+
+class _RevealAddressState extends State<_RevealAddress> {
+  bool _shown = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_shown) {
+      return SecondaryButton(
+        label: S.netShowIp,
+        icon: Icons.visibility_outlined,
+        onPressed: () => setState(() => _shown = true),
+      );
+    }
+    final hint = widget.hint;
+    return Column(
+      children: [
+        for (final line in widget.lines)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: SelectableText(
+              line,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        if (hint != null)
+          Text(
+            hint,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: AppColors.textMuted),
+          ),
+        const SizedBox(height: AppSpacing.sm),
+        TextButton(
+          onPressed: () => setState(() => _shown = false),
+          child: const Text(S.netHideIp),
+        ),
       ],
     );
   }

@@ -323,6 +323,8 @@ abstract final class S {
   static const String netAddressesTitle = 'Die anderen verbinden sich mit';
   static const String netAddressHint =
       'Gib eine dieser Adressen auf den anderen Geräten ein.';
+  static const String netShowIp = 'IP-Adresse anzeigen';
+  static const String netHideIp = 'IP-Adresse ausblenden';
   static const String netStart = 'Spiel starten';
   static const String netWaitHost = 'Warte, bis der Host das Spiel startet …';
   static const String netNeedDuel = 'Das Duell braucht genau 2 Spieler.';
