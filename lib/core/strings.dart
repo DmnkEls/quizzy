@@ -445,6 +445,9 @@ abstract final class S {
   static const String promptEstimatesHint =
       'Zahlenfragen mit Einheit, z. B. „Wie hoch ist der Eiffelturm in Metern?“. Man tippt eine Zahl statt eine Antwort zu wählen.';
   static const String estimateBadge = 'Schätzfrage';
+  static const String quizBadge = 'Quizfrage';
+  static String setsKindCounts(int quiz, int estimates) =>
+      '$quiz Quizfragen · $estimates Schätzfragen';
   static String estimateAnswerLabel(String answer, String unit) =>
       '$answer $unit';
   // Schätzfrage im Spiel.

@@ -73,6 +73,21 @@ class SetDetailScreen extends ConsumerWidget {
               ),
               style: textTheme.bodySmall,
             ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                const Icon(
+                  Icons.quiz_outlined,
+                  size: 18,
+                  color: AppColors.gold,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Text(
+                  S.setsKindCounts(current.quizCount, current.estimateCount),
+                  style: textTheme.bodySmall,
+                ),
+              ],
+            ),
             if (current.isDefault)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -96,19 +111,32 @@ class SetDetailScreen extends ConsumerWidget {
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 title: Text(c.name),
-                subtitle: Text('${c.questions.length}'),
+                subtitle: Text(
+                  S.setsKindCounts(
+                    c.questions.where((q) => !q.isEstimate).length,
+                    c.questions.where((q) => q.isEstimate).length,
+                  ),
+                  style: textTheme.bodySmall,
+                ),
                 children: [
                   for (final q in c.questions)
                     ListTile(
                       dense: true,
+                      leading: Icon(
+                        q.isEstimate ? Icons.straighten : Icons.quiz_outlined,
+                        color: q.isEstimate
+                            ? AppColors.gold
+                            : AppColors.textMuted,
+                      ),
                       title: Text(q.text),
                       subtitle: Text(
                         '${q.isEstimate ? S.estimateAnswerLabel(q.answers.first, q.unit!) : q.answers.first} · '
-                        '${S.difficultyLabel(q.difficulty)}${q.isEstimate ? ' · ${S.estimateBadge}' : ''}',
+                        '${S.difficultyLabel(q.difficulty)}',
                         style: textTheme.bodySmall?.copyWith(
                           color: AppColors.turquoise,
                         ),
                       ),
+                      trailing: _KindBadge(isEstimate: q.isEstimate),
                     ),
                 ],
               ),
@@ -179,5 +207,32 @@ class SetDetailScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text(S.setsDeleted)));
     backToSets(context);
+  }
+}
+
+/// Visible label that tells a Schätzfrage apart from a classic question.
+class _KindBadge extends StatelessWidget {
+  const _KindBadge({required this.isEstimate});
+
+  final bool isEstimate;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isEstimate ? AppColors.gold : AppColors.textMuted;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs + 2,
+        vertical: 2,
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(AppRadius.small),
+        border: Border.all(color: color),
+      ),
+      child: Text(
+        isEstimate ? S.estimateBadge : S.quizBadge,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+      ),
+    );
   }
 }

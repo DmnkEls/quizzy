@@ -80,10 +80,8 @@ class _SetTile extends ConsumerWidget {
         subtitle: Text(
           set.isDefault
               ? S.setsLocked
-              : S.setsQuestionsCategories(
-                  set.questionCount,
-                  set.categories.length,
-                ),
+              : '${S.setsQuestionsCategories(set.questionCount, set.categories.length)}\n'
+                    '${S.setsKindCounts(set.quizCount, set.estimateCount)}',
           style: textTheme.bodySmall,
         ),
         trailing: Switch(

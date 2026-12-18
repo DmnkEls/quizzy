@@ -39,6 +39,15 @@ class QuestionSet {
   int get questionCount =>
       categories.fold(0, (sum, c) => sum + c.questions.length);
 
+  /// Schätzfragen (numeric questions with a unit) in this set.
+  int get estimateCount => categories.fold(
+    0,
+    (sum, c) => sum + c.questions.where((q) => q.isEstimate).length,
+  );
+
+  /// Classic multiple-choice questions in this set.
+  int get quizCount => questionCount - estimateCount;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
