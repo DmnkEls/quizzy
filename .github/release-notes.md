@@ -4,4 +4,8 @@ Spielbarer Prototyp von Quizzy (Android, arm64).
 
 **Installation:** `quizzy-arm64.apk` herunterladen, auf dem Android-Gerät öffnen und die Installation aus unbekannten Quellen erlauben.
 
-**Neu in diesem Stand:** IP-Adressen im Host-Bildschirm sind hinter dem Button „IP-Adresse anzeigen“ versteckt.
+**Neu in diesem Stand:**
+- Schätzfragen sind in Sets als solche gekennzeichnet.
+- Abstürze werden abgefangen; beschädigte Verlaufsdateien werden gesichert statt die App zu stoppen.
+- IP-Adressen im Host-Bildschirm sind hinter dem Button „IP-Adresse anzeigen“ versteckt.
+- Mehrspieler-Modi Blitz, Survival und Wetteinsatz im Duell und in der Party.
